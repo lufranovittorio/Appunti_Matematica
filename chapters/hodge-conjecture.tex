@@ -25,8 +25,9 @@ and $0 \leq p \leq n$.
 The group of \emph{rational Hodge classes} of codimension $p$ is $\mathrm{Hdg}^p(X) = H^{2p}(X; \QQ) \cap H^{p,p}(X)$ (Definition~\ref{cycle-class:definition-hodge-classes}). The space
 of \emph{algebraic classes} is the image of the cycle class map,
 \[
-Z^p_{\mathrm{alg}}(X) = \mathrm{cl}(\CH^p(X)) \otimes \QQ = \Big\{\sum_ia_i\,\mathrm{cl}(Z_i) : a_i \in \QQ,\ Z_i \subseteq X \text{ subvarieties of codimension } p\Big\} \subseteq H^{2p}(X; \QQ).
+Z^p_{\mathrm{alg}}(X) = \mathrm{cl}(\CH^p(X)) \otimes \QQ = \Big\{\sum_ia_i\,\mathrm{cl}(Z_i) : a_i \in \QQ\Big\} \subseteq H^{2p}(X; \QQ),
 \]
+where the $Z_i \subseteq X$ are subvarieties of codimension $p$.
 \end{definition}
 
 \begin{proposition}[The easy inclusion]\label{hodge-conjecture:proposition-easy-inclusion}
@@ -118,7 +119,7 @@ and $\beta = \frac1df_*(f^*\beta)$ is algebraic.
 
 \begin{example}\label{hodge-conjecture:example-cellular}
 If $X$ has a filtration by closed subvarieties $X = X_0 \supseteq X_1 \supseteq \cdots \supseteq X_m = \emptyset$ with each $X_i \setminus X_{i+1}$ a disjoint union of affine spaces, then
-$H^{\mathrm{odd}}(X; \ZZ) = 0$ and $H^{2p}(X; \ZZ)$ is free on the classes of the closures of the cells of codimension $p$ \cite[Example 19.1.11]{fulton-intersection}. So $\mathrm{HC}(X)$
+$H^{\mathrm{odd}}(X; \ZZ) = 0$ and $H^{2p}(X; \ZZ)$ is free on the classes of the closures of the cells of codimension $p$ (Theorem~\ref{cycle-class:theorem-cellular}; see also \cite[Example 19.1.11]{fulton-intersection}). So $\mathrm{HC}(X)$
 holds, even integrally. This covers projective spaces, Grassmannians, flag varieties and smooth projective toric varieties; here the Hodge structures are of Tate type and there is
 no room for a non-algebraic Hodge class. For $\PP^n$ it is Example~\ref{cycle-class:example-classes}(1).
 \end{example}
@@ -168,14 +169,28 @@ the sum over closed algebraic subsets $Z \subseteq X$ of codimension $\geq c$: t
 \end{definition}
 
 \begin{proposition}\label{hodge-conjecture:proposition-coniveau}
-$N^cH^k(X; \QQ)$ is a sub-Hodge structure of $H^k(X; \QQ)$ contained in $F^cH^k(X; \CC)$. Moreover $N^pH^{2p}(X; \QQ) = Z^p_{\mathrm{alg}}(X)$.
+The coniveau filtration has the following properties, for $c, k, p \geq 0$.
+\begin{enumerate}
+\item $N^cH^k(X; \QQ)$ is a sub-Hodge structure of $H^k(X; \QQ)$ contained in $F^cH^k(X; \CC)$.
+\item $N^cH^k(X; \QQ) = 0$ for $k < 2c$, and $N^pH^{2p}(X; \QQ) = Z^p_{\mathrm{alg}}(X)$.
+\end{enumerate}
 \end{proposition}
 
-\begin{proof}[Sketch of proof]
-A class supported on $Z$ lies in the image of the Gysin map $H^{k-2c'}(\tilde Z; \QQ)(-c') \to H^k(X; \QQ)$ from a resolution of singularities $\tilde Z$ of a component of $Z$ of codimension
-$c' \geq c$, by Deligne's theory of weights; the Gysin map is a morphism of Hodge structures of type $(c', c')$, so its image
-is a sub-Hodge structure contained in $F^{c'} \subseteq F^c$ \cite{deligne-hodge-2}. For $k = 2p$ and $c = p$, the Gysin image of $H^0(\tilde Z)$ is spanned by $\mathrm{cl}(Z)$.
+\begin{proof}
+(1) This is a theorem of Deligne \cite{deligne-hodge-2}: the kernel of $H^k(X; \QQ) \to H^k(X \setminus Z; \QQ)$ is the sum of the images of the Gysin maps $H^{k-2c^{\prime}}(\tilde Z; \QQ)(-c^{\prime}) \to H^k(X; \QQ)$, where $\tilde Z$ runs through resolutions of singularities of the components of $Z$ and $c^{\prime} \geq c$ is the codimension of the component.
+Each Gysin map is a morphism of Hodge structures of type $(c^{\prime}, c^{\prime})$, so its image is a sub-Hodge structure contained in $F^{c^{\prime}} \subseteq F^c$.
+
+(2) Let $Z$ be a closed algebraic subset of codimension $\geq c$. By the exact sequence of the pair, the kernel of $H^k(X; \QQ) \to H^k(X \setminus Z; \QQ)$ is the image of $H^k(X, X \setminus Z; \QQ)$. By Lemma~\ref{cycle-class:lemma-bm-vanishing} with $d = n - c$ this group is zero for $k < 2c$, and for $k = 2c$ it has a basis given by the
+fundamental classes of the components $Z_i$ of $Z$ of codimension exactly $c$, whose images in $H^{2c}(X; \QQ)$ are the cycle classes $\mathrm{cl}(Z_i)$ (Definition~\ref{cycle-class:definition-cycle-class}). Now let $Z$ vary.
 \end{proof}
+
+The theorem quoted in (1) rests on the theory of weights; we return to it in Chapter~\ref{mixed-hodge-structures}. Part (2) is elementary, and it is the part that concerns the Hodge conjecture itself.
+
+\begin{example}\label{hodge-conjecture:example-coniveau-surface}
+Let $S$ be a nonsingular projective surface. Then $N^1H^1(S; \QQ) = 0$ by (2): a class of degree $1$ is never supported on a curve. In degree $2$, $N^1H^2(S; \QQ)$ is the space of divisor classes, $\mathrm{NS}(S) \otimes \QQ$, and the quotient $H^2/N^1$ is the transcendental part (Subsection~\ref{hodge-structures:subsection-transcendental}); if
+$h^{2,0}(S) \neq 0$ it is not zero, since $N^1 \subseteq F^1 \cap \overline{F^1} = H^{1,1}$. In degree $3$, $N^1H^3(S; \QQ) = H^3(S; \QQ)$: by the hard Lefschetz theorem (Theorem~\ref{lefschetz-theorems:theorem-hard-lefschetz}) every class of degree $3$ is $h \cup \alpha$ with $\alpha \in H^1$, and $h \cup \alpha$ vanishes outside a hyperplane section $C$, because
+$h|_{S \setminus C} = 0$. So the coniveau filtration measures how much of the cohomology comes from subvarieties of smaller dimension, also in odd degrees, where there are no Hodge classes.
+\end{example}
 
 \begin{remark}[Second correction: Grothendieck's amendment]\label{hodge-conjecture:remark-grothendieck}
 Hodge's general conjecture asserted $N^cH^k(X; \QQ) = H^k(X; \QQ) \cap F^cH^k(X; \CC)$. In 1969 Grothendieck observed that this is false for trivial reasons \cite{grothendieck-1969}: the left side is a

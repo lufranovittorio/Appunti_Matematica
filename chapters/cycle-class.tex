@@ -7,12 +7,13 @@ A subvariety $Z$ of codimension $p$ in a complex projective manifold $X$ has a c
 Poincar\'e dual of the fundamental class of $Z$, which exists although $Z$ may be singular. Analytically it is represented by the current of integration
 over $Z$. The resulting \emph{cycle class map} $\mathrm{cl} \colon \CH^p(X) \to H^{2p}(X; \ZZ)$ is a ring homomorphism compatible with pullbacks, pushforwards
 and Chern classes. Its image consists of Hodge classes (Corollary~\ref{cycle-class:corollary-hodge-classes}), and the Hodge conjecture asks whether, after tensoring
-with $\QQ$, every Hodge class is in the image. This chapter constructs the map, states its properties, and shows that the conjecture can equivalently be
+with $\QQ$, every Hodge class is in the image. This chapter constructs the map, with complete proofs that singularities do no harm (Lemma~\ref{cycle-class:lemma-bm-vanishing}) and that the class is represented by integration (Proposition~\ref{cycle-class:proposition-current}),
+states its properties, computes it for spaces with a cell decomposition (Theorem~\ref{cycle-class:theorem-cellular}), for the lines in $\PP^3$ and for the diagonal of a curve (Subsection~\ref{cycle-class:subsection-computations}), and shows that the conjecture can equivalently be
 phrased with Chern classes of vector bundles. References: \cite[Chapter 19]{fulton-intersection}, \cite[Chapter 11]{voisin-hodge-1}, \cite[Chapter 0, Section 4]{griffiths-harris}.
 
 \noindent\textbf{Prerequisites.} Chapter~\ref{intersection-theory} (Algebraic Cycles and Chow Groups), Chapter~\ref{gaga} (Analytic Spaces and GAGA),
-Chapter~\ref{de-rham} (de Rham Cohomology), Chapter~\ref{poincare-duality} (Topological Manifolds and Poincar\'e Duality) and Chapter~\ref{hodge-decomposition}
-(The Hodge Decomposition).
+Chapter~\ref{de-rham} (de Rham Cohomology), Chapter~\ref{poincare-duality} (Topological Manifolds and Poincar\'e Duality), Chapter~\ref{sheaf-cohomology} (Sheaf Cohomology)
+and Chapter~\ref{hodge-decomposition} (The Hodge Decomposition).
 
 \noindent\textbf{On the way to the Hodge conjecture.} The whole chapter is needed: fundamental classes, the cycle class map, the fact that cycle classes are Hodge classes, and the relation with
 coherent sheaves.
@@ -22,26 +23,67 @@ cohomology of $X^{\mathrm{an}}$.
 
 \section{Fundamental classes}\label{cycle-class:section-fundamental-classes}
 
+A nonsingular subvariety has a cohomology class because it is an oriented submanifold. The whole difficulty is the singular locus. The reason why it does no harm is its size: it has complex codimension at least one in $Z$, hence \emph{real} codimension at least two, and a set of real codimension two in $Z$ is
+too small to carry homology in the top degree of $Z$, or in the degree just below. We first make this precise.
+
 \begin{lemma}\label{cycle-class:lemma-bm-vanishing}
-Let $S$ be a closed complex analytic subset of complex dimension $\leq d$ of a complex manifold. Then $H^{BM}_i(S; \ZZ) = 0$ for $i > 2d$, and $H^{BM}_{2d}(S; \ZZ)$ is free on the
-irreducible components of dimension $d$.
+Let $S$ be a closed complex analytic subset, with finitely many irreducible components, of a complex manifold $M$ of dimension $n$, and suppose that $\dim S \leq d$. Then
+\[
+H^j(M, M \setminus S; \ZZ) = 0 \text{ for } j < 2(n - d),
+\]
+and $H^{2(n-d)}(M, M \setminus S; \ZZ)$ is free, with one basis element for each irreducible component of dimension $d$. In terms of Borel--Moore homology (Remark~\ref{poincare-duality:remark-borel-moore}): $H^{BM}_i(S; \ZZ) = 0$ for $i > 2d$, and $H^{BM}_{2d}(S; \ZZ)$ is free on the components of
+dimension $d$.
 \end{lemma}
 
-\begin{proof}[Sketch of proof]
-Analytic sets admit triangulations compatible with a stratification by complex submanifolds, the strata of $S$ having real dimension $\leq 2d$
-\cite[Chapter 19]{fulton-intersection}. So the locally finite chain complex of $S$ vanishes above degree $2d$, which gives the first statement. For the second, let
-$\Sigma = \mathrm{Sing}(S) \cup S_{<d}$, where $S_{<d}$ is the union of the components of dimension $< d$. It has complex dimension $\leq d - 1$, and the long exact sequence
-$H^{BM}_{2d}(\Sigma) \to H^{BM}_{2d}(S) \to H^{BM}_{2d}(S \setminus \Sigma) \to H^{BM}_{2d-1}(\Sigma)$ has outer terms zero by the first statement. The complex manifold $S \setminus \Sigma$ is
-canonically oriented, of real dimension $2d$, with one connected component for each $d$-dimensional irreducible component of $S$ (the regular locus of an irreducible analytic set is
-connected), and $H^{BM}_{2d}$ of an oriented $2d$-manifold is free on its connected components (Remark~\ref{poincare-duality:remark-borel-moore}).
+\begin{proof}
+\emph{The nonsingular case.} Let $N$ be a closed complex submanifold of pure dimension $d$ of a complex manifold $M^{\prime}$ of dimension $n$. Its normal bundle is a complex vector bundle of rank $n - d$, so it is oriented. By the tubular neighbourhood theorem and excision $H^j(M^{\prime}, M^{\prime} \setminus N)$ is the cohomology
+of the normal bundle relative to the complement of the zero section, and the Thom isomorphism \cite[Chapters 10 and 11]{milnor-stasheff} gives
+\begin{equation}\label{cycle-class:equation-thom}
+H^j(M^{\prime}, M^{\prime} \setminus N; \ZZ) \cong H^{j - 2(n-d)}(N; \ZZ) .
+\end{equation}
+This is $0$ for $j < 2(n - d)$, and for $j = 2(n - d)$ it is $H^0(N; \ZZ)$. The element corresponding to the component $N_i$ is the class that restricts to the positive generator on a small disc transversal to $N_i$, and to $0$ on discs transversal to the other components.
+
+\emph{The general case} is proved by induction on $d$, starting with $S = \emptyset$. Let $S^{\prime}$ be the union of the singular locus of $S$ and of the components of dimension $< d$. It is a closed analytic subset of dimension $\leq d - 1$ (Theorem~\ref{several-complex-variables:theorem-analytic-structure}). Put
+$M^{\prime} = M \setminus S^{\prime}$ and $N = S \setminus S^{\prime}$, a closed submanifold of $M^{\prime}$ of pure dimension $d$. The open sets $M \setminus S \subseteq M^{\prime} \subseteq M$ give the exact sequence of a triple (Theorem~\ref{singular-cohomology:theorem-axioms})
+\[
+H^j(M, M^{\prime}) \to H^j(M, M \setminus S) \to H^j(M^{\prime}, M^{\prime} \setminus N) \to H^{j+1}(M, M^{\prime}) .
+\]
+Since $M^{\prime} = M \setminus S^{\prime}$, the induction hypothesis says that $H^j(M, M^{\prime}) = 0$ for $j < 2(n - d) + 2$. So for $j \leq 2(n - d)$ both outer terms vanish, and
+\[
+H^j(M, M \setminus S) \cong H^j(M^{\prime}, M^{\prime} \setminus N) \qquad (j \leq 2(n - d)) .
+\]
+By the nonsingular case this is $0$ for $j < 2(n - d)$, and for $j = 2(n - d)$ it is free on the connected components of $N$. These correspond to the irreducible components $Z$ of $S$ of dimension $d$, because the regular locus of an irreducible analytic set is connected, and it stays connected when a proper analytic
+subset is removed \cite{grauert-remmert}. The induction uses only the vanishing statement for $S^{\prime}$, which needs no assumption on the number of components; if $S$ has infinitely many components of dimension $d$, the second group is a product instead of a direct sum.
 \end{proof}
 
+The proof shows how the class of a singular $Z$ should be thought of: it is the \emph{unique} class with support in $Z$ that is right at the smooth points.
+
 \begin{definition}\label{cycle-class:definition-cycle-class}
-Let $Z \subseteq X$ be a subvariety of codimension $p$. Its \emph{fundamental class} $[Z] \in H^{BM}_{2n-2p}(Z; \ZZ)$ is the class corresponding to $Z$ in
-Lemma~\ref{cycle-class:lemma-bm-vanishing}. Its \emph{cycle class} $\mathrm{cl}(Z) \in H^{2p}(X; \ZZ)$ is the image of $[Z]$ under
-$H^{BM}_{2n-2p}(Z) \cong H^{2p}(X, X \setminus Z) \to H^{2p}(X)$ (Remark~\ref{poincare-duality:remark-fundamental-classes-subspaces}). It extends linearly to
+Let $Z \subseteq X$ be a subvariety of codimension $p$. Its \emph{fundamental class} $[Z] \in H^{BM}_{2n-2p}(Z; \ZZ) \cong H^{2p}(X, X \setminus Z; \ZZ)$ is the basis element of Lemma~\ref{cycle-class:lemma-bm-vanishing}, the unique class that restricts to the positive generator of
+$H^{2p}(D, D \setminus \{z\}; \ZZ) \cong \ZZ$ for a small disc $D$ transversal to $Z$ at a regular point $z$. Its \emph{cycle class} $\mathrm{cl}(Z) \in H^{2p}(X; \ZZ)$ is the image of $[Z]$ under
+$H^{2p}(X, X \setminus Z) \to H^{2p}(X)$ (Remark~\ref{poincare-duality:remark-fundamental-classes-subspaces}). It extends linearly to
 $\mathrm{cl} \colon Z^p(X) \to H^{2p}(X; \ZZ)$. For $X$ compact, $\mathrm{cl}(Z)$ is the Poincar\'e dual of $i_*[Z] \in H_{2n-2p}(X; \ZZ)$.
 \end{definition}
+
+Since $\mathrm{cl}(Z)$ comes from $H^{2p}(X, X \setminus Z)$, it restricts to zero on $X \setminus Z$. This simple remark is often used: a class that is not zero on the complement of $Z$ is not a multiple of $\mathrm{cl}(Z)$.
+
+\begin{example}\label{cycle-class:example-singular-curve}
+\emph{The smooth points decide.} Let $Z \subseteq \CC^2$ be the cusp $y^2 = x^3$, and $B$ a small ball around $0$. Then $H^2(B, B \setminus Z) \cong H^1(B \setminus Z) \cong H^1(S^3 \setminus K)$, where $K = Z \cap S^3$ is a trefoil knot, and this group is $\ZZ$ by Alexander duality
+(Theorem~\ref{poincare-duality:theorem-alexander-duality}), as the lemma predicts. Its generator takes the value $1$ on a small loop around a smooth branch of $Z$. A line $L$ through $0$ other than $y = 0$ meets $Z$ at the origin with multiplicity $2$, and restricting the generator to $L$ gives $2$ times the generator of $H^2(L, L \setminus \{0\})$:
+the function $y^2 - x^3$, restricted to $L$, winds twice around $0$. So the multiplicity of the singular point does not have to be put into the definition; it comes out, once the class is normalised at the smooth points.
+\end{example}
+
+\begin{lemma}\label{cycle-class:lemma-analytic-dimension}
+Let $\Sigma$ be a closed analytic subset of dimension $\leq e$ of a compact complex manifold. Then $H^i(\Sigma, \RR_\Sigma) = 0$ for $i > 2e$.
+\end{lemma}
+
+\begin{proof}
+Induction on $e$; the empty set is clear. Let $\Sigma^{\prime}$ be the singular locus, of dimension $\leq e - 1$. Since $\Sigma$ is compact, Corollary~\ref{sheaf-cohomology:corollary-compact-supports-sequence} gives an exact sequence
+\[
+H^i_c(\Sigma \setminus \Sigma^{\prime}, \RR) \to H^i(\Sigma, \RR) \to H^i(\Sigma^{\prime}, \RR) .
+\]
+For $i > 2e$ the last term vanishes by induction. The first is the cohomology of the complex of compactly supported smooth forms on the manifold $\Sigma \setminus \Sigma^{\prime}$ (Remark~\ref{sheaf-cohomology:remark-compact-supports}), whose components have real dimension $\leq 2e$, so it vanishes as well.
+\end{proof}
 
 \begin{proposition}\label{cycle-class:proposition-current}
 Let $X$ be compact. The image of $\mathrm{cl}(Z)$ in $H^{2p}(X; \RR) \cong H^{2p}_{\mathrm{dR}}(X)$ is the class of the current of integration over $Z_{\mathrm{reg}}$ of
@@ -51,12 +93,35 @@ Proposition~\ref{complex-manifolds:proposition-subvariety-class}: for every clos
 \]
 \end{proposition}
 
-\begin{proof}[Sketch of proof]
-For $Z$ nonsingular this is Theorem~\ref{de-rham:theorem-currents}. In general both sides are determined by their restriction to the complement of $\Sigma = \mathrm{Sing}(Z)$. The
-topological class is determined there by Lemma~\ref{cycle-class:lemma-bm-vanishing}, and the current by the fact that integration over $Z_{\mathrm{reg}}$ is a closed current whose
-restriction to $X \setminus \Sigma$ is the integration current of a closed submanifold. Two closed currents of degree $2p$ that agree off an analytic set of real codimension
-$> 2p$ in $X$ are equal (the difference would be a closed current supported on $\Sigma$ of degree below its codimension, which vanishes by the support theorem) \cite[Chapter 3]{griffiths-harris},
-\cite[Section 11.1]{voisin-hodge-1}.
+\begin{proof}
+Let $k = n - p = \dim Z$ and $\Sigma = \mathrm{Sing}(Z)$, of dimension $\leq k - 1$.
+
+\emph{Step 1: we may assume that $\varphi$ vanishes near $\Sigma$.} By Lemma~\ref{cycle-class:lemma-analytic-dimension}, $H^{2k}(\Sigma, \RR) = 0$, and by Theorem~\ref{sheaf-cohomology:theorem-tautness} this group is the colimit of $H^{2k}(W, \RR)$ over the open neighbourhoods $W$ of $\Sigma$. So there is a $W$ on which the class of the closed form
+$\varphi$ is zero, $\varphi|_W = d\eta$. Let $\chi$ be a smooth function with support in $W$ and $\chi = 1$ near $\Sigma$. The form $\varphi^{\prime} = \varphi - d(\chi\eta)$ is closed and vanishes near $\Sigma$. Replacing $\varphi$ by $\varphi^{\prime}$ does not change the left side of the formula, by Stokes' theorem on $X$, nor the right side, because integration over
+$Z_{\mathrm{reg}}$ is a closed current (Proposition~\ref{complex-manifolds:proposition-subvariety-class}).
+
+\emph{Step 2: the nonsingular situation.} Now $\varphi$ is a closed form with compact support in $M = X \setminus \Sigma$, and $N = Z \setminus \Sigma$ is a closed submanifold of $M$. Both sides only involve $M$: the left side is $\int_M\tau \wedge \varphi$ for any closed form $\tau$ on $M$ representing $\mathrm{cl}(Z)|_M$. Let $r \colon D \to N$ be a closed disc bundle
+neighbourhood of $N$ in $M$, identified with the disc bundle of the normal bundle, and $\tau$ a closed form with support in the interior of $D$ and integral $1$ over every fibre of $r$. It represents the image of the Thom class, since both are determined by their integrals over the fibres, and the Thom class of $N$ in $M$ is the restriction of $[Z]$.
+
+The maps $h_t(v) = tv$ of $D$, $0 \leq t \leq 1$, give a homotopy from $i \circ r$ to the identity, where $i \colon N \to D$ is the inclusion. By the homotopy formula (Theorem~\ref{de-rham:theorem-homotopy-invariance}), $\varphi|_D - r^*(\varphi|_N) = d\beta$, where $\beta$ vanishes over every point $x \in N$ whose whole fibre $r^{-1}(x)$ misses $\operatorname{supp}\varphi$. Since
+$\operatorname{supp}\varphi \cap D$ is compact, so is its image in $N$, and $\tau \wedge \beta$ has compact support. By Stokes' theorem and the projection formula (Proposition~\ref{characteristic-classes:proposition-fibre-integration}; all degrees are even, so there are no signs)
+\[
+\int_M\tau \wedge \varphi = \int_D\tau \wedge r^*(\varphi|_N) = \int_N(r_*\tau)\,\varphi|_N = \int_N\varphi = \int_{Z_{\mathrm{reg}}}\varphi .
+\]
+\end{proof}
+
+\begin{theorem}\label{cycle-class:theorem-cellular}
+Let $X$ be a compact complex manifold of dimension $n$ with closed analytic subsets $\emptyset = X_{-1} \subseteq X_0 \subseteq \cdots \subseteq X_m = X$ such that each $X_k \setminus X_{k-1}$ is a complex submanifold of $X \setminus X_{k-1}$ biholomorphic to $\CC^{d_k}$, and suppose that the closure $Z_k$ of $X_k \setminus X_{k-1}$ is an analytic subset. Then
+$H^{\mathrm{odd}}(X; \ZZ) = 0$, and $H^{2p}(X; \ZZ)$ is free with basis the classes $\mathrm{cl}(Z_k)$ for the $k$ with $n - d_k = p$.
+\end{theorem}
+
+\begin{proof}
+Let $M_k = X \setminus X_k$ and $c_k = n - d_k$. We show by induction on $k$ that $H^\bullet(X, M_k; \ZZ)$ is free on the images of the classes $[Z_0], \ldots, [Z_k]$; for $k = m$, where $M_m = \emptyset$, this is the theorem. The case $k = -1$ is $H^\bullet(X, X) = 0$. For the induction step consider the exact sequence of the triple $M_k \subseteq M_{k-1} \subseteq X$,
+\[
+\cdots \to H^j(X, M_{k-1}) \to H^j(X, M_k) \to H^j(M_{k-1}, M_k) \to H^{j+1}(X, M_{k-1}) \to \cdots .
+\]
+Here $M_{k-1} \setminus M_k = X_k \setminus X_{k-1} \cong \CC^{d_k}$, so by \eqref{cycle-class:equation-thom} the third term is $\ZZ$ for $j = 2c_k$ and $0$ otherwise, generated by the Thom class. This class is the image of $[Z_k] \in H^{2c_k}(X, X \setminus Z_k)$, because $Z_k \cap M_{k-1} = X_k \setminus X_{k-1}$ and $[Z_k]$ restricts to the positive generator on
+transversal discs. So $H^j(X, M_k) \to H^j(M_{k-1}, M_k)$ is surjective for all $j$, the long exact sequence breaks up into short exact sequences, which split, and $H^\bullet(X, M_k)$ is free on the basis of $H^\bullet(X, M_{k-1})$ together with the image of $[Z_k]$.
 \end{proof}
 
 \section{The cycle class map and its properties}\label{cycle-class:section-properties}
@@ -146,6 +211,55 @@ Koll\'ar found non-torsion counterexamples (Chapter~\ref{failures}). For $p = 1$
 (Chapter~\ref{lefschetz-11}), which for projective $X$ follows from Lemma~\ref{kodaira:lemma-integral-11} together with Example~\ref{cycle-class:example-classes}(2) and GAGA.
 \end{remark}
 
+\subsection{Two computations}\label{cycle-class:subsection-computations}
+
+Cycle classes turn geometric questions into arithmetic in a ring. We compute two examples completely: the lines in space, where all cohomology is algebraic, and the diagonal of a product of curves, where only part of it is.
+
+\begin{example}\label{cycle-class:example-lines-in-space}
+\emph{How many lines meet four given lines in $\PP^3$?} Let $G$ be the Grassmannian of lines in $\PP^3$, that is, of $2$-dimensional subspaces of $\CC^4$, a projective manifold of dimension $4$. Fix a point, a line and a plane $p_0 \in \ell_0 \subset h_0$. Each $2$-dimensional subspace of $\CC^4$ has a unique basis in reduced row echelon form; fixing the two
+pivot columns gives a subset isomorphic to an affine space, with the free entries as coordinates. There are $\binom42 = 6$ cells, and in terms of the flag their closures are the following \emph{Schubert varieties}, whose classes are denoted as indicated:
+\begin{itemize}
+\item $1$: all lines (codimension $0$);
+\item $\sigma_1$: the lines $\ell$ with $\ell \cap \ell_0 \neq \emptyset$ (codimension $1$);
+\item $\sigma_2$: the lines $\ell$ with $p_0 \in \ell$ (codimension $2$);
+\item $\sigma_{1,1}$: the lines $\ell$ with $\ell \subset h_0$ (codimension $2$);
+\item $\sigma_{2,1}$: the lines $\ell$ with $p_0 \in \ell \subset h_0$ (codimension $3$);
+\item $\sigma_{2,2}$: the line $\ell_0$ (codimension $4$).
+\end{itemize}
+Adding the cells in order of dimension gives a filtration as in Theorem~\ref{cycle-class:theorem-cellular}, so these six classes are a basis of $H^\bullet(G; \ZZ)$, and the Betti numbers $b_0, b_2, \ldots, b_8$ are $1, 1, 2, 1, 1$.
+
+\emph{Products.} The group $\GL_4(\CC)$ acts transitively on $G$, and it is connected, so moving the flag does not change the classes. By Kleiman's theorem \cite[Theorem III.10.8]{hartshorne-ag}, varieties defined by flags in general position meet transversally. So products are computed by counting points. In degree $4$:
+\begin{itemize}
+\item $\sigma_2^2 = 1$: there is one line through two distinct points;
+\item $\sigma_{1,1}^2 = 1$: there is one line contained in two distinct planes;
+\item $\sigma_2\sigma_{1,1} = 0$: no line lies in a plane and passes through a point outside it.
+\end{itemize}
+Now write $\sigma_1^2 = a\sigma_2 + b\sigma_{1,1}$. Then $a = \sigma_1^2\sigma_2$ is the number of lines through a point $p$ meeting two general lines $\ell_1, \ell_2$; such a line is the intersection of the planes spanned by $p$ and $\ell_1$, and by $p$ and $\ell_2$, so $a = 1$. And $b = \sigma_1^2\sigma_{1,1}$ is the number of lines in a plane
+$h$ meeting $\ell_1$ and $\ell_2$, that is, passing through the points $\ell_1 \cap h$ and $\ell_2 \cap h$, so $b = 1$. Hence
+\[
+\sigma_1^2 = \sigma_2 + \sigma_{1,1}, \qquad \sigma_1^4 = (\sigma_2 + \sigma_{1,1})^2 = 1 + 0 + 1 = 2 .
+\]
+\emph{There are exactly two lines that meet four general lines.} One can see them: three general lines lie on a unique quadric surface, in one ruling, and the lines meeting all three are the lines of the other ruling; the fourth line meets the quadric in two points, and through each of them passes one line of that ruling.
+\end{example}
+
+\begin{remark}\label{cycle-class:remark-lines-in-space}
+The example contains a first lesson about the Hodge conjecture in codimension $2$. The group $H^4(G; \ZZ) = \ZZ\sigma_2 \oplus \ZZ\sigma_{1,1}$ has rank $2$, but $H^2(G; \ZZ) = \ZZ\sigma_1$ has rank $1$. So classes of intersections of hypersurfaces only give multiples of $\sigma_2 + \sigma_{1,1}$, and $\sigma_2 - \sigma_{1,1}$ is a Hodge class that cannot be obtained
+from divisors. It is algebraic because $G$ happens to contain the planes $\{\ell \ni p_0\}$ and $\{\ell \subset h_0\}$. In general there is no construction of such extra subvarieties, and this is the problem.
+\end{remark}
+
+\begin{example}\label{cycle-class:example-diagonal-curve}
+\emph{The diagonal of a curve.} Let $C$ be a nonsingular projective curve of genus $g$, $X = C \times C$, $f_1 = \mathrm{cl}(\{c\} \times C)$, $f_2 = \mathrm{cl}(C \times \{c\})$ and $\delta = \mathrm{cl}(\Delta)$. Then
+\[
+f_1^2 = f_2^2 = 0, \qquad f_1f_2 = \delta f_1 = \delta f_2 = 1, \qquad \delta^2 = 2 - 2g .
+\]
+For the last number, the normal bundle of $\Delta$ is isomorphic to the tangent bundle of $C$, of degree $2 - 2g$, and $\delta^2 = \int_\Delta c_1(\mathcal{O}(\Delta)) = \deg N_{\Delta/X}$ (Proposition~\ref{holomorphic-bundles:proposition-adjunction}). The K\"unneth decomposition of $\delta$ has the components $f_1$ and $f_2$ in $H^2 \otimes H^0$ and $H^0 \otimes H^2$, so
+\[
+\gamma = \delta - f_1 - f_2 \in H^1(C) \otimes H^1(C), \qquad \gamma^2 = (2 - 2g) - 2 - 2 + 2 = -2g .
+\]
+For $g \geq 1$ this is not $0$, so $\gamma$ is a nonzero Hodge class in $H^1(C) \otimes H^1(C)$, a space of dimension $4g^2$ with Hodge numbers $g^2, 2g^2, g^2$. For a very general curve $\gamma$ spans the Hodge classes in this space; extra ones correspond to endomorphisms of the Jacobian of $C$ (Chapter~\ref{hodge-conjecture}). So $X$ has rational cohomology that is not algebraic, and the
+condition of being a Hodge class begins to matter.
+\end{example}
+
 \section{Cycles and coherent sheaves}\label{cycle-class:section-chern-character}
 
 \begin{proposition}\label{cycle-class:proposition-chern-character-cycle}
@@ -205,4 +319,42 @@ Hodge class.
 
 \begin{solution}
 A torsion class maps to $0 \in H^{2p}(X; \CC)$, which lies in $H^{p,p}$. The second statement is immediate from the definition.
+\end{solution}
+
+\begin{exercise}\label{cycle-class:exercise-bidegree}
+Let $Q = \PP^1 \times \PP^1$, with $a = \mathrm{cl}(\{p\} \times \PP^1)$ and $b = \mathrm{cl}(\PP^1 \times \{q\})$.
+\begin{enumerate}
+\item Show that a curve $C \subseteq Q$ defined by a bihomogeneous polynomial of bidegree $(m, n)$ has class $ma + nb$, and that two curves without common component, of bidegrees $(m, n)$ and $(m^{\prime}, n^{\prime})$, meet in $mn^{\prime} + m^{\prime}n$ points counted with multiplicity.
+\item Show that the image of $t \mapsto (t, t^3)$ has degree $4$ in $\PP^3$ for the Segre embedding $Q \subseteq \PP^3$, and that it is not the intersection of $Q$ with another surface.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) $\mathcal{O}(C) = \mathrm{pr}_1^*\mathcal{O}(m) \otimes \mathrm{pr}_2^*\mathcal{O}(n)$, and $\mathrm{pr}_1^*\mathcal{O}(1) = \mathcal{O}(\{p\} \times \PP^1)$, so $\mathrm{cl}(C) = c_1(\mathcal{O}(C)) = ma + nb$. With $a^2 = b^2 = 0$ and $ab = 1$ the intersection number is $(ma + nb)(m^{\prime}a + n^{\prime}b) = mn^{\prime} + m^{\prime}n$. (2) In affine coordinates the curve is
+$y = x^3$, of bidegree $(3, 1)$. The hyperplane class is $a + b$, and $(3a + b)(a + b) = 4$. A surface of degree $e$ cuts $Q$ in a curve of class $e(a + b)$, and $3a + b$ is not of this form.
+\end{solution}
+
+\begin{exercise}\label{cycle-class:exercise-secant-lines}
+Let $C \subseteq \PP^3$ be a nonsingular curve of degree $d$, and let $G$ be the Grassmannian of Example~\ref{cycle-class:example-lines-in-space}. Let $D_C \subseteq G$ be the set of lines that meet $C$.
+\begin{enumerate}
+\item Show that $\mathrm{cl}(D_C) = d\sigma_1$.
+\item How many lines meet four general curves of degrees $d_1, \ldots, d_4$?
+\end{enumerate}
+You may use that $D_C$ is an irreducible hypersurface in $G$, and that for curves in general position the intersections are transversal.
+\end{exercise}
+
+\begin{solution}
+(1) $H^2(G; \ZZ) = \ZZ\sigma_1$, so $\mathrm{cl}(D_C) = m\sigma_1$, and $m = \mathrm{cl}(D_C) \cdot \sigma_{2,1}$ as $\sigma_1\sigma_{2,1} = 1$: exactly one line through $p_0$ in the plane $h_0$ meets a general line. The lines through $p_0$ in $h_0$ that meet $C$ are those joining $p_0$ to the $d$ points of $C \cap h_0$; so $m = d$. (2)
+$d_1d_2d_3d_4\sigma_1^4 = 2d_1d_2d_3d_4$.
+\end{solution}
+
+\begin{exercise}\label{cycle-class:exercise-complement}
+Let $Z \subseteq X$ be an irreducible hypersurface in a nonsingular projective variety $X$ with $H^1(X; \ZZ) = 0$. Show that the kernel of $H^2(X; \ZZ) \to H^2(X \setminus Z; \ZZ)$ is $\ZZ\,\mathrm{cl}(Z)$, and that $H^1(X \setminus Z; \ZZ) = 0$. Compute $H^2(\PP^n \setminus Z; \ZZ)$, for $n \geq 2$ and a hypersurface $Z$ of degree $d$, up to the group
+$H^3(\PP^n, \PP^n \setminus Z; \ZZ)$.
+\end{exercise}
+
+\begin{solution}
+The exact sequence of the pair is $0 = H^1(X) \to H^1(X \setminus Z) \to H^2(X, X \setminus Z) \to H^2(X) \to H^2(X \setminus Z) \to H^3(X, X \setminus Z)$, and $H^2(X, X \setminus Z) = \ZZ[Z]$ by Lemma~\ref{cycle-class:lemma-bm-vanishing}. Its generator is mapped to $\mathrm{cl}(Z)$, which is not torsion (Corollary~\ref{cycle-class:corollary-effective}). So the
+kernel is $\ZZ\,\mathrm{cl}(Z)$ and $H^1(X \setminus Z) = 0$. For $\PP^n$, $\mathrm{cl}(Z) = dh$ (Exercise~\ref{cycle-class:exercise-hypersurface-class}), so $H^2(\PP^n \setminus Z; \ZZ)$ contains $\ZZ/d$, with quotient a subgroup of $H^3(\PP^n, \PP^n \setminus Z; \ZZ)$. The torsion subgroup $\ZZ/d$ reflects the covering of $\PP^n \setminus Z$ of degree $d$ given by
+$\{f = 1\} \subseteq \CC^{n+1}$, where $f$ is the equation of $Z$.
 \end{solution}

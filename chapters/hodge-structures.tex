@@ -6,7 +6,8 @@
 The cohomology $H^k(X; \ZZ)$ of a compact K\"ahler manifold comes with the Hodge decomposition of $H^k(X; \CC)$. The abstract structure that remembers
 exactly this, a lattice together with a decomposition of its complexification compatible with complex conjugation, is a \emph{Hodge structure}. Hodge
 structures form an abelian category with tensor products (Theorem~\ref{hodge-structures:theorem-abelian}). Polarisable ones form a semisimple category
-(Theorem~\ref{hodge-structures:theorem-semisimple}), and the cohomology of projective manifolds is polarisable. In this language the Hodge conjecture is a statement
+(Theorem~\ref{hodge-structures:theorem-semisimple}), and the cohomology of projective manifolds is polarisable. We study the irreducible pieces in Section~\ref{hodge-structures:section-decomposition}: the transcendental part of $H^2$ and its field of endomorphisms, Poincar\'e's
+reducibility theorem, and an explicit torus that is not algebraic. In this language the Hodge conjecture is a statement
 about the Hodge classes of the Hodge structures $H^{2p}(X; \QQ)$ (Chapter~\ref{hodge-conjecture}). References: \cite[Chapter 7]{voisin-hodge-1}, \cite{deligne-hodge-2},
 \cite[Chapter 2]{peters-steenbrink}.
 
@@ -14,7 +15,7 @@ about the Hodge classes of the Hodge structures $H^{2p}(X; \QQ)$ (Chapter~\ref{h
 Groups).
 
 \noindent\textbf{On the way to the Hodge conjecture.} Needed: pure Hodge structures, their morphisms, and Hodge classes (Sections~\ref{hodge-structures:section-definition}, \ref{hodge-structures:section-category}, \ref{hodge-structures:section-hodge-classes}). Polarisations and the
-description of weight one by complex tori are needed for the theory around the conjecture.
+description of weight one by complex tori are needed for the theory around the conjecture; Section~\ref{hodge-structures:section-decomposition} can be postponed.
 
 Throughout, $A$ denotes one of the rings $\ZZ$, $\QQ$ or $\RR$, and for an $A$-module $H_A$ we write $H_\CC = H_A \otimes_A\CC$, with complex conjugation acting on the second
 factor.
@@ -254,6 +255,116 @@ $\alpha$ preserves $\QQ + \QQ\tau$ if and only if $n\alpha$ preserves $\ZZ + \ZZ
 For instance $\tau = i$ gives $\QQ(i)$. Elliptic curves with complex multiplication are thus exactly those whose Hodge structure has extra symmetry; they are countably many up to isomorphism.
 \end{example}
 
+\section{Decomposing Hodge structures}\label{hodge-structures:section-decomposition}
+
+By Theorem~\ref{hodge-structures:theorem-semisimple} a polarisable $\QQ$-Hodge structure is a direct sum of irreducible ones. What are the pieces, and how does one find them? Over $\RR$ the answer is trivial, over $\QQ$ it is the arithmetic heart of the subject, and over $\ZZ$ the statement is false.
+
+\begin{proposition}\label{hodge-structures:proposition-real-classification}
+Every $\RR$-Hodge structure of weight $k$ is a direct sum of copies of the following irreducible ones:
+\begin{enumerate}
+\item for $p > q$, $p + q = k$, the structure $S_{p,q}$ of dimension $2$ with underlying space $\CC$, regarded as a real vector space, and Hodge numbers $h^{p,q} = h^{q,p} = 1$;
+\item for $k = 2p$ the structure $\RR(-p)$ of dimension $1$.
+\end{enumerate}
+So over $\RR$ a Hodge structure is determined up to isomorphism by its Hodge numbers.
+\end{proposition}
+
+\begin{proof}
+For $p > q$ choose a basis $v_1, \ldots, v_r$ of $H^{p,q}$. Then $v_j, \bar v_j$ span a complex subspace that is stable under conjugation, so it is the complexification of the real plane spanned by $\operatorname{Re}v_j$ and $\operatorname{Im}v_j$. This is a Hodge structure with the Hodge numbers of $S_{p,q}$, and $H$ is the sum of these
+planes and of $H_\RR \cap H^{p,p}$ if $k = 2p$, which is a sum of copies of $\RR(-p)$. Two structures of dimension $2$ with $h^{p,q} = h^{q,p} = 1$ are isomorphic: map $v$ to $v^{\prime}$ and $\bar v$ to $\bar v^{\prime}$. They are irreducible, because a real line in them would be of type $(p^{\prime}, p^{\prime})$ for some $p^{\prime}$.
+\end{proof}
+
+All the interest of $\QQ$-Hodge structures lies therefore in the position of the rational subspace $H_\QQ$ with respect to this trivial decomposition. Here is the basic example.
+
+\begin{example}\label{hodge-structures:example-square-elliptic}
+\emph{The middle cohomology of $E \times E$.} Let $H = H^1(E; \QQ)$ for an elliptic curve $E$. Then
+\[
+H^2(E \times E; \QQ) = \QQ(-1)^2 \oplus (H \otimes H), \qquad H \otimes H = \Lambda^2H \oplus \mathrm{Sym}^2H = \QQ(-1) \oplus \mathrm{Sym}^2H,
+\]
+where $\mathrm{Sym}^2H$ has Hodge numbers $(1, 1, 1)$. Is it irreducible? Its Hodge classes are found by counting: the Hodge classes of $H^2(E \times E; \QQ)$ form $\mathrm{NS}(E \times E) \otimes \QQ$, of dimension $2 + \operatorname{rank}\End(E)$ (Exercise~\ref{abelian-varieties:exercise-ns-product}), and three dimensions are accounted for by the
+summands $\QQ(-1)$.
+\begin{itemize}
+\item If $\End(E) = \ZZ$, then $\mathrm{Sym}^2H$ has no nonzero Hodge classes. It is irreducible: in a decomposition $W \oplus W^{\prime}$ the one-dimensional space of type $(2,0)$ lies in one summand, say $W$, hence also that of type $(0,2)$, and $W^{\prime}$ is of type $(1,1)$, so it consists of Hodge classes and is zero.
+\item If $E$ has complex multiplication, there is one more Hodge class, and $\mathrm{Sym}^2H = \QQ(-1) \oplus T$ with $T$ of dimension $2$ and Hodge numbers $(1, 0, 1)$.
+\end{itemize}
+The real Hodge structures are isomorphic in both cases; the difference is arithmetic.
+\end{example}
+
+\subsection{The transcendental part}\label{hodge-structures:subsection-transcendental}
+
+For a surface, the Hodge classes in $H^2$ are accounted for by curves. What remains is the transcendental part, which carries the holomorphic $2$-forms.
+
+\begin{proposition}\label{hodge-structures:proposition-transcendental}
+Let $H$ be a $\QQ$-Hodge structure of weight $2$ with $H^{p,q} = 0$ unless $p, q \geq 0$, polarised by $Q$, and let $T = \mathrm{Hdg}(H)^\perp$ be the orthogonal complement of the Hodge classes.
+\begin{enumerate}
+\item $H = \mathrm{Hdg}(H) \oplus T$, and $T$ is the smallest sub-Hodge structure of $H$ with $H^{2,0} \subseteq T_\CC$.
+\item If $h^{2,0} = 1$, then $T$ is irreducible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $\mathrm{Hdg}(H)$ is a sub-Hodge structure of type $(1,1)$, so the decomposition holds by the proof of Theorem~\ref{hodge-structures:theorem-semisimple}. As $Q$ pairs $H^{2,0}$ only with $H^{0,2}$, $H^{2,0}$ is orthogonal to $\mathrm{Hdg}(H)$, hence contained in $T_\CC$. Let $W$ be any sub-Hodge structure with $H^{2,0} \subseteq W_\CC$. Then
+$H^{0,2} \subseteq W_\CC$ as well. From $H = W \oplus W^\perp$ we see that $W^\perp$ has type $(1,1)$, so $W^\perp \subseteq \mathrm{Hdg}(H)$, and taking orthogonal complements $T \subseteq W$.
+
+(2) If $T = W \oplus W^{\prime}$ is a decomposition into sub-Hodge structures, then $H^{2,0} = W^{2,0} \oplus W^{\prime2,0}$ is one-dimensional, so it lies in one summand, say in $W_\CC$. By minimality $W = T$.
+\end{proof}
+
+\begin{theorem}\label{hodge-structures:theorem-endomorphisms-transcendental}
+In the situation of Proposition~\ref{hodge-structures:proposition-transcendental}(2), $K = \End_{\mathrm{HS}}(T)$ is a field of finite degree over $\QQ$, and $[K : \QQ]$ divides $\dim_\QQ T$. It is either totally real or a CM field, that is, a totally imaginary quadratic extension of a totally real field.
+\end{theorem}
+
+\begin{proof}
+\emph{$K$ is a field.} An endomorphism $\varphi$ of $T$ maps the line $T^{2,0}$ to itself, so it acts there by a number $\varepsilon(\varphi) \in \CC$, and $\varepsilon \colon K \to \CC$ is a homomorphism of $\QQ$-algebras. If $\varepsilon(\varphi) = 0$, then $\ker\varphi$ is a sub-Hodge structure of $T$ whose complexification contains $T^{2,0}$, so $\ker\varphi = T$ by
+Proposition~\ref{hodge-structures:proposition-transcendental}. So $\varepsilon$ is injective, and $K$ is a commutative domain of finite dimension over $\QQ$, hence a field. The space $T$ is a vector space over $K$, which gives the divisibility.
+
+\emph{The involution.} Let $\varphi^*$ be the adjoint, $Q(\varphi x, y) = Q(x, \varphi^*y)$. It is again an endomorphism of the Hodge structure $T$, because the conditions $\varphi(T^{p,q}) \subseteq T^{p,q}$ are dual to each other under $Q$. Let $h(x, y) = Q(Cx, \bar y)$, the positive definite Hermitian form on $T_\CC$ of
+Proposition~\ref{hodge-structures:proposition-automorphisms-finite}. As $\varphi$ commutes with $C$ and is real, $\varphi^*$ is also the adjoint for $h$. By the primitive element theorem (Theorem~\ref{fields:theorem-primitive-element}) $K = \QQ(\theta)$ for some $\theta$. The operator $\theta$ commutes with $\theta^* \in K$, so it is normal for $h$, and $T_\CC$ has an $h$-orthonormal basis of eigenvectors of $\theta$
+(Theorem~\ref{linear-algebra:theorem-spectral}). These are eigenvectors of every $\varphi \in K$, which is a polynomial in $\theta$, and if $\varphi v = \sigma(\varphi)v$ for such a basis vector $v$, then $\varphi^*v = \overline{\sigma(\varphi)}v$. Here $\sigma \colon K \to \CC$ is a field embedding, and \emph{every} embedding occurs, since $T_\CC = T \otimes_\QQ\CC$ is a nonzero free module over $K \otimes_\QQ\CC \cong \prod_\sigma\CC$. Therefore
+\[
+\sigma(\varphi^*) = \overline{\sigma(\varphi)} \qquad \text{for all } \varphi \in K \text{ and all embeddings } \sigma .
+\]
+
+\emph{Conclusion.} Let $K_0 = \{\varphi : \varphi^* = \varphi\}$. Then $\sigma(K_0) \subseteq \RR$ for all $\sigma$, and every embedding of $K_0$ extends to $K$, so $K_0$ is totally real. If $K = K_0$ we are done. Otherwise $*$ is an automorphism of order $2$ and $[K : K_0] = 2$. If $\sigma(K) \subseteq \RR$ for some $\sigma$, the formula gives
+$\sigma(\varphi^*) = \sigma(\varphi)$ for all $\varphi$, so $*$ would be the identity. Hence no embedding of $K$ is real.
+\end{proof}
+
+This theorem is due to Zarhin, for K3 surfaces. It says that the extra symmetries of the transcendental part are very restricted, exactly like the endomorphisms of an elliptic curve (Example~\ref{hodge-structures:example-complex-multiplication}): in Example~\ref{hodge-structures:example-square-elliptic} one finds $K = \QQ$ if
+$\End(E) = \ZZ$, and $K = \QQ(\tau)$ if $E$ has complex multiplication (Exercise~\ref{hodge-structures:exercise-transcendental-cm}).
+
+\subsection{Complements of subtori}\label{hodge-structures:subsection-subtori}
+
+In weight one the semisimplicity theorem is a statement about tori. A complex subtorus of $T = V/\Lambda$ is the image of a complex subspace $V^{\prime} \subseteq V$ in which $V^{\prime} \cap \Lambda$ is a lattice.
+
+\begin{corollary}[Poincar\'e reducibility]\label{hodge-structures:corollary-poincare-reducibility}
+Let $A$ be an abelian variety and $B \subseteq A$ a complex subtorus. Then there is a subtorus $B^{\prime} \subseteq A$ such that $B + B^{\prime} = A$ and $B \cap B^{\prime}$ is finite. So $B \times B^{\prime} \to A$ is an isogeny, and every abelian variety is isogenous to a product of simple ones.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{hodge-structures:theorem-weight-one} $H = H_1(A; \QQ)$ is polarisable, and $W = H_1(B; \QQ)$ is a sub-Hodge structure. By Theorem~\ref{hodge-structures:theorem-semisimple}, $H = W \oplus W^{\prime}$ for a sub-Hodge structure $W^{\prime}$. Then $\Lambda^{\prime} = \Lambda \cap W^{\prime}$ is a lattice in the complex subspace
+$V^{\prime} = W^{\prime}_\RR$ of $V$, so $B^{\prime} = V^{\prime}/\Lambda^{\prime}$ is a subtorus. The sum $(\Lambda \cap W) \oplus \Lambda^{\prime}$ has finite index in $\Lambda$, as both span $H$ over $\QQ$, so $B \times B^{\prime} \to A$ is an isogeny (Proposition~\ref{abelian-varieties:proposition-torsion}). The last statement follows by induction on
+the dimension.
+\end{proof}
+
+\begin{counterexample}\label{hodge-structures:counterexample-explicit-torus}
+\emph{An explicit non-algebraic torus.} Let $\Lambda \subseteq \CC^2$ be the group generated by
+\[
+(1, 0), \quad (i, 0), \quad (0, 1), \quad (\sqrt2, i) .
+\]
+These vectors are linearly independent over $\RR$, so $T = \CC^2/\Lambda$ is a complex torus. Put $E = \CC/\ZZ[i]$. The inclusion of the first coordinate axis gives a subtorus $B \cong E$, and the second coordinate gives a surjective homomorphism $\pi \colon T \to E$ with kernel $B$. So $T$ is built from two copies of an elliptic curve, which is as algebraic as possible.
+Nevertheless $T$ is not projective.
+
+Indeed, otherwise there would be a subtorus $B^{\prime}$ as in Corollary~\ref{hodge-structures:corollary-poincare-reducibility}. It is the image of a complex line $V^{\prime} \neq \CC \times \{0\}$, so $V^{\prime} = \{(cz, z) : z \in \CC\}$ for some $c \in \CC$, and $V^{\prime}$ is spanned by $V^{\prime} \cap \Lambda_\QQ$, which is mapped isomorphically onto $\QQ(i)$ by
+the second coordinate. So $(c, 1)$ and $(ci, i)$ lie in $\Lambda_\QQ = \Lambda \otimes \QQ$. The elements of $\Lambda_\QQ$ with second coordinate $1$ have first coordinate in $\QQ(i)$, and those with second coordinate $i$ have first coordinate in $\sqrt2 + \QQ(i)$. Hence $c \in \QQ(i)$ and $ci \in \sqrt2 + \QQ(i)$, so $\sqrt2 \in \QQ(i)$, a contradiction.
+
+With $(b, i)$ in place of $(\sqrt2, i)$ the same argument shows that $T_b$ is not projective for all $b \notin \QQ(i)$, while for $b \in \QQ(i)$ it is isogenous to $E \times E$ and projective. In the family $T_b$, $b \in \CC$, the algebraic tori form a countable dense subset. In terms of Hodge structures, $H_1(T_b; \QQ)$ is an extension of $H_1(E; \QQ)$ by
+$H_1(E; \QQ)$, and it splits if and only if it is polarisable.
+\end{counterexample}
+
+\begin{counterexample}\label{hodge-structures:counterexample-integral-complement}
+\emph{Over $\ZZ$ there need not be complements}, even for polarised structures. Let $H_\ZZ$ be the Hodge structure $H_1(E; \ZZ)$ of an elliptic curve and $M = H_\ZZ \oplus H_\ZZ$, polarised by $Q \oplus Q$. The diagonal $W = \{(x, x)\}$ is a sub-Hodge structure with orthogonal complement $W^\perp = \{(x, -x)\}$, and
+$W \oplus W^\perp = \{(x, y) : x \equiv y \bmod 2\}$ has index $4$ in $M$. (Here $W$ has another complement, $H_\ZZ \oplus 0$, which is not orthogonal.) The corresponding isogeny $E \times E \to E \times E$, $(u, v) \mapsto (u + v, u - v)$, has kernel $\{(u, u) : 2u = 0\}$ of order $4$. There are also abelian surfaces isogenous to a product of elliptic curves but not isomorphic
+to one; for these a sub-Hodge structure of $H_1$ has no integral complement at all (Exercise~\ref{hodge-structures:exercise-no-integral-complement}).
+\end{counterexample}
+
 \section{Exercises}\label{hodge-structures:section-exercises}
 
 \begin{exercise}\label{hodge-structures:exercise-tate-tensor}
@@ -280,4 +391,37 @@ Let $H = H^1(E_\tau; \QQ)$ with basis dual to $1, \tau$ and $Q$ the cup product 
 
 \begin{solution}
 $H^{1,0}$ is spanned by $[dz]$, and $iQ([dz], \overline{[dz]}) = i\int_{E_\tau}dz \wedge d\bar z = 2\operatorname{Im}\tau > 0$, as in Example~\ref{lefschetz-theorems:example-curves-riemann}.
+\end{solution}
+
+\begin{exercise}\label{hodge-structures:exercise-transcendental-cm}
+Let $E = \CC/(\ZZ + \ZZ\tau)$ have complex multiplication, with $F = \QQ(\tau)$, and let $H = H^1(E; \QQ)$, a one-dimensional vector space over $F$. Show that the action of $\alpha \otimes \alpha$, $\alpha \in F$, on $\mathrm{Sym}^2H$ preserves the part $T$ of Example~\ref{hodge-structures:example-square-elliptic} and acts on $T^{2,0}$ as $\alpha^2$ or $\bar\alpha^2$, and deduce that
+$\End_{\mathrm{HS}}(T) \cong F$.
+\end{exercise}
+
+\begin{solution}
+Multiplication by $\alpha$ is an endomorphism of the Hodge structure $H$; it acts on the line $H^{1,0}$ as multiplication by $\alpha$ (or $\bar\alpha$, according to the convention for the action on cohomology) and on $H^{0,1}$ by the conjugate. So $\alpha \otimes \alpha$ is an endomorphism of $\mathrm{Sym}^2H$. Endomorphisms preserve Hodge classes; they also preserve $T$, because $T$ is the sum of the
+irreducible sub-Hodge structures not isomorphic to $\QQ(-1)$. On $T^{2,0} = (H^{1,0})^{\otimes 2}$ the action is $\alpha^2$ or $\bar\alpha^2$. By Theorem~\ref{hodge-structures:theorem-endomorphisms-transcendental}, $K = \End_{\mathrm{HS}}(T)$ is a field with $[K : \QQ] \leq \dim T = 2$, and via $\varepsilon$ it contains all $\alpha^2$ up to conjugation. For
+$\alpha = 1 + \sqrt{-d}$, $\alpha^2 = 1 - d + 2\sqrt{-d} \notin \QQ$. So $K = F$, a CM field.
+\end{solution}
+
+\begin{exercise}\label{hodge-structures:exercise-no-integral-complement}
+Let $E$ be an elliptic curve with $\End(E) = \ZZ$, let $E^{\prime}$ be an elliptic curve not isogenous to $E$, and choose points $a \in E$, $b \in E^{\prime}$ of order $2$. Let $A = (E \times E^{\prime})/\langle(a, b)\rangle$.
+\begin{enumerate}
+\item Show that $E$ and $E^{\prime}$ embed in $A$, and that they are the only subtori of $A$ of dimension $1$.
+\item Show that $A$ is not isomorphic to a product of two elliptic curves, and that $H_1(E; \ZZ) \subseteq H_1(A; \ZZ)$ has no complement that is a sub-Hodge structure.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) $E \times \{0\}$ does not contain $(a, b)$, so it maps injectively to $A$, and likewise $\{0\} \times E^{\prime}$. Since $H_1(A; \QQ) = H_1(E; \QQ) \oplus H_1(E^{\prime}; \QQ)$ is a sum of two irreducible non-isomorphic Hodge structures, a sub-Hodge structure of dimension $2$ is one of the two: its projections to the summands are zero or isomorphisms, and both cannot be
+isomorphisms. So the only one-dimensional subtori are $E$ and $E^{\prime}$. (2) If $A \cong E_1 \times E_2$, then $E_1$ and $E_2$ are two different one-dimensional subtori meeting only in $0$, so they are $E$ and $E^{\prime}$. But in $A$ the point $(a, 0) = (0, b)$ (as $2b = 0$, the difference is $(a, -b) = (a, b)$) lies in both and is not $0$. A complement of $H_1(E; \ZZ)$ that is a sub-Hodge structure
+would be $H_1(E^{\prime}; \ZZ)$ by (1), and then $A = E \times E^{\prime}$ would be the product, with $E \cap E^{\prime} = 0$.
+\end{solution}
+
+\begin{exercise}\label{hodge-structures:exercise-k3-odd-rank}
+Let $T$ be as in Proposition~\ref{hodge-structures:proposition-transcendental}(2), with $\dim T$ odd. Show that $\End_{\mathrm{HS}}(T)$ is totally real, and that the only automorphisms of finite order of the Hodge structure $T$ are $\pm1$.
+\end{exercise}
+
+\begin{solution}
+A CM field has even degree, and the degree divides $\dim T$; so $K = \End_{\mathrm{HS}}(T)$ is totally real. An automorphism of finite order is a root of unity in $K$, and the only roots of unity in a field with a real embedding are $\pm1$.
 \end{solution}

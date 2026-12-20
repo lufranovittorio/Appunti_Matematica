@@ -5,9 +5,9 @@
 
 The Hodge conjecture is surrounded by statements that are equally natural and demonstrably false. Each failure identifies a mechanism that Hodge theory does not
 control, and so a constraint on any proof. We treat four variants: the integral Hodge conjecture, false for torsion classes (Atiyah--Hirzebruch) and for non-torsion classes
-(Koll\'ar); the K\"ahler version, false even with Chern classes of coherent sheaves (Voisin); Hodge's general conjecture, false for formal reasons and repaired by Grothendieck;
+(Koll\'ar); the K\"ahler version, false even with Chern classes of coherent sheaves (Voisin); Hodge's general conjecture, false for formal reasons and repaired by Grothendieck, which we compute on the cube of an elliptic curve;
 and the variational Hodge conjecture, which is open but belongs here as the statement one would need to propagate algebraicity in families. The chapter ends with a diagnostic list.
-References: the source \emph{The Hodge Conjecture} (Chapter 7), \cite{atiyah-hirzebruch-1962}, \cite{kollar-1992}, \cite{voisin-2002}, \cite{grothendieck-1969}.
+References: \cite{atiyah-hirzebruch-1962}, \cite{kollar-1992}, \cite{voisin-2002}, \cite{grothendieck-1969}.
 
 \noindent\textbf{Prerequisites.} Chapter~\ref{known-cases} (Known Cases and Evidence).
 
@@ -111,21 +111,54 @@ of Theorem~\ref{lefschetz-11:theorem-kahler}: integral $(1,1)$-classes are Chern
 
 \section{Hodge's general conjecture}\label{failures:section-general}
 
-\begin{proposition}\label{failures:proposition-general-false}
-Hodge's original general conjecture $N^cH^k(X; \QQ) = H^k(X; \QQ) \cap F^cH^k(X; \CC)$ fails in general: the left side is a sub-Hodge structure
-(Proposition~\ref{hodge-conjecture:proposition-coniveau}), while the right side need not be.
+Hodge's original general conjecture was the equality $N^cH^k(X; \QQ) = H^k(X; \QQ) \cap F^cH^k(X; \CC)$: every rational class in $F^c$ should be supported in codimension $c$. The left side is a sub-Hodge structure (Proposition~\ref{hodge-conjecture:proposition-coniveau}). The right side is the space of rational solutions of some linear equations, and there is no reason why
+it should be one. Grothendieck's observation \cite{grothendieck-1969} is that on the cube of an elliptic curve one sees this by counting dimensions.
+
+\begin{proposition}[Grothendieck]\label{failures:proposition-general-false}
+Let $E = \CC/(\ZZ + \ZZ\tau)$ be an elliptic curve without complex multiplication, $X = E^3$, and $W = H^3(X; \QQ) \cap F^1H^3(X; \CC)$.
+\begin{enumerate}
+\item $\dim_\QQ W = 17$ if $\tau$ is algebraic of degree $3$ over $\QQ$, and $\dim_\QQ W = 16$ otherwise.
+\item $N^1H^3(X; \QQ) = \mathrm{Hdg}^1(X) \cup H^1(X; \QQ)$ has dimension $16$, and it is the largest sub-Hodge structure of $H^3(X; \QQ)$ contained in $F^1$.
+\end{enumerate}
+So Hodge's original conjecture is false for $E^3$ when $\tau$ has degree $3$, while the generalised Hodge conjecture (Remark~\ref{hodge-conjecture:remark-grothendieck}) holds for $H^3(E^3; \QQ)$ for all these $\tau$.
 \end{proposition}
 
 \begin{proof}
-Let $V = H^k(X; \QQ)$ and $W = V \cap F^c$. Since $V$ is stable under conjugation, $W \subseteq F^c \cap \overline{F^c}$, which is $\bigoplus_{c \leq p \leq k-c}V^{p,k-p}$. A rational subspace of this sum need
-not be the rational form of a sum of Hodge summands, that is, need not be a sub-Hodge structure. Grothendieck exhibits an abelian variety whose $H^3$ contains a rational line in $F^1$ whose smallest
-containing sub-Hodge structure is not contained in $F^1$ \cite{grothendieck-1969}. For such a line, the right side contains it, and the left side, a sub-Hodge structure contained in $F^1$
-(Proposition~\ref{hodge-conjecture:proposition-coniveau}), cannot.
+Let $z_j = x_j + \tau y_j$ be the coordinate of the $j$-th factor, with $x_j, y_j$ real. The classes $dx_j, dy_j$, $j = 1, 2, 3$, form a basis of $H^1(X; \QQ)$, and their products a basis of $H^\bullet(X; \QQ)$ (Proposition~\ref{abelian-varieties:proposition-torus-cohomology}); so $\dim H^3(X; \QQ) = \binom63 = 20$. From $dz_j = dx_j + \tau dy_j$ and
+$d\bar z_j = dx_j + \bar\tau dy_j$ we get, with $b = -1/(\tau - \bar\tau)$, the components of type $(0,1)$
+\[
+(dy_j)^{0,1} = b\,d\bar z_j, \qquad (dx_j)^{0,1} = -\tau b\,d\bar z_j .
+\]
+
+(1) $W$ is the kernel of the map $H^3(X; \QQ) \to H^{0,3}(X) = \CC\,d\bar z_1 \wedge d\bar z_2 \wedge d\bar z_3$ that takes the component of type $(0,3)$. A monomial containing $dx_j \wedge dy_j$ maps to $0$. The other $8$ monomials contain one of $dx_j$, $dy_j$ for each $j$, and such a monomial with $m$ factors $dx$ maps to $\pm b^3\tau^m\,d\bar z_1 \wedge d\bar z_2 \wedge d\bar z_3$.
+So the image is $b^3(\QQ + \QQ\tau + \QQ\tau^2 + \QQ\tau^3)$, of dimension $3$ if $\tau$ has degree $3$ and $4$ if the degree is larger or $\tau$ is transcendental. (The degree is not $2$, because there is no complex multiplication, by Proposition~\ref{abelian-varieties:proposition-elliptic-endomorphisms}.) Hence $\dim W = 17$ or $16$.
+
+(2) Put $U = \mathrm{Hdg}^1(X) \cup H^1(X; \QQ)$. Every class in $\mathrm{Hdg}^1(X)$ is a combination of classes of surfaces $D \subseteq X$ (Theorem~\ref{lefschetz-11:theorem-lefschetz-11}), and $\mathrm{cl}(D) \cup \alpha$ vanishes on $X \setminus D$. So $U \subseteq N^1H^3(X; \QQ)$.
+
+\emph{$\dim U \geq 16$.} The classes $dx_i \wedge dy_i$ are Hodge classes, since $dz_i \wedge d\bar z_i = -(\tau - \bar\tau)dx_i \wedge dy_i$. So are the classes $\delta_{ij} = dx_i \wedge dy_j + dx_j \wedge dy_i$ for $i < j$, because $\delta_{ij} + dx_i \wedge dy_i + dx_j \wedge dy_j = (dx_i + dx_j) \wedge (dy_i + dy_j)$ is the pullback of $dx \wedge dy$ under the
+holomorphic map $z_i + z_j \colon X \to E$. The products of $dx_i \wedge dy_i$ with $dx_j$ and $dy_j$, $j \neq i$, are $12$ basis elements. Among the other $8$ monomials let $e_k$ be the one with $dy$ in the $k$-th place and $dx$ in the other two, in the order of the indices. Then
+\[
+\delta_{12} \wedge dx_3 = e_2 - e_1, \qquad \delta_{23} \wedge dx_1 = e_3 - e_2,
+\]
+which are linearly independent, and exchanging the roles of $dx$ and $dy$ gives two more. Together we have found $12 + 2 + 2 = 16$ independent elements of $U$.
+
+\emph{Conclusion.} Let $M$ be the largest sub-Hodge structure of $H^3(X; \QQ)$ contained in $F^1$; it exists because a sum of sub-Hodge structures is one. By Proposition~\ref{hodge-conjecture:proposition-coniveau}, $U \subseteq N^1H^3(X; \QQ) \subseteq M \subseteq W$. A Hodge structure of odd weight has even dimension, since $h^{p,q} = h^{q,p}$ and $p \neq q$. So $\dim M$ is even,
+and $16 \leq \dim U \leq \dim M \leq 17$ gives $U = N^1H^3(X; \QQ) = M$, of dimension $16$.
 \end{proof}
 
+\begin{example}\label{failures:example-cube-root}
+The class that destroys the original conjecture can be written down. Let $\tau = \sqrt[3]{2}\,e^{2\pi i/3}$, so that $\tau^3 = 2$ and $\operatorname{Im}\tau > 0$, and let
+\[
+\eta = dx_1 \wedge dx_2 \wedge dx_3 + 2\,dy_1 \wedge dy_2 \wedge dy_3 \in H^3(E^3; \QQ) .
+\]
+By the formulas in the proof, the component of type $(0,3)$ of $\eta$ is $(-\tau^3 + 2)b^3\,d\bar z_1 \wedge d\bar z_2 \wedge d\bar z_3 = 0$, and as $\eta$ is real its component of type $(3,0)$ is zero as well. So $\eta$ is a rational class of type $(2,1) + (1,2)$. But there is no surface $D \subseteq E^3$ such that $\eta$ vanishes on $E^3 \setminus D$, because $\eta \notin U$: the $16$
+generators of $U$ found above do not involve the monomial $dx_1 \wedge dx_2 \wedge dx_3$. The vanishing of the $(3,0)$-component is an accident of the number $\tau$ and has no geometric meaning. In terms of Hodge structures: the smallest sub-Hodge structure containing $\eta$ is not contained in $F^1$, by (2), so it contains the holomorphic form $dz_1 \wedge dz_2 \wedge dz_3$, although the
+component of $\eta$ in that direction is zero.
+\end{example}
+
 \begin{remark}\label{failures:remark-general-lesson}
-The lesson is formal: the objects of Hodge theory are sub-Hodge structures, not rational subspaces satisfying a filtration condition. Grothendieck's repaired \emph{generalised Hodge conjecture}
-(Remark~\ref{hodge-conjecture:remark-grothendieck}) is open in essentially every case where the Hodge conjecture is, and in many where it is known.
+The lesson is formal: the objects of Hodge theory are sub-Hodge structures, not rational subspaces satisfying a filtration condition. For $k = 2p$ and $c = p$ the two notions agree, because $H^{2p}(X; \QQ) \cap F^p = \mathrm{Hdg}^p(X)$ is always a sub-Hodge structure, and this is why the Hodge conjecture itself is not affected. Grothendieck's repaired
+\emph{generalised Hodge conjecture} is open in essentially every case where the Hodge conjecture is, and in many where it is known. If $E$ has complex multiplication, both versions hold for $H^3(E^3)$ (Exercise~\ref{failures:exercise-cube-cm}).
 \end{remark}
 
 \section{The variational Hodge conjecture}\label{failures:section-variational}
@@ -171,4 +204,23 @@ Why does Theorem~\ref{failures:theorem-kollar} not contradict the fact that a qu
 
 \begin{solution}
 The theorem needs $d$ divisible by $\ell^3 \geq 125$, and the hypersurface very general. A quintic has $d = 5$, which is not divisible by $125$.
+\end{solution}
+
+\begin{exercise}\label{failures:exercise-cube-cm}
+Let $E$ be an elliptic curve with complex multiplication and $X = E^3$. Show that $H^3(X; \QQ) \cap F^1H^3(X; \CC)$ is a sub-Hodge structure of dimension $18$ and equals $N^1H^3(X; \QQ)$, so that Hodge's original conjecture is true for $H^3(X)$.
+\end{exercise}
+
+\begin{solution}
+As in the proof of Proposition~\ref{failures:proposition-general-false}, the dimension is $20 - \dim_\QQ(\QQ + \QQ\tau + \QQ\tau^2 + \QQ\tau^3) = 20 - 2 = 18$. By K\"unneth, $H^2(X; \QQ)$ is the sum of three copies of $H^2(E) = \QQ(-1)$ and three copies of $H^1(E) \otimes H^1(E)$, and the Hodge classes of the latter form a space of dimension $\operatorname{rank}\End(E) = 2$
+(Example~\ref{hodge-conjecture:example-elliptic-product}). So $\dim\mathrm{Hdg}^1(X) = 3 + 3 \cdot 2 = 9 = h^{1,1}(X)$, that is, $\mathrm{Hdg}^1(X) \otimes \CC = H^{1,1}(X)$. Therefore $U = \mathrm{Hdg}^1(X) \cup H^1(X; \QQ)$ satisfies $U \otimes \CC = H^{1,1} \wedge (H^{1,0} \oplus H^{0,1}) = H^{2,1} \oplus H^{1,2}$, of dimension $9 + 9 = 18$. This is a sub-Hodge structure, it is contained in
+$N^1H^3(X; \QQ)$, which is contained in $H^3(X; \QQ) \cap F^1$, and the dimensions agree.
+\end{solution}
+
+\begin{exercise}\label{failures:exercise-general-conjecture-curves}
+Let $\tau$ have degree $3$ over $\QQ$. Show that the failure in Proposition~\ref{failures:proposition-general-false} disappears in smaller products: for $X = E^2$ and all $k$ and $c$, the space $H^k(X; \QQ) \cap F^cH^k(X; \CC)$ is a sub-Hodge structure.
+\end{exercise}
+
+\begin{solution}
+For $k = 1$, $F^1 \cap H^1(X; \QQ) = 0$, since a real class in $H^{1,0}$ is zero. For $k = 3$ we have $F^1H^3 = H^3$, as $h^{0,3} = 0$, and $F^2H^3 \cap H^3(X; \QQ) = H^{2,1} \cap H^3(X; \QQ) = 0$ for the same reason. For $k = 2$, a rational class in $F^1 = H^{2,0} \oplus H^{1,1}$ is real, so its component of type $(2,0)$ is conjugate to the one of type $(0,2)$, which is zero. Hence it is a
+Hodge class, and $F^1 \cap H^2(X; \QQ) = \mathrm{Hdg}^1(X)$. The space $F^2 \cap H^2(X; \QQ)$ is zero. The other cases are trivial. What happens for $E^3$ is that $H^{2,1} \oplus H^{1,2}$ has room for rational subspaces that are not sums of their types.
 \end{solution}
