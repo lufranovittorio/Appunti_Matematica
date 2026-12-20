@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content="plasTeX" />
+<title>Decomposing Hodge structures - The Hodge Project</title>
+<script>
+  try { var r = document.documentElement, t = localStorage.getItem("hodge-theme"); if (t === "light" || t === "dark" || t === "auto") r.setAttribute("data-theme-mode", t); if (t === "auto") { var h = new Date().getHours(); t = h >= 20 || h < 7 ? "dark" : "light"; } if (t === "light" || t === "dark") r.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], processEscapes: true, processEnvironments: true },
+  TeX: { extensions: ["AMSmath.js", "AMSsymbols.js"], equationNumbers: { autoNumber: "none" } },
+  "HTML-CSS": { availableFonts: ["TeX"], imageFont: null },
+  messageStyle: "none"
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<link rel="prev" href="hodge-structures-section-weight-one.html" /><link rel="next" href="hodge-structures-section-exercises.html" /><link rel="stylesheet" href="styles/theme-hodge.css?v=9473284ac4" />
+<link rel="stylesheet" href="styles/amsthm.css?v=9473284ac4" />
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <button id="toc-toggle" class="icon-button toc-button" type="button" aria-label="Table of contents" aria-controls="site-toc" aria-expanded="false">
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+  <a class="site-title" href="index.html">The Hodge Project</a>
+  <form class="site-search" id="site-search" action="search.html" method="get" role="search">
+    <label class="visually-hidden" for="search-input">Search the project, or go to a tag</label>
+    <input id="search-input" name="q" type="search" placeholder="Search or tag" autocomplete="off" spellcheck="false" />
+    <button type="submit">Search</button>
+  </form>
+  <a class="header-link" href="tags.html">Tags</a>
+  <a class="header-link" href="book.pdf">PDF</a>
+  <button id="random-section" class="icon-button" type="button" aria-label="Go to a random section" title="Random section">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7.2" cy="7.2" r="1.2" fill="currentColor"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/><circle cx="12.8" cy="12.8" r="1.2" fill="currentColor"/></svg>
+  </button>
+  <button id="theme-toggle" class="icon-button" type="button" aria-label="Change theme: light, dark, or automatic by time of day" title="Theme">
+    <svg class="theme-icon theme-icon-system" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+    <svg class="theme-icon theme-icon-light" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg class="theme-icon theme-icon-dark" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M15.8 12.3A6.6 6.6 0 0 1 7.7 4.2a6.6 6.6 0 1 0 8.1 8.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <svg class="theme-icon theme-icon-auto" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2V10l2.6 1.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<div class="layout">
+<nav class="toc" id="site-toc" aria-label="Table of contents">
+<ul>
+<li class="level-1">
+  <a href="introduction.html"><span class="toc_ref">1</span> <span class="toc_entry">Introduction</span></a>
+</li>
+<li class="level-1">
+  <a href="part-foundations.html"><span class="toc_ref">I</span> <span class="toc_entry">Foundations</span></a>
+  <ul><li class="level-2">
+  <a href="logic.html"><span class="toc_ref">2</span> <span class="toc_entry">Mathematical Logic</span></a>
+</li>
+<li class="level-2">
+  <a href="sets.html"><span class="toc_ref">3</span> <span class="toc_entry">Set Theory</span></a>
+</li>
+<li class="level-2">
+  <a href="number-systems.html"><span class="toc_ref">4</span> <span class="toc_entry">Number Systems</span></a>
+</li>
+<li class="level-2">
+  <a href="model-theory.html"><span class="toc_ref">5</span> <span class="toc_entry">Model Theory</span></a>
+</li>
+<li class="level-2">
+  <a href="categories.html"><span class="toc_ref">6</span> <span class="toc_entry">Categories</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-algebra.html"><span class="toc_ref">II</span> <span class="toc_entry">Algebra</span></a>
+  <ul><li class="level-2">
+  <a href="groups.html"><span class="toc_ref">7</span> <span class="toc_entry">Groups</span></a>
+</li>
+<li class="level-2">
+  <a href="rings.html"><span class="toc_ref">8</span> <span class="toc_entry">Rings and Modules</span></a>
+</li>
+<li class="level-2">
+  <a href="fields.html"><span class="toc_ref">9</span> <span class="toc_entry">Fields and Galois Theory</span></a>
+</li>
+<li class="level-2">
+  <a href="number-theory.html"><span class="toc_ref">10</span> <span class="toc_entry">Elementary Number Theory</span></a>
+</li>
+<li class="level-2">
+  <a href="linear-algebra.html"><span class="toc_ref">11</span> <span class="toc_entry">Linear Algebra</span></a>
+</li>
+<li class="level-2">
+  <a href="multilinear-algebra.html"><span class="toc_ref">12</span> <span class="toc_entry">Multilinear Algebra</span></a>
+</li>
+<li class="level-2">
+  <a href="representation-theory.html"><span class="toc_ref">13</span> <span class="toc_entry">Representations of Groups and Lie Algebras</span></a>
+</li>
+<li class="level-2">
+  <a href="commutative-algebra.html"><span class="toc_ref">14</span> <span class="toc_entry">Commutative Algebra</span></a>
+</li>
+<li class="level-2">
+  <a href="homological-algebra.html"><span class="toc_ref">15</span> <span class="toc_entry">Homological Algebra</span></a>
+</li>
+<li class="level-2">
+  <a href="spectral-sequences.html"><span class="toc_ref">16</span> <span class="toc_entry">Spectral Sequences</span></a>
+</li>
+<li class="level-2">
+  <a href="derived-categories.html"><span class="toc_ref">17</span> <span class="toc_entry">Derived Categories</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-topology.html"><span class="toc_ref">III</span> <span class="toc_entry">Topology</span></a>
+  <ul><li class="level-2">
+  <a href="general-topology.html"><span class="toc_ref">18</span> <span class="toc_entry">General Topology</span></a>
+</li>
+<li class="level-2">
+  <a href="homotopy.html"><span class="toc_ref">19</span> <span class="toc_entry">Homotopy and Covering Spaces</span></a>
+</li>
+<li class="level-2">
+  <a href="topological-manifolds.html"><span class="toc_ref">20</span> <span class="toc_entry">Topological Manifolds and Group Actions</span></a>
+</li>
+<li class="level-2">
+  <a href="singular-homology.html"><span class="toc_ref">21</span> <span class="toc_entry">Singular Homology</span></a>
+</li>
+<li class="level-2">
+  <a href="singular-cohomology.html"><span class="toc_ref">22</span> <span class="toc_entry">Singular Cohomology</span></a>
+</li>
+<li class="level-2">
+  <a href="poincare-duality.html"><span class="toc_ref">23</span> <span class="toc_entry">Topological Manifolds and Poincaré Duality</span></a>
+</li>
+<li class="level-2">
+  <a href="cohomology-operations.html"><span class="toc_ref">24</span> <span class="toc_entry">Cohomology Operations</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-sheaves.html"><span class="toc_ref">IV</span> <span class="toc_entry">Sheaves</span></a>
+  <ul><li class="level-2">
+  <a href="sheaves.html"><span class="toc_ref">25</span> <span class="toc_entry">Sheaves on Topological Spaces</span></a>
+</li>
+<li class="level-2">
+  <a href="sheaf-cohomology.html"><span class="toc_ref">26</span> <span class="toc_entry">Sheaf Cohomology</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-analysis.html"><span class="toc_ref">V</span> <span class="toc_entry">Analysis</span></a>
+  <ul><li class="level-2">
+  <a href="real-analysis.html"><span class="toc_ref">27</span> <span class="toc_entry">Real Analysis</span></a>
+</li>
+<li class="level-2">
+  <a href="measure-theory.html"><span class="toc_ref">28</span> <span class="toc_entry">Measure and Integration</span></a>
+</li>
+<li class="level-2">
+  <a href="complex-analysis.html"><span class="toc_ref">29</span> <span class="toc_entry">Complex Analysis</span></a>
+</li>
+<li class="level-2">
+  <a href="functional-analysis.html"><span class="toc_ref">30</span> <span class="toc_entry">Functional Analysis</span></a>
+</li>
+<li class="level-2">
+  <a href="several-complex-variables.html"><span class="toc_ref">31</span> <span class="toc_entry">Several Complex Variables</span></a>
+</li>
+<li class="level-2">
+  <a href="distributions.html"><span class="toc_ref">32</span> <span class="toc_entry">Distributions and Sobolev Spaces</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-differential-geometry.html"><span class="toc_ref">VI</span> <span class="toc_entry">Differential Geometry</span></a>
+  <ul><li class="level-2">
+  <a href="smooth-manifolds.html"><span class="toc_ref">33</span> <span class="toc_entry">Smooth Manifolds</span></a>
+</li>
+<li class="level-2">
+  <a href="lie-groups.html"><span class="toc_ref">34</span> <span class="toc_entry">Lie Groups</span></a>
+</li>
+<li class="level-2">
+  <a href="vector-bundles.html"><span class="toc_ref">35</span> <span class="toc_entry">Vector Bundles</span></a>
+</li>
+<li class="level-2">
+  <a href="differential-forms.html"><span class="toc_ref">36</span> <span class="toc_entry">Differential Forms and Integration</span></a>
+</li>
+<li class="level-2">
+  <a href="de-rham.html"><span class="toc_ref">37</span> <span class="toc_entry">de Rham Cohomology</span></a>
+</li>
+<li class="level-2">
+  <a href="connections.html"><span class="toc_ref">38</span> <span class="toc_entry">Connections and Curvature</span></a>
+</li>
+<li class="level-2">
+  <a href="characteristic-classes.html"><span class="toc_ref">39</span> <span class="toc_entry">Characteristic Classes</span></a>
+</li>
+<li class="level-2">
+  <a href="riemannian-geometry.html"><span class="toc_ref">40</span> <span class="toc_entry">Riemannian Geometry</span></a>
+</li>
+<li class="level-2">
+  <a href="symplectic-geometry.html"><span class="toc_ref">41</span> <span class="toc_entry">Symplectic Geometry</span></a>
+</li>
+<li class="level-2">
+  <a href="elliptic-operators.html"><span class="toc_ref">42</span> <span class="toc_entry">Elliptic Operators on Compact Manifolds</span></a>
+</li>
+<li class="level-2">
+  <a href="hodge-theorem.html"><span class="toc_ref">43</span> <span class="toc_entry">Harmonic Forms and the Hodge Theorem</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-complex-geometry.html"><span class="toc_ref">VII</span> <span class="toc_entry">Complex Geometry</span></a>
+  <ul><li class="level-2">
+  <a href="complex-manifolds.html"><span class="toc_ref">44</span> <span class="toc_entry">Complex Manifolds</span></a>
+</li>
+<li class="level-2">
+  <a href="holomorphic-bundles.html"><span class="toc_ref">45</span> <span class="toc_entry">Holomorphic Vector Bundles</span></a>
+</li>
+<li class="level-2">
+  <a href="dolbeault.html"><span class="toc_ref">46</span> <span class="toc_entry">Dolbeault Cohomology</span></a>
+</li>
+<li class="level-2">
+  <a href="kahler.html"><span class="toc_ref">47</span> <span class="toc_entry">Kähler Manifolds</span></a>
+</li>
+<li class="level-2">
+  <a href="hodge-decomposition.html"><span class="toc_ref">48</span> <span class="toc_entry">The Hodge Decomposition</span></a>
+</li>
+<li class="level-2">
+  <a href="lefschetz-theorems.html"><span class="toc_ref">49</span> <span class="toc_entry">Hard Lefschetz and the Hodge–Riemann Relations</span></a>
+</li>
+<li class="level-2">
+  <a href="kodaira.html"><span class="toc_ref">50</span> <span class="toc_entry">Vanishing and Embedding Theorems</span></a>
+</li>
+<li class="level-2">
+  <a href="deformations.html"><span class="toc_ref">51</span> <span class="toc_entry">Deformations and Moduli</span></a>
+</li>
+<li class="level-2">
+  <a href="calabi-yau.html"><span class="toc_ref">52</span> <span class="toc_entry">Calabi–Yau Manifolds</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-algebraic-geometry.html"><span class="toc_ref">VIII</span> <span class="toc_entry">Algebraic Geometry</span></a>
+  <ul><li class="level-2">
+  <a href="varieties.html"><span class="toc_ref">53</span> <span class="toc_entry">Algebraic Varieties</span></a>
+</li>
+<li class="level-2">
+  <a href="schemes.html"><span class="toc_ref">54</span> <span class="toc_entry">Schemes</span></a>
+</li>
+<li class="level-2">
+  <a href="coherent-sheaves.html"><span class="toc_ref">55</span> <span class="toc_entry">Quasi-coherent and Coherent Sheaves</span></a>
+</li>
+<li class="level-2">
+  <a href="coherent-cohomology.html"><span class="toc_ref">56</span> <span class="toc_entry">Cohomology of Coherent Sheaves</span></a>
+</li>
+<li class="level-2">
+  <a href="divisors.html"><span class="toc_ref">57</span> <span class="toc_entry">Divisors and Line Bundles</span></a>
+</li>
+<li class="level-2">
+  <a href="gaga.html"><span class="toc_ref">58</span> <span class="toc_entry">Analytic Spaces and GAGA</span></a>
+</li>
+<li class="level-2">
+  <a href="curves.html"><span class="toc_ref">59</span> <span class="toc_entry">Algebraic Curves and Riemann Surfaces</span></a>
+</li>
+<li class="level-2">
+  <a href="algebraic-groups.html"><span class="toc_ref">60</span> <span class="toc_entry">Linear Algebraic Groups</span></a>
+</li>
+<li class="level-2">
+  <a href="abelian-varieties.html"><span class="toc_ref">61</span> <span class="toc_entry">Abelian Varieties</span></a>
+</li>
+<li class="level-2">
+  <a href="intersection-theory.html"><span class="toc_ref">62</span> <span class="toc_entry">Algebraic Cycles and Chow Groups</span></a>
+</li>
+<li class="level-2">
+  <a href="cycle-class.html"><span class="toc_ref">63</span> <span class="toc_entry">The Cycle Class Map</span></a>
+</li>
+<li class="level-2">
+  <a href="index-theorems.html"><span class="toc_ref">64</span> <span class="toc_entry">Index Theorems and Riemann–Roch</span></a>
+</li>
+<li class="level-2">
+  <a href="etale-cohomology.html"><span class="toc_ref">65</span> <span class="toc_entry">Étale Cohomology</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1 active">
+  <a href="part-hodge-theory.html"><span class="toc_ref">IX</span> <span class="toc_entry">Hodge Theory</span></a>
+  <ul><li class="level-2 active">
+  <a href="hodge-structures.html"><span class="toc_ref">66</span> <span class="toc_entry">Hodge Structures</span></a>
+  <ul><li class="level-3">
+  <a href="hodge-structures-section-introduction.html"><span class="toc_ref">66.1</span> <span class="toc_entry">Introduction</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-definition.html"><span class="toc_ref">66.2</span> <span class="toc_entry">Pure Hodge structures</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-category.html"><span class="toc_ref">66.3</span> <span class="toc_entry">Morphisms and the category of Hodge structures</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-representations.html"><span class="toc_ref">66.4</span> <span class="toc_entry">Hodge structures as representations</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-polarisations.html"><span class="toc_ref">66.5</span> <span class="toc_entry">Polarisations</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-hodge-classes.html"><span class="toc_ref">66.6</span> <span class="toc_entry">Hodge classes</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-weight-one.html"><span class="toc_ref">66.7</span> <span class="toc_entry">Weight one and complex tori</span></a>
+</li>
+<li class="level-3 active current">
+  <a href="hodge-structures-section-decomposition.html"><span class="toc_ref">66.8</span> <span class="toc_entry">Decomposing Hodge structures</span></a>
+</li>
+<li class="level-3">
+  <a href="hodge-structures-section-exercises.html"><span class="toc_ref">66.9</span> <span class="toc_entry">Exercises</span></a>
+</li>
+</ul>
+</li>
+<li class="level-2">
+  <a href="mumford-tate.html"><span class="toc_ref">67</span> <span class="toc_entry">Mumford–Tate Groups</span></a>
+</li>
+<li class="level-2">
+  <a href="hodge-conjecture.html"><span class="toc_ref">68</span> <span class="toc_entry">The Hodge Conjecture</span></a>
+</li>
+<li class="level-2">
+  <a href="lefschetz-11.html"><span class="toc_ref">69</span> <span class="toc_entry">The Lefschetz (1,1) Theorem</span></a>
+</li>
+<li class="level-2">
+  <a href="vhs.html"><span class="toc_ref">70</span> <span class="toc_entry">Variations of Hodge Structure</span></a>
+</li>
+<li class="level-2">
+  <a href="intermediate-jacobians.html"><span class="toc_ref">71</span> <span class="toc_entry">Intermediate Jacobians and Normal Functions</span></a>
+</li>
+<li class="level-2">
+  <a href="known-cases.html"><span class="toc_ref">72</span> <span class="toc_entry">Known Cases and Evidence</span></a>
+</li>
+<li class="level-2">
+  <a href="failures.html"><span class="toc_ref">73</span> <span class="toc_entry">Variants That Fail</span></a>
+</li>
+<li class="level-2">
+  <a href="mixed-hodge-structures.html"><span class="toc_ref">74</span> <span class="toc_entry">Mixed Hodge Structures</span></a>
+</li>
+<li class="level-2">
+  <a href="absolute-hodge.html"><span class="toc_ref">75</span> <span class="toc_entry">Absolute Hodge Classes</span></a>
+</li>
+<li class="level-2">
+  <a href="tate-conjecture.html"><span class="toc_ref">76</span> <span class="toc_entry">The Tate Conjecture</span></a>
+</li>
+<li class="level-2">
+  <a href="standard-conjectures.html"><span class="toc_ref">77</span> <span class="toc_entry">The Standard Conjectures and Motives</span></a>
+</li>
+</ul>
+</li>
+<li class="level-1">
+  <a href="part-miscellany.html"><span class="toc_ref">X</span> <span class="toc_entry">Miscellany</span></a>
+  <ul><li class="level-2">
+  <a href="Bibliography.html"><span class="toc_ref">78</span> <span class="toc_entry">Bibliography</span></a>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+
+<main class="content" id="main">
+<ol class="breadcrumbs">
+<li><a href="index.html"> The Hodge Project</a></li><li><a href="part-hodge-theory.html">IX Hodge Theory</a></li><li><a href="hodge-structures.html">66 Hodge Structures</a></li></ol>
+
+<article class="main-text">
+<h1 id="hodge-structures:section-decomposition">66.8 Decomposing Hodge structures<a class="tag" href="tag/03JK.html" title="Permanent link: tag 03JK">03JK</a></h1>
+<p class="status-banner status-complete"><strong>Complete.</strong> This chapter is written; its proofs await independent checking.</p>
+
+<p>By Theorem&#160;<a href="hodge-structures-section-polarisations.html#hodge-structures:theorem-semisimple">66.5.3</a> a polarisable \(\mathbb {Q}\)-Hodge structure is a direct sum of irreducible ones. What are the pieces, and how does one find them? Over \(\mathbb {R}\) the answer is trivial, over \(\mathbb {Q}\) it is the arithmetic heart of the subject, and over \(\mathbb {Z}\) the statement is false. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="hodge-structures:proposition-real-classification">
+  <div class="proposition_thmheading"><a class="tag" href="tag/03JL.html" title="Permanent link: tag 03JL">03JL</a>
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">66.8.1</span>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> Every \(\mathbb {R}\)-Hodge structure of weight \(k\) is a direct sum of copies of the following irreducible ones: </p>
+<ol class="enumerate">
+  <li><p>for \(p {\gt} q\), \(p + q = k\), the structure \(S_{p,q}\) of dimension \(2\) with underlying space \(\mathbb {C}\), regarded as a real vector space, and Hodge numbers \(h^{p,q} = h^{q,p} = 1\); </p>
+</li>
+  <li><p>for \(k = 2p\) the structure \(\mathbb {R}(-p)\) of dimension \(1\). </p>
+</li>
+</ol>
+<p> So over \(\mathbb {R}\) a Hodge structure is determined up to isomorphism by its Hodge numbers. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000002954">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p>For \(p {\gt} q\) choose a basis \(v_1, \ldots , v_r\) of \(H^{p,q}\). Then \(v_j, \bar v_j\) span a complex subspace that is stable under conjugation, so it is the complexification of the real plane spanned by \(\operatorname {Re}v_j\) and \(\operatorname {Im}v_j\). This is a Hodge structure with the Hodge numbers of \(S_{p,q}\), and \(H\) is the sum of these planes and of \(H_\mathbb {R}\cap H^{p,p}\) if \(k = 2p\), which is a sum of copies of \(\mathbb {R}(-p)\). Two structures of dimension \(2\) with \(h^{p,q} = h^{q,p} = 1\) are isomorphic: map \(v\) to \(v^{\prime }\) and \(\bar v\) to \(\bar v^{\prime }\). They are irreducible, because a real line in them would be of type \((p^{\prime }, p^{\prime })\) for some \(p^{\prime }\). </p>
+
+  </div>
+</div>
+<p>All the interest of \(\mathbb {Q}\)-Hodge structures lies therefore in the position of the rational subspace \(H_\mathbb {Q}\) with respect to this trivial decomposition. Here is the basic example. </p>
+<div class="example_thmwrapper theorem-style-definition" id="hodge-structures:example-square-elliptic">
+  <div class="example_thmheading"><a class="tag" href="tag/03JM.html" title="Permanent link: tag 03JM">03JM</a><a class="graph-link" href="graph.html?tag=03JM" title="Dependencies of tag 03JM: what it uses and what uses it" aria-label="Dependency graph of tag 03JM"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">66.8.2</span>
+  </div>
+  <div class="example_thmcontent">
+  <p> <em>The middle cohomology of \(E \times E\).</em> Let \(H = H^1(E; \mathbb {Q})\) for an elliptic curve \(E\). Then </p>
+<div class="displaymath" id="a0000002955">
+  \[  H^2(E \times E; \mathbb {Q}) = \mathbb {Q}(-1)^2 \oplus (H \otimes H), \qquad H \otimes H = \Lambda ^2H \oplus \mathrm{Sym}^2H = \mathbb {Q}(-1) \oplus \mathrm{Sym}^2H,  \]
+</div>
+<p> where \(\mathrm{Sym}^2H\) has Hodge numbers \((1, 1, 1)\). Is it irreducible? Its Hodge classes are found by counting: the Hodge classes of \(H^2(E \times E; \mathbb {Q})\) form \(\mathrm{NS}(E \times E) \otimes \mathbb {Q}\), of dimension \(2 + \operatorname {rank}\operatorname {End}(E)\) (Exercise&#160;<a href="abelian-varieties-section-exercises.html#abelian-varieties:exercise-ns-product">61.7.1</a>), and three dimensions are accounted for by the summands \(\mathbb {Q}(-1)\). </p>
+<ul class="itemize">
+  <li><p>If \(\operatorname {End}(E) = \mathbb {Z}\), then \(\mathrm{Sym}^2H\) has no nonzero Hodge classes. It is irreducible: in a decomposition \(W \oplus W^{\prime }\) the one-dimensional space of type \((2,0)\) lies in one summand, say \(W\), hence also that of type \((0,2)\), and \(W^{\prime }\) is of type \((1,1)\), so it consists of Hodge classes and is zero. </p>
+</li>
+  <li><p>If \(E\) has complex multiplication, there is one more Hodge class, and \(\mathrm{Sym}^2H = \mathbb {Q}(-1) \oplus T\) with \(T\) of dimension \(2\) and Hodge numbers \((1, 0, 1)\). </p>
+</li>
+</ul>
+<p> The real Hodge structures are isomorphic in both cases; the difference is arithmetic. </p>
+
+  </div>
+</div>
+<h2 id="hodge-structures:subsection-transcendental">66.8.1 The transcendental part<a class="tag" href="tag/03JN.html" title="Permanent link: tag 03JN">03JN</a></h2>
+
+<p>For a surface, the Hodge classes in \(H^2\) are accounted for by curves. What remains is the transcendental part, which carries the holomorphic \(2\)-forms. </p>
+<div class="proposition_thmwrapper theorem-style-plain" id="hodge-structures:proposition-transcendental">
+  <div class="proposition_thmheading"><a class="tag" href="tag/03JO.html" title="Permanent link: tag 03JO">03JO</a><a class="graph-link" href="graph.html?tag=03JO" title="Dependencies of tag 03JO: what it uses and what uses it" aria-label="Dependency graph of tag 03JO"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">66.8.3</span>
+  </div>
+  <div class="proposition_thmcontent">
+  <p> Let \(H\) be a \(\mathbb {Q}\)-Hodge structure of weight \(2\) with \(H^{p,q} = 0\) unless \(p, q \geq 0\), polarised by \(Q\), and let \(T = \mathrm{Hdg}(H)^\perp \) be the orthogonal complement of the Hodge classes. </p>
+<ol class="enumerate">
+  <li><p>\(H = \mathrm{Hdg}(H) \oplus T\), and \(T\) is the smallest sub-Hodge structure of \(H\) with \(H^{2,0} \subseteq T_\mathbb {C}\). </p>
+</li>
+  <li><p>If \(h^{2,0} = 1\), then \(T\) is irreducible. </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000002956">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p>(1) \(\mathrm{Hdg}(H)\) is a sub-Hodge structure of type \((1,1)\), so the decomposition holds by the proof of Theorem&#160;<a href="hodge-structures-section-polarisations.html#hodge-structures:theorem-semisimple">66.5.3</a>. As \(Q\) pairs \(H^{2,0}\) only with \(H^{0,2}\), \(H^{2,0}\) is orthogonal to \(\mathrm{Hdg}(H)\), hence contained in \(T_\mathbb {C}\). Let \(W\) be any sub-Hodge structure with \(H^{2,0} \subseteq W_\mathbb {C}\). Then \(H^{0,2} \subseteq W_\mathbb {C}\) as well. From \(H = W \oplus W^\perp \) we see that \(W^\perp \) has type \((1,1)\), so \(W^\perp \subseteq \mathrm{Hdg}(H)\), and taking orthogonal complements \(T \subseteq W\). </p>
+<p>(2) If \(T = W \oplus W^{\prime }\) is a decomposition into sub-Hodge structures, then \(H^{2,0} = W^{2,0} \oplus W^{\prime 2,0}\) is one-dimensional, so it lies in one summand, say in \(W_\mathbb {C}\). By minimality \(W = T\). </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="hodge-structures:theorem-endomorphisms-transcendental">
+  <div class="theorem_thmheading"><a class="tag" href="tag/03JP.html" title="Permanent link: tag 03JP">03JP</a><a class="graph-link" href="graph.html?tag=03JP" title="Dependencies of tag 03JP: what it uses and what uses it" aria-label="Dependency graph of tag 03JP"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">66.8.4</span>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> In the situation of Proposition&#160;<a href="hodge-structures-section-decomposition.html#hodge-structures:proposition-transcendental">66.8.3</a>(2), \(K = \operatorname {End}_{\mathrm{HS}}(T)\) is a field of finite degree over \(\mathbb {Q}\), and \([K : \mathbb {Q}]\) divides \(\dim _\mathbb {Q}T\). It is either totally real or a CM field, that is, a totally imaginary quadratic extension of a totally real field. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000002957">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p><em>\(K\) is a field.</em> An endomorphism \(\varphi \) of \(T\) maps the line \(T^{2,0}\) to itself, so it acts there by a number \(\varepsilon (\varphi ) \in \mathbb {C}\), and \(\varepsilon \colon K \to \mathbb {C}\) is a homomorphism of \(\mathbb {Q}\)-algebras. If \(\varepsilon (\varphi ) = 0\), then \(\ker \varphi \) is a sub-Hodge structure of \(T\) whose complexification contains \(T^{2,0}\), so \(\ker \varphi = T\) by Proposition&#160;<a href="hodge-structures-section-decomposition.html#hodge-structures:proposition-transcendental">66.8.3</a>. So \(\varepsilon \) is injective, and \(K\) is a commutative domain of finite dimension over \(\mathbb {Q}\), hence a field. The space \(T\) is a vector space over \(K\), which gives the divisibility. </p>
+<p><em>The involution.</em> Let \(\varphi ^*\) be the adjoint, \(Q(\varphi x, y) = Q(x, \varphi ^*y)\). It is again an endomorphism of the Hodge structure \(T\), because the conditions \(\varphi (T^{p,q}) \subseteq T^{p,q}\) are dual to each other under \(Q\). Let \(h(x, y) = Q(Cx, \bar y)\), the positive definite Hermitian form on \(T_\mathbb {C}\) of Proposition&#160;<a href="hodge-structures-section-polarisations.html#hodge-structures:proposition-automorphisms-finite">66.5.5</a>. As \(\varphi \) commutes with \(C\) and is real, \(\varphi ^*\) is also the adjoint for \(h\). By the primitive element theorem (Theorem&#160;<a href="fields-section-finite-fields.html#fields:theorem-primitive-element">9.6.3</a>) \(K = \mathbb {Q}(\theta )\) for some \(\theta \). The operator \(\theta \) commutes with \(\theta ^* \in K\), so it is normal for \(h\), and \(T_\mathbb {C}\) has an \(h\)-orthonormal basis of eigenvectors of \(\theta \) (Theorem&#160;<a href="linear-algebra-section-inner-product.html#linear-algebra:theorem-spectral">11.10.6</a>). These are eigenvectors of every \(\varphi \in K\), which is a polynomial in \(\theta \), and if \(\varphi v = \sigma (\varphi )v\) for such a basis vector \(v\), then \(\varphi ^*v = \overline{\sigma (\varphi )}v\). Here \(\sigma \colon K \to \mathbb {C}\) is a field embedding, and <em>every</em> embedding occurs, since \(T_\mathbb {C}= T \otimes _\mathbb {Q}\mathbb {C}\) is a nonzero free module over \(K \otimes _\mathbb {Q}\mathbb {C}\cong \prod _\sigma \mathbb {C}\). Therefore </p>
+<div class="displaymath" id="a0000002958">
+  \[  \sigma (\varphi ^*) = \overline{\sigma (\varphi )} \qquad \text{for all } \varphi \in K \text{ and all embeddings } \sigma .  \]
+</div>
+<p><em>Conclusion.</em> Let \(K_0 = \{ \varphi : \varphi ^* = \varphi \} \). Then \(\sigma (K_0) \subseteq \mathbb {R}\) for all \(\sigma \), and every embedding of \(K_0\) extends to \(K\), so \(K_0\) is totally real. If \(K = K_0\) we are done. Otherwise \(*\) is an automorphism of order \(2\) and \([K : K_0] = 2\). If \(\sigma (K) \subseteq \mathbb {R}\) for some \(\sigma \), the formula gives \(\sigma (\varphi ^*) = \sigma (\varphi )\) for all \(\varphi \), so \(*\) would be the identity. Hence no embedding of \(K\) is real. </p>
+
+  </div>
+</div>
+<p>This theorem is due to Zarhin, for K3 surfaces. It says that the extra symmetries of the transcendental part are very restricted, exactly like the endomorphisms of an elliptic curve (Example&#160;<a href="hodge-structures-section-weight-one.html#hodge-structures:example-complex-multiplication">66.7.5</a>): in Example&#160;<a href="hodge-structures-section-decomposition.html#hodge-structures:example-square-elliptic">66.8.2</a> one finds \(K = \mathbb {Q}\) if \(\operatorname {End}(E) = \mathbb {Z}\), and \(K = \mathbb {Q}(\tau )\) if \(E\) has complex multiplication (Exercise&#160;<a href="hodge-structures-section-exercises.html#hodge-structures:exercise-transcendental-cm">66.9.4</a>). </p>
+<h2 id="hodge-structures:subsection-subtori">66.8.2 Complements of subtori<a class="tag" href="tag/03JQ.html" title="Permanent link: tag 03JQ">03JQ</a></h2>
+
+<p>In weight one the semisimplicity theorem is a statement about tori. A complex subtorus of \(T = V/\Lambda \) is the image of a complex subspace \(V^{\prime } \subseteq V\) in which \(V^{\prime } \cap \Lambda \) is a lattice. </p>
+<div class="corollary_thmwrapper theorem-style-plain" id="hodge-structures:corollary-poincare-reducibility">
+  <div class="corollary_thmheading"><a class="tag" href="tag/03JR.html" title="Permanent link: tag 03JR">03JR</a><a class="graph-link" href="graph.html?tag=03JR" title="Dependencies of tag 03JR: what it uses and what uses it" aria-label="Dependency graph of tag 03JR"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="corollary_thmcaption">
+    Corollary
+    </span>
+    <span class="corollary_thmlabel">66.8.5</span>
+    <span class="corollary_thmtitle">Poincaré reducibility</span>
+  </div>
+  <div class="corollary_thmcontent">
+  <p> Let \(A\) be an abelian variety and \(B \subseteq A\) a complex subtorus. Then there is a subtorus \(B^{\prime } \subseteq A\) such that \(B + B^{\prime } = A\) and \(B \cap B^{\prime }\) is finite. So \(B \times B^{\prime } \to A\) is an isogeny, and every abelian variety is isogenous to a product of simple ones. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000002959">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p>By Theorem&#160;<a href="hodge-structures-section-weight-one.html#hodge-structures:theorem-weight-one">66.7.1</a> \(H = H_1(A; \mathbb {Q})\) is polarisable, and \(W = H_1(B; \mathbb {Q})\) is a sub-Hodge structure. By Theorem&#160;<a href="hodge-structures-section-polarisations.html#hodge-structures:theorem-semisimple">66.5.3</a>, \(H = W \oplus W^{\prime }\) for a sub-Hodge structure \(W^{\prime }\). Then \(\Lambda ^{\prime } = \Lambda \cap W^{\prime }\) is a lattice in the complex subspace \(V^{\prime } = W^{\prime }_\mathbb {R}\) of \(V\), so \(B^{\prime } = V^{\prime }/\Lambda ^{\prime }\) is a subtorus. The sum \((\Lambda \cap W) \oplus \Lambda ^{\prime }\) has finite index in \(\Lambda \), as both span \(H\) over \(\mathbb {Q}\), so \(B \times B^{\prime } \to A\) is an isogeny (Proposition&#160;<a href="abelian-varieties-section-tori.html#abelian-varieties:proposition-torsion">61.2.4</a>). The last statement follows by induction on the dimension. </p>
+
+  </div>
+</div>
+<div class="counterexample_thmwrapper theorem-style-definition" id="hodge-structures:counterexample-explicit-torus">
+  <div class="counterexample_thmheading"><a class="tag" href="tag/03JS.html" title="Permanent link: tag 03JS">03JS</a><a class="graph-link" href="graph.html?tag=03JS" title="Dependencies of tag 03JS: what it uses and what uses it" aria-label="Dependency graph of tag 03JS"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="counterexample_thmcaption">
+    Counterexample
+    </span>
+    <span class="counterexample_thmlabel">66.8.6</span>
+  </div>
+  <div class="counterexample_thmcontent">
+  <p> <em>An explicit non-algebraic torus.</em> Let \(\Lambda \subseteq \mathbb {C}^2\) be the group generated by </p>
+<div class="displaymath" id="a0000002960">
+  \[  (1, 0), \quad (i, 0), \quad (0, 1), \quad (\sqrt2, i) .  \]
+</div>
+<p> These vectors are linearly independent over \(\mathbb {R}\), so \(T = \mathbb {C}^2/\Lambda \) is a complex torus. Put \(E = \mathbb {C}/\mathbb {Z}[i]\). The inclusion of the first coordinate axis gives a subtorus \(B \cong E\), and the second coordinate gives a surjective homomorphism \(\pi \colon T \to E\) with kernel \(B\). So \(T\) is built from two copies of an elliptic curve, which is as algebraic as possible. Nevertheless \(T\) is not projective. </p>
+<p>Indeed, otherwise there would be a subtorus \(B^{\prime }\) as in Corollary&#160;<a href="hodge-structures-section-decomposition.html#hodge-structures:corollary-poincare-reducibility">66.8.5</a>. It is the image of a complex line \(V^{\prime } \neq \mathbb {C}\times \{ 0\} \), so \(V^{\prime } = \{ (cz, z) : z \in \mathbb {C}\} \) for some \(c \in \mathbb {C}\), and \(V^{\prime }\) is spanned by \(V^{\prime } \cap \Lambda _\mathbb {Q}\), which is mapped isomorphically onto \(\mathbb {Q}(i)\) by the second coordinate. So \((c, 1)\) and \((ci, i)\) lie in \(\Lambda _\mathbb {Q}= \Lambda \otimes \mathbb {Q}\). The elements of \(\Lambda _\mathbb {Q}\) with second coordinate \(1\) have first coordinate in \(\mathbb {Q}(i)\), and those with second coordinate \(i\) have first coordinate in \(\sqrt2 + \mathbb {Q}(i)\). Hence \(c \in \mathbb {Q}(i)\) and \(ci \in \sqrt2 + \mathbb {Q}(i)\), so \(\sqrt2 \in \mathbb {Q}(i)\), a contradiction. </p>
+<p>With \((b, i)\) in place of \((\sqrt2, i)\) the same argument shows that \(T_b\) is not projective for all \(b \notin \mathbb {Q}(i)\), while for \(b \in \mathbb {Q}(i)\) it is isogenous to \(E \times E\) and projective. In the family \(T_b\), \(b \in \mathbb {C}\), the algebraic tori form a countable dense subset. In terms of Hodge structures, \(H_1(T_b; \mathbb {Q})\) is an extension of \(H_1(E; \mathbb {Q})\) by \(H_1(E; \mathbb {Q})\), and it splits if and only if it is polarisable. </p>
+
+  </div>
+</div>
+<div class="counterexample_thmwrapper theorem-style-definition" id="hodge-structures:counterexample-integral-complement">
+  <div class="counterexample_thmheading"><a class="tag" href="tag/03JT.html" title="Permanent link: tag 03JT">03JT</a><a class="graph-link" href="graph.html?tag=03JT" title="Dependencies of tag 03JT: what it uses and what uses it" aria-label="Dependency graph of tag 03JT"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="counterexample_thmcaption">
+    Counterexample
+    </span>
+    <span class="counterexample_thmlabel">66.8.7</span>
+  </div>
+  <div class="counterexample_thmcontent">
+  <p> <em>Over \(\mathbb {Z}\) there need not be complements</em>, even for polarised structures. Let \(H_\mathbb {Z}\) be the Hodge structure \(H_1(E; \mathbb {Z})\) of an elliptic curve and \(M = H_\mathbb {Z}\oplus H_\mathbb {Z}\), polarised by \(Q \oplus Q\). The diagonal \(W = \{ (x, x)\} \) is a sub-Hodge structure with orthogonal complement \(W^\perp = \{ (x, -x)\} \), and \(W \oplus W^\perp = \{ (x, y) : x \equiv y \bmod 2\} \) has index \(4\) in \(M\). (Here \(W\) has another complement, \(H_\mathbb {Z}\oplus 0\), which is not orthogonal.) The corresponding isogeny \(E \times E \to E \times E\), \((u, v) \mapsto (u + v, u - v)\), has kernel \(\{ (u, u) : 2u = 0\} \) of order \(4\). There are also abelian surfaces isogenous to a product of elliptic curves but not isomorphic to one; for these a sub-Hodge structure of \(H_1\) has no integral complement at all (Exercise&#160;<a href="hodge-structures-section-exercises.html#hodge-structures:exercise-no-integral-complement">66.9.5</a>). </p>
+
+  </div>
+</div>
+
+</article>
+
+
+
+<nav class="page-nav" aria-label="Previous and next">
+<a class="prev" href="hodge-structures-section-weight-one.html"><span class="dir">Previous</span> Weight one and complex tori</a><a class="next" href="hodge-structures-section-exercises.html"><span class="dir">Next</span> Exercises</a></nav>
+</main>
+</div>
+
+<script src="js/site.js?v=9473284ac4"></script>
+</body>
+</html>
