@@ -153,19 +153,25 @@ MathJax.Hub.Config({
   <a href="sheaf-cohomology-section-soft.html"><span class="toc_ref">26.4</span> <span class="toc_entry">Soft and fine sheaves</span></a>
 </li>
 <li class="level-3">
-  <a href="sheaf-cohomology-section-cech.html"><span class="toc_ref">26.5</span> <span class="toc_entry">Čech cohomology</span></a>
+  <a href="sheaf-cohomology-section-circle.html"><span class="toc_ref">26.5</span> <span class="toc_entry">A first computation: maps to the circle</span></a>
+</li>
+<li class="level-3">
+  <a href="sheaf-cohomology-section-cech.html"><span class="toc_ref">26.6</span> <span class="toc_entry">Čech cohomology</span></a>
 </li>
 <li class="level-3 active current">
-  <a href="sheaf-cohomology-section-singular.html"><span class="toc_ref">26.6</span> <span class="toc_entry">Comparison with singular cohomology</span></a>
+  <a href="sheaf-cohomology-section-singular.html"><span class="toc_ref">26.7</span> <span class="toc_entry">Comparison with singular cohomology</span></a>
 </li>
 <li class="level-3">
-  <a href="sheaf-cohomology-section-hypercohomology.html"><span class="toc_ref">26.7</span> <span class="toc_entry">Hypercohomology and the Leray spectral sequence</span></a>
+  <a href="sheaf-cohomology-section-hypercohomology.html"><span class="toc_ref">26.8</span> <span class="toc_entry">Hypercohomology and the Leray spectral sequence</span></a>
 </li>
 <li class="level-3">
-  <a href="sheaf-cohomology-section-compact-supports.html"><span class="toc_ref">26.8</span> <span class="toc_entry">Cohomology with compact supports</span></a>
+  <a href="sheaf-cohomology-section-base-change.html"><span class="toc_ref">26.9</span> <span class="toc_entry">Closed subspaces, fibres and homotopy invariance</span></a>
 </li>
 <li class="level-3">
-  <a href="sheaf-cohomology-section-exercises.html"><span class="toc_ref">26.9</span> <span class="toc_entry">Exercises</span></a>
+  <a href="sheaf-cohomology-section-compact-supports.html"><span class="toc_ref">26.10</span> <span class="toc_entry">Cohomology with compact supports</span></a>
+</li>
+<li class="level-3">
+  <a href="sheaf-cohomology-section-exercises.html"><span class="toc_ref">26.11</span> <span class="toc_entry">Exercises</span></a>
 </li>
 </ul>
 </li>
@@ -359,30 +365,62 @@ MathJax.Hub.Config({
 <li><a href="index.html"> The Hodge Project</a></li><li><a href="part-sheaves.html">IV Sheaves</a></li><li><a href="sheaf-cohomology.html">26 Sheaf Cohomology</a></li></ol>
 
 <article class="main-text">
-<h1 id="sheaf-cohomology:section-singular">26.6 Comparison with singular cohomology<a class="tag" href="tag/010R.html" title="Permanent link: tag 010R">010R</a></h1>
+<h1 id="sheaf-cohomology:section-singular">26.7 Comparison with singular cohomology<a class="tag" href="tag/010R.html" title="Permanent link: tag 010R">010R</a></h1>
 <p class="status-banner status-complete"><strong>Complete.</strong> This chapter is written; its proofs await independent checking.</p>
 
+<p>The sheaf of singular cochains is the bridge between the two theories. Singular cochains form a presheaf \(U \mapsto C^p(U; A)\), which is not a sheaf for \(p \geq 1\): a cochain is a function on <em>all</em> singular simplices, and a simplex that is not contained in any member of a cover is not seen by the restrictions to the cover. The next lemma computes the sections of the sheafification. </p>
+<div class="lemma_thmwrapper theorem-style-plain" id="sheaf-cohomology:lemma-presheaf-gluing">
+  <div class="lemma_thmheading"><a class="tag" href="tag/03HW.html" title="Permanent link: tag 03HW">03HW</a><a class="graph-link" href="graph.html?tag=03HW" title="Dependencies of tag 03HW: what it uses and what uses it" aria-label="Dependency graph of tag 03HW"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">26.7.1</span>
+  </div>
+  <div class="lemma_thmcontent">
+  <p> Let \(X\) be paracompact Hausdorff and \(P\) a presheaf of abelian groups that satisfies the gluing axiom for covers of \(X\) (but perhaps not uniqueness): if \(X = \bigcup _jW_j\) and \(s_j \in P(W_j)\) agree on all \(W_j \cap W_k\), there is \(s \in P(X)\) with \(s|_{W_j} = s_j\). Then \(\theta \colon P(X) \to P^\# (X)\) is surjective, and its kernel consists of the sections that restrict to \(0\) on the members of some open cover. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000979">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p>A section is in the kernel exactly when all its germs vanish, which is the second statement. Let \(s \in P^\# (X)\). There are a locally finite open cover \((U_i)\) and \(s_i \in P(U_i)\) with \(\theta (s_i) = s|_{U_i}\), and an open cover \((V_i)\) with \(\overline{V_i} \subseteq U_i\). For each \(x\) choose \(W_x\) as in Lemma&#160;<a href="sheaf-cohomology-section-cech.html#sheaf-cohomology:lemma-small-neighbourhoods">26.6.6</a>, so small that the restrictions \(s_i|_{W_x}\), for the finitely many \(i\) with \(x \in \overline{V_i}\), all coincide; they have the same germ \(s(x)\). Call this common restriction \(t_x \in P(W_x)\). If \(z \in W_x \cap W_y\), choose \(k\) with \(z \in V_k\). Then \(W_x\) and \(W_y\) meet \(\overline{V_k}\), so \(x, y \in \overline{V_k}\) by property (2) of that lemma, and \(t_x\) and \(t_y\) are both restrictions of \(s_k\); so they agree on \(W_x \cap W_y\). By hypothesis the \(t_x\) glue to \(t \in P(X)\), and \(\theta (t) = s\). </p>
+
+  </div>
+</div>
 <div class="theorem_thmwrapper theorem-style-plain" id="sheaf-cohomology:theorem-singular-comparison">
   <div class="theorem_thmheading"><a class="tag" href="tag/010S.html" title="Permanent link: tag 010S">010S</a><a class="graph-link" href="graph.html?tag=010S" title="Dependencies of tag 010S: what it uses and what uses it" aria-label="Dependency graph of tag 010S"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
     <span class="theorem_thmcaption">
     Theorem
     </span>
-    <span class="theorem_thmlabel">26.6.1</span>
+    <span class="theorem_thmlabel">26.7.2</span>
   </div>
   <div class="theorem_thmcontent">
   <p> Let \(X\) be a paracompact Hausdorff, locally contractible space (for instance a manifold or a CW complex) and \(A\) an abelian group. Then \(H^p(X, A_X) \cong H^p(X; A)\), the singular cohomology, naturally in \(X\) (and compatibly with cup products <span class="cite">[<a href="Bibliography.html#bredon-sheaf" >Bre97</a>, Chapter III]</span>). </p>
 
   </div>
 </div>
-<div class="proof_wrapper" id="a0000000967">
+<div class="proof_wrapper" id="a0000000980">
   <div class="proof_heading">
     <span class="proof_caption">
-    Sketch of proof
+    Proof
     </span>
     <span class="expand-proof">â–¼</span>
   </div>
   <div class="proof_content">
-  <p> Let \(\mathcal{S}^p\) be the sheafification of the presheaf \(U \mapsto C^p(U; A)\) of singular cochains. Since every point has arbitrarily small contractible neighbourhoods, the stalks of the cohomology presheaves \(U \mapsto H^p(U; A)\) vanish for \(p {\gt} 0\) and equal \(A\) for \(p = 0\), so \(0 \to A_X \to \mathcal{S}^\bullet \) is a resolution (sheafification preserves stalks and stalks are exact). The omitted verifications are that the sheaves \(\mathcal{S}^p\) are soft on a paracompact space, and that \(\Gamma (X, \mathcal{S}^\bullet ) = C^\bullet (X; A)/C^\bullet _0(X; A)\), where \(C^\bullet _0\) consists of cochains vanishing on sufficiently small simplices of some open cover, which is acyclic by the subdivision argument of Proposition&#160;<a href="singular-homology-section-excision.html#singular-homology:proposition-small-chains">21.5.3</a>; see <span class="cite">[<a href="Bibliography.html#bredon-sheaf" >Bre97</a>, Chapter III]</span>. Then Theorem&#160;<a href="sheaf-cohomology-section-soft.html#sheaf-cohomology:theorem-soft-acyclic">26.4.5</a> gives \(H^p(X, A_X) \cong H^p(C^\bullet (X; A)/C_0^\bullet ) \cong H^p(X; A)\). </p>
+  <p>Let \(\mathcal{S}^p\) be the sheafification of the presheaf \(U \mapsto C^p(U; A)\) of singular cochains, with the differentials induced by \(\delta \). </p>
+<p><em>Step 1: \(A_X \to \mathcal{S}^\bullet \) is a resolution.</em> Sheafification does not change stalks, and directed colimits commute with cohomology, so the cohomology of the complex of stalks at \(x\) is \(\operatorname *{colim}_{U \ni x}H^p(U; A)\). Every neighbourhood of \(x\) contains a contractible one, for which \(H^p\) is \(A\) for \(p = 0\) and \(0\) for \(p {\gt} 0\) (Theorem&#160;<a href="singular-cohomology-section-cochains.html#singular-cohomology:theorem-axioms">22.2.2</a>). So the colimit is \(A\), respectively \(0\), and the sequence \(0 \to A_X \to \mathcal{S}^0 \to \mathcal{S}^1 \to \cdots \) is exact on stalks. </p>
+<p><em>Step 2: each \(\mathcal{S}^p\) is fine.</em> Let \((U_i)_{i \in I}\) be a locally finite open cover and \((V_i)\) an open cover with \(\overline{V_i} \subseteq U_i\). Well-order \(I\) and put \(E_i = V_i \setminus \bigcup _{j {\lt} i}V_j\). The sets \(E_i\) are disjoint and cover \(X\). For a cochain \(c \in C^p(U; A)\) define \((\eta _ic)(\sigma ) = c(\sigma )\) if the first vertex \(\sigma (e_0)\) lies in \(E_i\), and \((\eta _ic)(\sigma ) = 0\) otherwise. This is compatible with restrictions, so it defines an endomorphism \(\eta _i\) of \(\mathcal{S}^p\). It vanishes over \(X \setminus \overline{V_i}\), so \(\operatorname {supp}\eta _i \subseteq \overline{V_i} \subseteq U_i\); and \(\sum _i\eta _i = \mathrm{id}\), since the first vertex of \(\sigma \) lies in exactly one \(E_i\). (The \(\eta _i\) need not commute with \(\delta \), and this is not required.) So \(H^p(X, A_X) \cong H^p(\Gamma (X, \mathcal{S}^\bullet ))\) by Theorem&#160;<a href="sheaf-cohomology-section-soft.html#sheaf-cohomology:theorem-soft-acyclic">26.4.5</a>. </p>
+<p><em>Step 3: the global sections.</em> The presheaf \(C^p(-; A)\) satisfies the gluing axiom: if \(c_j \in C^p(W_j; A)\) agree on intersections, put \(c(\sigma ) = c_j(\sigma )\) if \(\sigma \) has image in some \(W_j\) and \(c(\sigma ) = 0\) otherwise. By Lemma&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:lemma-presheaf-gluing">26.7.1</a>, \(\Gamma (X, \mathcal{S}^p) = C^p(X; A)/C^p_0\), where \(C^p_0\) is the group of cochains that vanish on all simplices contained in members of some open cover. It remains to show that the complex \(C^\bullet _0\) is acyclic. For an open cover \(\mathcal{U}\) let \(K_\mathcal {U}\) be the kernel of the surjective restriction map \(C^\bullet (X; A) \to \operatorname {Hom}(C^\mathcal {U}_\bullet (X), A)\) to small simplices. This map is a homotopy equivalence, as the dual of one (Proposition&#160;<a href="singular-homology-section-excision.html#singular-homology:proposition-small-chains">21.5.3</a>), so \(K_\mathcal {U}\) is acyclic by the long exact sequence. Two covers have a common refinement \(\mathcal{W}\), and then \(K_\mathcal {U} + K_{\mathcal{U}'} \subseteq K_\mathcal {W}\); so \(C^\bullet _0 = \bigcup _\mathcal {U}K_\mathcal {U}\) is a directed union of acyclic complexes, hence acyclic (Lemma&#160;<a href="poincare-duality-section-compact-supports.html#poincare-duality:lemma-directed-colimits">23.5.1</a>). Therefore </p>
+<div class="displaymath" id="a0000000981">
+  \[  H^p(X; A) \cong H^p\bigl(C^\bullet (X; A)/C^\bullet _0\bigr) = H^p(\Gamma (X, \mathcal{S}^\bullet )) \cong H^p(X, A_X) .  \]
+</div>
+<p><em>Naturality.</em> For a continuous map \(f \colon X \to Y\), pulling back cochains gives maps \(C^p(V; A) \to C^p(f^{-1}V; A)\) compatible with restrictions, hence a morphism of resolutions \(\mathcal{S}^\bullet _Y \to f_*\mathcal{S}^\bullet _X\) over \(A_Y \to f_*A_X\), which on global sections is induced by \(f^\# \). </p>
 
   </div>
 </div>
@@ -391,7 +429,7 @@ MathJax.Hub.Config({
     <span class="example_thmcaption">
     Example
     </span>
-    <span class="example_thmlabel">26.6.2</span>
+    <span class="example_thmlabel">26.7.3</span>
   </div>
   <div class="example_thmcontent">
   <p> \(H^p(\mathbb {R}^n, \mathbb {Z}) = 0\) for \(p {\gt} 0\), \(H^p(S^n, \mathbb {Z})\) is \(\mathbb {Z}\) for \(p = 0, n\), and on a closed oriented surface of genus \(g\), \(H^1(\Sigma _g, \mathbb {Z}) \cong \mathbb {Z}^{2g}\). On spaces that are not locally contractible sheaf and singular cohomology can differ: for the topologist’s sine curve \(T\) of Counterexample&#160;<a href="general-topology-section-connectedness.html#general-topology:counterexample-sine-curve">18.5.8</a>, singular cohomology sees two path components, \(H^0(T; \mathbb {Z}) = \mathbb {Z}^2\), while \(H^0(T, \mathbb {Z}_T) = \mathbb {Z}\) since \(T\) is connected. </p>
@@ -403,14 +441,62 @@ MathJax.Hub.Config({
     <span class="example_thmcaption">
     Example
     </span>
-    <span class="example_thmlabel">26.6.3</span>
+    <span class="example_thmlabel">26.7.4</span>
   </div>
   <div class="example_thmcontent">
-  <p> Cover \(S^1\) by two open arcs \(U\), \(V\) with \(U \cap V = W_1 \sqcup W_2\), two disjoint arcs. Let \(\mathcal{L}\) be the local system of rank one with monodromy \(-1\), obtained by gluing \(\mathbb {Z}_U\) and \(\mathbb {Z}_V\) by the identity over \(W_1\) and by \(-1\) over \(W_2\) (Proposition&#160;<a href="sheaves-section-sheaves.html#sheaves:proposition-gluing">25.2.5</a> and Definition&#160;<a href="sheaves-section-local-systems.html#sheaves:definition-local-system">25.5.1</a>). The arcs and their intersections are homeomorphic to intervals, so the constant sheaf \(\mathbb {Z}\) has no higher cohomology on them (Theorem&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:theorem-singular-comparison">26.6.1</a>), and Leray’s theorem (Theorem&#160;<a href="sheaf-cohomology-section-cech.html#sheaf-cohomology:theorem-leray">26.5.3</a>) lets us compute with the cover \(\{ U, V\} \). In the trivialisation over \(V\), the Čech complex is \(\mathbb {Z}^2 \to \mathbb {Z}^2\), \((a, b) \mapsto (b - a, b + a)\), one coordinate for each \(W_i\). Its kernel is \(0\) and its image is \(\{ (x, y) : x \equiv y \pmod2\} \), so </p>
-<div class="displaymath" id="a0000000968">
+  <p> Cover \(S^1\) by two open arcs \(U\), \(V\) with \(U \cap V = W_1 \sqcup W_2\), two disjoint arcs. Let \(\mathcal{L}\) be the local system of rank one with monodromy \(-1\), obtained by gluing \(\mathbb {Z}_U\) and \(\mathbb {Z}_V\) by the identity over \(W_1\) and by \(-1\) over \(W_2\) (Proposition&#160;<a href="sheaves-section-sheaves.html#sheaves:proposition-gluing">25.2.5</a> and Definition&#160;<a href="sheaves-section-local-systems.html#sheaves:definition-local-system">25.5.1</a>). The arcs and their intersections are homeomorphic to intervals, so the constant sheaf \(\mathbb {Z}\) has no higher cohomology on them (Theorem&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:theorem-singular-comparison">26.7.2</a>), and Leray’s theorem (Theorem&#160;<a href="sheaf-cohomology-section-cech.html#sheaf-cohomology:theorem-leray">26.6.3</a>) lets us compute with the cover \(\{ U, V\} \). In the trivialisation over \(V\), the Čech complex is \(\mathbb {Z}^2 \to \mathbb {Z}^2\), \((a, b) \mapsto (b - a, b + a)\), one coordinate for each \(W_i\). Its kernel is \(0\) and its image is \(\{ (x, y) : x \equiv y \pmod2\} \), so </p>
+<div class="displaymath" id="a0000000982">
   \[  H^0(S^1, \mathcal{L}) = 0, \qquad H^1(S^1, \mathcal{L}) \cong \mathbb {Z}/2 .  \]
 </div>
-<p> For the constant sheaf the differential is \((a, b) \mapsto (b - a, b - a)\), which gives \(H^0 = H^1 = \mathbb {Z}\), in accordance with Theorem&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:theorem-singular-comparison">26.6.1</a>. With coefficients in \(\mathbb {Q}\) the twisted local system has \(H^0 = H^1 = 0\), since the determinant \(2\) of the differential becomes invertible: a nontrivial local system can have vanishing rational cohomology on a space whose ordinary cohomology does not vanish. </p>
+<p> For the constant sheaf the differential is \((a, b) \mapsto (b - a, b - a)\), which gives \(H^0 = H^1 = \mathbb {Z}\), in accordance with Theorem&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:theorem-singular-comparison">26.7.2</a>. With coefficients in \(\mathbb {Q}\) the twisted local system has \(H^0 = H^1 = 0\), since the determinant \(2\) of the differential becomes invertible: a nontrivial local system can have vanishing rational cohomology on a space whose ordinary cohomology does not vanish. </p>
+
+  </div>
+</div>
+<h2 id="sheaf-cohomology:subsection-nerve">26.7.1 Computing with the nerve of a cover<a class="tag" href="tag/03HX.html" title="Permanent link: tag 03HX">03HX</a></h2>
+
+<p>If all nonempty finite intersections of the members of a cover are connected and have no higher cohomology with constant coefficients, the Čech complex depends only on <em>which</em> intersections are empty. Triangulated spaces have a natural cover of this kind. Let \(K\) be a finite simplicial complex: a finite set \(V\) of vertices with a set of nonempty subsets of \(V\), the <em>simplices</em>, that contains all one-element sets and every nonempty subset of each of its members. Its <em>realisation</em> \(|K|\) is the set of functions \(t \colon V \to [0, 1]\) with \(\sum _vt_v = 1\) whose support \(\{ v : t_v {\gt} 0\} \) is a simplex, a compact subspace of \(\mathbb {R}^V\). The <em>open star</em> of a vertex \(v\) is \(U_v = \{ t \in |K| : t_v {\gt} 0\} \). </p>
+<div class="theorem_thmwrapper theorem-style-plain" id="sheaf-cohomology:theorem-nerve">
+  <div class="theorem_thmheading"><a class="tag" href="tag/03HY.html" title="Permanent link: tag 03HY">03HY</a><a class="graph-link" href="graph.html?tag=03HY" title="Dependencies of tag 03HY: what it uses and what uses it" aria-label="Dependency graph of tag 03HY"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">26.7.5</span>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> Let \(K\) be a finite simplicial complex with totally ordered vertex set and \(A\) an abelian group. Let \(C^p(K; A)\) be the group of functions \(c\) that assign to each \(p\)-simplex \(\{ v_0 {\lt} \cdots {\lt} v_p\} \) of \(K\) an element \(c_{v_0 \cdots v_p} \in A\), with the differential </p>
+<div class="displaymath" id="a0000000983">
+  \[  (dc)_{v_0 \cdots v_{p+1}} = \sum _{k=0}^{p+1}(-1)^kc_{v_0 \cdots \widehat{v_k} \cdots v_{p+1}} .  \]
+</div>
+<p> Then \(H^p(|K|, A)\) is the \(p\)-th cohomology group of the complex \(C^\bullet (K; A)\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000984">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">â–¼</span>
+  </div>
+  <div class="proof_content">
+  <p>The open stars cover \(|K|\), and \(U_{v_0 \cdots v_p} = \{ t : t_{v_0} {\gt} 0, \ldots , t_{v_p} {\gt} 0\} \) is nonempty if and only if \(\{ v_0, \ldots , v_p\} \) is a simplex \(s\). In that case let \(b\) be the barycentre of \(s\), \(b_v = 1/(p+1)\) for \(v \in s\). For \(t \in U_{v_0 \cdots v_p}\) the support of \(t\) is a simplex containing \(s\), so the segment \((1 - \lambda )t + \lambda b\) stays in \(|K|\), and in \(U_{v_0 \cdots v_p}\). So this set is contractible. It is an open subset of the compact metrisable space \(|K|\), hence locally compact, Hausdorff and second countable, and so paracompact (Proposition&#160;<a href="general-topology-section-paracompactness.html#general-topology:proposition-exhaustion">18.10.7</a>), and the same straight-line contractions show that it is locally contractible. By Theorem&#160;<a href="sheaf-cohomology-section-singular.html#sheaf-cohomology:theorem-singular-comparison">26.7.2</a> it has the cohomology of a point, so the cover is acyclic for \(A\), and \(H^p(|K|, A) \cong \check{H}^p((U_v), A)\) by Theorem&#160;<a href="sheaf-cohomology-section-cech.html#sheaf-cohomology:theorem-leray">26.6.3</a>. Since \(A(U_{v_0 \cdots v_p}) = A\) for a simplex and \(0\) otherwise, the Čech complex is the one in the statement. </p>
+
+  </div>
+</div>
+<p>This is a finite computation: for a field \(A\) it is linear algebra with matrices whose entries are \(0\) and \(\pm 1\). In particular \(H^p(|K|, \mathbb {Z})\) is finitely generated, it vanishes above the dimension of \(K\), and \(\sum _p(-1)^p\operatorname {rank}H^p(|K|, \mathbb {Z}) = \sum _p(-1)^ps_p\), where \(s_p\) is the number of \(p\)-simplices. </p>
+<div class="example_thmwrapper theorem-style-definition" id="sheaf-cohomology:example-sphere-nerve">
+  <div class="example_thmheading"><a class="tag" href="tag/03HZ.html" title="Permanent link: tag 03HZ">03HZ</a><a class="graph-link" href="graph.html?tag=03HZ" title="Dependencies of tag 03HZ: what it uses and what uses it" aria-label="Dependency graph of tag 03HZ"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="3" cy="8" r="2" fill="currentColor"/><circle cx="13" cy="3.5" r="2" fill="currentColor"/><circle cx="13" cy="12.5" r="2" fill="currentColor"/><path d="M4.8 7.2 11.2 4.3M4.8 8.8l6.4 2.9" stroke="currentColor" stroke-width="1.3"/></svg></a>
+    <span class="example_thmcaption">
+    Example
+    </span>
+    <span class="example_thmlabel">26.7.6</span>
+  </div>
+  <div class="example_thmcontent">
+  <p> <em>Spheres.</em> Let \(K\) be the set of all proper nonempty subsets of \(V = \{ 0, \ldots , n + 1\} \), \(n \geq 1\), so that \(|K| = \partial \Delta ^{n+1}\) is homeomorphic to \(S^n\) by radial projection from the barycentre. If we also allow the full set \(V\), we get the simplex \(\Delta ^{n+1}\), whose complex \(\tilde{C}^\bullet \) is exact in positive degrees because \(\Delta ^{n+1}\) is contractible. The complex of \(K\) agrees with it except that \(\tilde{C}^{n+1} = A\) is replaced by \(0\). So \(H^p(S^n, A) = 0\) for \(0 {\lt} p {\lt} n\), and </p>
+<div class="displaymath" id="a0000000985">
+  \[  H^n(S^n, A) = \tilde{C}^n/d\tilde{C}^{n-1} = \tilde{C}^n/\ker (d \colon \tilde{C}^n \to \tilde{C}^{n+1}) \cong \tilde{C}^{n+1} = A .  \]
+</div>
+<p> For \(n = 2\) this is the cover of the sphere by four open sets, the open stars of the vertices of a tetrahedron. The complex is \(\mathbb {Z}^4 \to \mathbb {Z}^6 \to \mathbb {Z}^4\) (\(4\) vertices, \(6\) edges, \(4\) faces), with \(4 - 6 + 4 = 2 = \chi (S^2)\). Compare Counterexample&#160;<a href="sheaf-cohomology-section-cech.html#sheaf-cohomology:counterexample-cech-cover">26.6.5</a>, where two open sets were not enough. </p>
 
   </div>
 </div>
