@@ -6,8 +6,10 @@
 The global sections functor $\Gamma(X, -)$ is left exact but not exact (Proposition~\ref{sheaves:proposition-abelian-category}), and
 sheaf cohomology $H^i(X, \mathcal{F})$ is its right derived functor. It can be computed by several kinds of acyclic resolutions:
 flasque, soft or fine sheaves (Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic}), \v{C}ech complexes of acyclic covers
-(Theorem~\ref{sheaf-cohomology:theorem-leray}), and hypercohomology of complexes. On reasonable spaces the cohomology of a constant
-sheaf is singular cohomology (Theorem~\ref{sheaf-cohomology:theorem-singular-comparison}); on a manifold the de Rham complex is a fine
+(Theorem~\ref{sheaf-cohomology:theorem-leray}) or, on paracompact spaces, of all covers (Theorem~\ref{sheaf-cohomology:theorem-cech-paracompact}), and hypercohomology of complexes. On reasonable spaces the cohomology of a constant
+sheaf is singular cohomology (Theorem~\ref{sheaf-cohomology:theorem-singular-comparison}), and for a triangulated space it is computed by a finite complex (Theorem~\ref{sheaf-cohomology:theorem-nerve}); the cohomology of
+fibres is controlled by base change (Corollary~\ref{sheaf-cohomology:corollary-base-change}), and cohomology with compact supports can be computed by cutting a space into pieces
+(Corollary~\ref{sheaf-cohomology:corollary-compact-supports-sequence}). On a manifold the de Rham complex is a fine
 resolution of the constant sheaf, which gives the de Rham theorem (Chapter~\ref{de-rham}). References: \cite[Chapter III]{hartshorne-ag},
 \cite{godement-faisceaux}, \cite{bredon-sheaf}, \cite{ks-sheaves-manifolds} and \cite[Chapter 4]{voisin-hodge-1}.
 
@@ -15,7 +17,9 @@ resolution of the constant sheaf, which gives the de Rham theorem (Chapter~\ref{
 Chapter~\ref{derived-categories} (Derived Categories) and Chapter~\ref{singular-cohomology} (Singular Cohomology).
 
 \noindent\textbf{On the way to the Hodge conjecture.} Needed: cohomology as a derived functor, flasque, soft and fine sheaves, \v{C}ech cohomology (for line bundles and the exponential
-sequence), the comparison with singular cohomology and hypercohomology. Cohomology with compact supports (Section~\ref{sheaf-cohomology:section-compact-supports}) can be postponed.
+sequence), the comparison with singular cohomology and hypercohomology. The maps to the circle (Section~\ref{sheaf-cohomology:section-circle}) are a good
+first model of the exponential sequence. Nerves (Subsection~\ref{sheaf-cohomology:subsection-nerve}), base change (Section~\ref{sheaf-cohomology:section-base-change}) and cohomology with compact supports
+(Section~\ref{sheaf-cohomology:section-compact-supports}) can be postponed.
 
 \section{Cohomology as a derived functor}\label{sheaf-cohomology:section-derived}
 
@@ -164,6 +168,60 @@ Let $X$ be paracompact Hausdorff. Then $H^i(X, \mathcal{F}) = 0$ for $i > 0$ for
 Such a sheaf is fine (Example~\ref{sheaf-cohomology:example-fine}) and is its own resolution.
 \end{proof}
 
+\section{A first computation: maps to the circle}\label{sheaf-cohomology:section-circle}
+
+What does $H^1$ measure? If $0 \to \mathcal{F} \to \mathcal{G} \xrightarrow{\pi} \mathcal{Q} \to 0$ is exact, the long exact sequence begins with
+\[
+0 \to \mathcal{F}(X) \to \mathcal{G}(X) \to \mathcal{Q}(X) \xrightarrow{\delta} H^1(X, \mathcal{F}) \to H^1(X, \mathcal{G}) \to \cdots ,
+\]
+so a section $s$ of $\mathcal{Q}$ lifts to $\mathcal{G}$ if and only if $\delta(s) = 0$. Locally it always lifts; the class $\delta(s)$ is the obstruction to choosing the local lifts so that they agree. We work this out in the example of
+Counterexample~\ref{sheaves:counterexample-lifting}, where the lifting problem is that of an angle function. Let $T = \RR/\ZZ \cong S^1$, with quotient map $q \colon \RR \to T$, written additively, and consider the exact sequence
+\begin{equation}\label{sheaf-cohomology:equation-circle-sequence}
+0 \to \ZZ_X \to \mathcal{C}_\RR \xrightarrow{\ f \mapsto q \circ f\ } \mathcal{C}_T \to 0 ,
+\end{equation}
+where $\mathcal{C}_\RR$ and $\mathcal{C}_T$ are the sheaves of continuous maps to $\RR$ and to $T$.
+
+\begin{theorem}\label{sheaf-cohomology:theorem-maps-to-circle}
+Let $X$ be paracompact Hausdorff. The connecting map of \eqref{sheaf-cohomology:equation-circle-sequence} induces an isomorphism between the group $[X, T]$ of homotopy classes of continuous maps $X \to T \cong S^1$, with
+pointwise addition, and $H^1(X, \ZZ_X)$. Moreover $H^p(X, \mathcal{C}_T) \cong H^{p+1}(X, \ZZ_X)$ for all $p \geq 1$.
+\end{theorem}
+
+\begin{proof}
+The sheaf $\mathcal{C}_\RR$ is fine, so $H^p(X, \mathcal{C}_\RR) = 0$ for $p > 0$ (Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic}). The long exact sequence gives the last statement and an exact sequence
+\[
+C(X, \RR) \xrightarrow{f \mapsto q \circ f} C(X, T) \xrightarrow{\delta} H^1(X, \ZZ_X) \to 0 .
+\]
+\emph{The kernel of $\delta$ is the group of null-homotopic maps.} If $g = q \circ f$ with $f$ real, then $(x, t) \mapsto q(tf(x))$ is a homotopy from a constant map to $g$. Conversely, let $G \colon X \times [0, 1] \to T$ be a homotopy
+from a constant map $c$ to $g$. The constant map lifts to a constant map $X \to \RR$, so by homotopy lifting for the covering $q$ (Proposition~\ref{homotopy:proposition-homotopy-lifting}) $G$ lifts to $\tilde{G} \colon X \times [0, 1] \to \RR$,
+and $g = q \circ \tilde{G}(-, 1)$.
+
+\emph{Conclusion.} If $G$ is a homotopy from $g_0$ to $g_1$, then $(x, t) \mapsto G(x, t) - g_0(x)$ is a homotopy from $0$ to $g_1 - g_0$; and if $G$ is a homotopy from a constant $c$ to $g_1 - g_0$, then $g_0 + G$ is one from $g_0 + c$ to
+$g_1$, while $g_0 + c$ is homotopic to $g_0$ because $T$ is path connected. So $g_0$ and $g_1$ are homotopic if and only if $g_1 - g_0 \in \ker\delta$, and $\delta$ induces a bijection $[X, T] \to H^1(X, \ZZ_X)$, which is a homomorphism.
+\end{proof}
+
+\begin{example}\label{sheaf-cohomology:example-maps-to-circle}
+\begin{enumerate}
+\item For $X = S^1$ we get $H^1(S^1, \ZZ) \cong [S^1, S^1] \cong \ZZ$, the class of a map being its degree (Theorem~\ref{homotopy:theorem-circle}). The generator $\delta(\id)$ is the obstruction to a global angle function on the circle.
+\item If $X$ is paracompact Hausdorff, simply connected and locally path-connected, every map $X \to T$ lifts to $\RR$ by the lifting criterion (Proposition~\ref{homotopy:proposition-lifting-criterion}). So $H^1(X, \ZZ_X) = 0$, for instance for
+$X = S^n$ with $n \geq 2$: every continuous map $S^n \to S^1$ is null-homotopic.
+\item For $p = 1$ the last statement of the theorem says $H^1(X, \mathcal{C}_T) \cong H^2(X, \ZZ_X)$. The left side is described by transition functions with values in the circle group (Remark~\ref{sheaf-cohomology:remark-cech-limit} below), so it
+classifies principal circle bundles, or complex line bundles, and the isomorphism is the first Chern class (Chapter~\ref{vector-bundles}). On a complex manifold the same sequence with holomorphic functions, the exponential sequence, has a middle
+term with nonzero cohomology, and this is where Hodge theory enters (Chapter~\ref{lefschetz-11}).
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{sheaf-cohomology:proposition-h1-torsion-free}
+For every topological space $X$, the group $H^1(X, \ZZ_X)$ is torsion-free.
+\end{proposition}
+
+\begin{proof}
+Let $n \geq 1$. The sequence $0 \to \ZZ_X \xrightarrow{n} \ZZ_X \to (\ZZ/n)_X \to 0$ is exact, and $H^0(X, \ZZ_X) \to H^0(X, (\ZZ/n)_X)$ is surjective: a locally constant function to $\ZZ/n$ composed with a map of sets $\ZZ/n \to \ZZ$ choosing
+representatives is locally constant. So the connecting map $H^0(X, (\ZZ/n)_X) \to H^1(X, \ZZ_X)$ is zero, and multiplication by $n$ on $H^1(X, \ZZ_X)$ is injective.
+\end{proof}
+
+In degree $2$ this fails: $H^2(\RR\PP^2, \ZZ) \cong \ZZ/2$ (Example~\ref{singular-cohomology:example-cohomology-groups} and Theorem~\ref{sheaf-cohomology:theorem-singular-comparison} below). The argument breaks down because a class in
+$H^1(X, (\ZZ/n)_X)$, unlike a locally constant function, need not lift to $\ZZ$.
+
 \section{\v{C}ech cohomology}\label{sheaf-cohomology:section-cech}
 
 \begin{definition}\label{sheaf-cohomology:definition-cech}
@@ -212,25 +270,144 @@ theorem.
 
 \begin{remark}\label{sheaf-cohomology:remark-cech-limit}
 Refinements of covers induce maps on \v{C}ech cohomology, well defined up to homotopy, and the colimit over all covers is the \v{C}ech cohomology $\check{H}^p(X, \mathcal{F})$. There
-is always a natural map $\check{H}^p(X, \mathcal{F}) \to H^p(X, \mathcal{F})$, which is an isomorphism for $p \leq 1$, and for all $p$ if $X$ is paracompact Hausdorff
-\cite[Chapter II, Section 5]{godement-faisceaux}. Cohomology classes in $\check{H}^1(\mathcal{U}, \mathcal{F})$ are represented by cocycles $(g_{ij})$ with $g_{ij} + g_{jk} = g_{ik}$; for
+is always a natural map $\check{H}^p(X, \mathcal{F}) \to H^p(X, \mathcal{F})$, which is an isomorphism for $p \leq 1$ \cite[Chapter II, Section 5]{godement-faisceaux}, and for all $p$ if $X$ is paracompact Hausdorff
+(Theorem~\ref{sheaf-cohomology:theorem-cech-paracompact} below). Cohomology classes in $\check{H}^1(\mathcal{U}, \mathcal{F})$ are represented by cocycles $(g_{ij})$ with $g_{ij} + g_{jk} = g_{ik}$; for
 nonabelian sheaves of groups such as $\GL_n(\mathcal{O}_X)$ the same formula (written multiplicatively) classifies locally free sheaves of rank $n$ (Chapter~\ref{vector-bundles}).
 \end{remark}
 
+\begin{counterexample}\label{sheaf-cohomology:counterexample-cech-cover}
+\emph{The acyclicity hypothesis in Leray's theorem is needed.} Let $X = S^2$, with the cover $\mathcal{U}$ by $U_0 = S^2 \setminus \{N\}$ and $U_1 = S^2 \setminus \{S\}$, and coefficients $\ZZ$. All three sets $U_0$, $U_1$, $U_0 \cap U_1$ are
+connected, so the \v{C}ech complex is $\ZZ^2 \to \ZZ$, $(a, b) \mapsto b - a$, and $\check{H}^p(\mathcal{U}, \ZZ) = 0$ for all $p > 0$, although $H^2(S^2, \ZZ) \cong \ZZ$. The missing class is hidden in
+$H^1(U_0 \cap U_1, \ZZ) \cong \ZZ$: the intersection is homotopy equivalent to a circle, so the cover is not acyclic. Even more simply, the cover of any $X$ by the single set $X$ has no higher \v{C}ech cohomology at all.
+\end{counterexample}
+
+So for a single cover \v{C}ech cohomology can be too small. Passing to finer and finer covers repairs this on paracompact spaces. The proof rests on one lemma about presheaves, which says that local triviality of a presheaf can be turned
+into triviality on a sufficiently fine cover. Colimits over all covers make sense for presheaves: if $\mathcal{W} = (W_j)_{j \in J}$ refines $\mathcal{U} = (U_i)_{i \in I}$ and $\tau \colon J \to I$ satisfies $W_j \subseteq U_{\tau(j)}$, then
+$(\tau^*\alpha)_{j_0 \cdots j_p} = \alpha_{\tau(j_0) \cdots \tau(j_p)}|_{W_{j_0 \cdots j_p}}$ is a map of complexes, and the induced map on cohomology does not depend on $\tau$ \cite[Chapter II, Section 5]{godement-faisceaux}.
+
+\begin{lemma}\label{sheaf-cohomology:lemma-small-neighbourhoods}
+Let $X$ be paracompact Hausdorff, $(U_i)_{i \in I}$ a locally finite open cover and $(V_i)_{i \in I}$ an open cover with $\overline{V_i} \subseteq U_i$. Every $x \in X$ has arbitrarily small open neighbourhoods $W$ such that for all $i$:
+\begin{enumerate}
+\item if $x \in U_i$, then $W \subseteq U_i$; if $x \in V_i$, then $W \subseteq V_i$;
+\item if $W \cap \overline{V_i} \neq \emptyset$, then $x \in \overline{V_i}$, and in particular $x \in U_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $N$ be an open neighbourhood of $x$ meeting only finitely many $U_i$. Intersect $N$ with the finitely many $U_i$ and $V_i$ that contain $x$, and remove the finitely many closed sets $\overline{V_i}$ that meet $N$ and do not contain $x$. The
+result, and every smaller open neighbourhood of $x$, has the two properties.
+\end{proof}
+
+\begin{lemma}\label{sheaf-cohomology:lemma-locally-zero-presheaf}
+Let $X$ be paracompact Hausdorff and $P$ a presheaf of abelian groups with $P(\emptyset) = 0$ and all stalks zero. Then $\check{H}^p(X, P) = 0$ for all $p \geq 0$. More precisely, every \v{C}ech cochain of $P$ becomes zero on a refinement.
+\end{lemma}
+
+\begin{proof}
+Every cover has a locally finite refinement, so let $\alpha \in \check{C}^p(\mathcal{U}, P)$ with $\mathcal{U} = (U_i)$ locally finite, and choose an open cover $(V_i)$ with $\overline{V_i} \subseteq U_i$
+(Lemma~\ref{general-topology:lemma-shrinking}). For each $x$ choose $W_x$ as in Lemma~\ref{sheaf-cohomology:lemma-small-neighbourhoods}, so small that also
+\[
+\alpha_{i_0 \cdots i_p}|_{W_x} = 0 \qquad\text{whenever } x \in U_{i_0 \cdots i_p} .
+\]
+This is possible because only finitely many $U_{i_0 \cdots i_p}$ contain $x$, and each $\alpha_{i_0 \cdots i_p}$ has germ $0$ at $x$. Choose $\tau(x) \in I$ with $x \in V_{\tau(x)}$, so that $W_x \subseteq V_{\tau(x)}$, and $(W_x)_{x \in X}$ refines
+$\mathcal{U}$ through $\tau$.
+
+We claim $\tau^*\alpha = 0$. Let $x_0, \ldots, x_p \in X$. If $W_{x_0 \cdots x_p} = \emptyset$, the component lies in $P(\emptyset) = 0$. Otherwise $W_{x_0}$ meets $W_{x_k} \subseteq V_{\tau(x_k)}$ for every $k$, so $x_0 \in U_{\tau(x_k)}$ by
+property (2). Hence $x_0 \in U_{\tau(x_0) \cdots \tau(x_p)}$, and $\alpha_{\tau(x_0) \cdots \tau(x_p)}$ restricts to $0$ on $W_{x_0}$, so also on $W_{x_0 \cdots x_p}$.
+\end{proof}
+
+\begin{theorem}\label{sheaf-cohomology:theorem-cech-paracompact}
+Let $X$ be paracompact Hausdorff and $\mathcal{F}$ a sheaf of abelian groups on $X$. Then $\check{H}^p(X, \mathcal{F}) \cong H^p(X, \mathcal{F})$ for all $p \geq 0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a long exact sequence for \v{C}ech cohomology.} Let $0 \to \mathcal{F} \to \mathcal{I} \to \mathcal{G} \to 0$ be exact, and let $Q$ be the presheaf $U \mapsto \mathcal{I}(U)/\mathcal{F}(U)$. By left exactness of sections $Q(U) \subseteq \mathcal{G}(U)$;
+let $P = \mathcal{G}/Q$ be the presheaf quotient. For every cover the sequences $0 \to \check{C}^\bullet(\mathcal{U}, \mathcal{F}) \to \check{C}^\bullet(\mathcal{U}, \mathcal{I}) \to \check{C}^\bullet(\mathcal{U}, Q) \to 0$ and
+$0 \to \check{C}^\bullet(\mathcal{U}, Q) \to \check{C}^\bullet(\mathcal{U}, \mathcal{G}) \to \check{C}^\bullet(\mathcal{U}, P) \to 0$ are exact, since they are products of the exact sequences of sections. Their long exact sequences are natural for refinements, and
+directed colimits are exact (Lemma~\ref{poincare-duality:lemma-directed-colimits}), so they give long exact sequences of the groups $\check{H}^p(X, -)$. Now $P$ has zero stalks, as $\mathcal{I} \to \mathcal{G}$ is surjective on stalks, and
+$P(\emptyset) = 0$. So $\check{H}^p(X, P) = 0$ for all $p$ by Lemma~\ref{sheaf-cohomology:lemma-locally-zero-presheaf}, hence $\check{H}^p(X, Q) \cong \check{H}^p(X, \mathcal{G})$, and we obtain
+\[
+\cdots \to \check{H}^p(X, \mathcal{F}) \to \check{H}^p(X, \mathcal{I}) \to \check{H}^p(X, \mathcal{G}) \to \check{H}^{p+1}(X, \mathcal{F}) \to \cdots .
+\]
+
+\emph{Step 2: dimension shifting.} For $p = 0$ both sides are $\mathcal{F}(X)$. Choose $\mathcal{I}$ flasque (Example~\ref{sheaf-cohomology:example-godement}). Then $\check{H}^p(X, \mathcal{I}) = 0 = H^p(X, \mathcal{I})$ for $p > 0$ by
+Lemma~\ref{sheaf-cohomology:lemma-cech-resolution} and Proposition~\ref{sheaf-cohomology:proposition-flasque}. So both $\check{H}^1(X, \mathcal{F})$ and $H^1(X, \mathcal{F})$ are the cokernel of $\mathcal{I}(X) \to \mathcal{G}(X)$, and for $p \geq 1$
+\[
+\check{H}^{p+1}(X, \mathcal{F}) \cong \check{H}^p(X, \mathcal{G}), \qquad H^{p+1}(X, \mathcal{F}) \cong H^p(X, \mathcal{G}) .
+\]
+Induction on $p$, for all sheaves simultaneously, finishes the proof.
+\end{proof}
+
+In degree $1$ the isomorphism is completely explicit, and it explains the cocycles met in practice: for $s \in \mathcal{G}(X)$ choose local lifts $t_i \in \mathcal{I}(U_i)$; then $\alpha_{ij} = t_j - t_i$ lies in $\mathcal{F}(U_{ij})$, satisfies
+$\alpha_{ij} + \alpha_{jk} = \alpha_{ik}$, and represents $\delta(s)$. The theorem also bounds the degrees in which cohomology can be nonzero by a purely topological property of the space.
+
+\begin{corollary}\label{sheaf-cohomology:corollary-covering-dimension}
+Let $X$ be paracompact Hausdorff, and suppose that every open cover of $X$ has an open refinement in which any $n + 2$ distinct members have empty intersection. Then $H^p(X, \mathcal{F}) = 0$ for every sheaf of abelian groups $\mathcal{F}$ and all $p > n$.
+\end{corollary}
+
+\begin{proof}
+An alternating $p$-cochain of such a refinement, with $p \geq n + 1$, has components indexed by $p + 1 \geq n + 2$ distinct indices (the others vanish), so it lies in a product of groups $\mathcal{F}(\emptyset) = 0$. These covers are cofinal, so
+$\check{H}^p(X, \mathcal{F}) = 0$ for $p > n$; apply Theorem~\ref{sheaf-cohomology:theorem-cech-paracompact}.
+\end{proof}
+
+\begin{example}\label{sheaf-cohomology:example-interval}
+\emph{The interval.} Let $I = [0, 1]$ and $N \geq 1$. The open sets
+\[
+J_k = \Bigl(\frac{k-1}{N} - \frac{1}{3N}, \frac kN + \frac{1}{3N}\Bigr) \cap I, \qquad k = 1, \ldots, N,
+\]
+cover $I$. Consecutive ones meet in an interval, and $J_k \cap J_l = \emptyset$ for $|k - l| \geq 2$. By the Lebesgue number lemma (Lemma~\ref{general-topology:lemma-lebesgue-number}) every open cover of $I$ is refined by one of these, for $N$ large. So:
+\begin{enumerate}
+\item $H^p(I, \mathcal{F}) = 0$ for $p \geq 2$ and \emph{every} sheaf $\mathcal{F}$, by Corollary~\ref{sheaf-cohomology:corollary-covering-dimension};
+\item for a constant sheaf $A_I$ the \v{C}ech complex of $(J_k)$ is $A^N \to A^{N-1}$, $(a_k) \mapsto (a_{k+1} - a_k)$, which is surjective with kernel the constant families. So $H^0(I, A_I) = A$ and $H^p(I, A_I) = 0$ for $p > 0$.
+\end{enumerate}
+In (1) degree $1$ can occur: for $j \colon (0, 1) \to I$, the sequence $0 \to j_!\ZZ \to \ZZ_I \to \ZZ_{\{0\}} \oplus \ZZ_{\{1\}} \to 0$ of Proposition~\ref{sheaves:proposition-extension-by-zero} (skyscrapers at the two ends) has global sections
+$0 \to 0 \to \ZZ \to \ZZ^2$, so $H^1(I, j_!\ZZ) \cong \ZZ^2/\{(n, n)\} \cong \ZZ$. In general an $n$-dimensional manifold $X$ has $H^p(X, \mathcal{F}) = 0$ for all $p > n$ and all $\mathcal{F}$ \cite[Chapter III]{ks-sheaves-manifolds}.
+\end{example}
+
 \section{Comparison with singular cohomology}\label{sheaf-cohomology:section-singular}
+
+The sheaf of singular cochains is the bridge between the two theories. Singular cochains form a presheaf $U \mapsto C^p(U; A)$, which is not a sheaf for $p \geq 1$: a cochain is a function on \emph{all} singular simplices, and a simplex that is not
+contained in any member of a cover is not seen by the restrictions to the cover. The next lemma computes the sections of the sheafification.
+
+\begin{lemma}\label{sheaf-cohomology:lemma-presheaf-gluing}
+Let $X$ be paracompact Hausdorff and $P$ a presheaf of abelian groups that satisfies the gluing axiom for covers of $X$ (but perhaps not uniqueness): if $X = \bigcup_jW_j$ and $s_j \in P(W_j)$ agree on all $W_j \cap W_k$, there is $s \in P(X)$ with
+$s|_{W_j} = s_j$. Then $\theta \colon P(X) \to P^\#(X)$ is surjective, and its kernel consists of the sections that restrict to $0$ on the members of some open cover.
+\end{lemma}
+
+\begin{proof}
+A section is in the kernel exactly when all its germs vanish, which is the second statement. Let $s \in P^\#(X)$. There are a locally finite open cover $(U_i)$ and $s_i \in P(U_i)$ with $\theta(s_i) = s|_{U_i}$, and an open cover $(V_i)$ with
+$\overline{V_i} \subseteq U_i$. For each $x$ choose $W_x$ as in Lemma~\ref{sheaf-cohomology:lemma-small-neighbourhoods}, so small that the restrictions $s_i|_{W_x}$, for the finitely many $i$ with $x \in \overline{V_i}$, all coincide; they have the same
+germ $s(x)$. Call this common restriction $t_x \in P(W_x)$. If $z \in W_x \cap W_y$, choose $k$ with $z \in V_k$. Then $W_x$ and $W_y$ meet $\overline{V_k}$, so $x, y \in \overline{V_k}$ by property (2) of that lemma, and
+$t_x$ and $t_y$ are both restrictions of $s_k$; so they agree on $W_x \cap W_y$. By hypothesis the $t_x$ glue to $t \in P(X)$, and $\theta(t) = s$.
+\end{proof}
 
 \begin{theorem}\label{sheaf-cohomology:theorem-singular-comparison}
 Let $X$ be a paracompact Hausdorff, locally contractible space (for instance a manifold or a CW complex) and $A$ an abelian group. Then $H^p(X, A_X) \cong H^p(X; A)$, the singular
 cohomology, naturally in $X$ (and compatibly with cup products \cite[Chapter III]{bredon-sheaf}).
 \end{theorem}
 
-\begin{proof}[Sketch of proof]
-Let $\mathcal{S}^p$ be the sheafification of the presheaf $U \mapsto C^p(U; A)$ of singular cochains. Since every point has arbitrarily small contractible neighbourhoods, the stalks of
-the cohomology presheaves $U \mapsto H^p(U; A)$ vanish for $p > 0$ and equal $A$ for $p = 0$, so $0 \to A_X \to \mathcal{S}^\bullet$ is a resolution (sheafification preserves stalks and
-stalks are exact). The omitted verifications are that the sheaves $\mathcal{S}^p$ are soft on a paracompact space, and that
-$\Gamma(X, \mathcal{S}^\bullet) = C^\bullet(X; A)/C^\bullet_0(X; A)$, where $C^\bullet_0$ consists of cochains vanishing on sufficiently small simplices of some open cover, which is acyclic by
-the subdivision argument of Proposition~\ref{singular-homology:proposition-small-chains}; see \cite[Chapter III]{bredon-sheaf}. Then
-Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic} gives $H^p(X, A_X) \cong H^p(C^\bullet(X; A)/C_0^\bullet) \cong H^p(X; A)$.
+\begin{proof}
+Let $\mathcal{S}^p$ be the sheafification of the presheaf $U \mapsto C^p(U; A)$ of singular cochains, with the differentials induced by $\delta$.
+
+\emph{Step 1: $A_X \to \mathcal{S}^\bullet$ is a resolution.} Sheafification does not change stalks, and directed colimits commute with cohomology, so the cohomology of the complex of stalks at $x$ is $\colim_{U \ni x}H^p(U; A)$. Every
+neighbourhood of $x$ contains a contractible one, for which $H^p$ is $A$ for $p = 0$ and $0$ for $p > 0$ (Theorem~\ref{singular-cohomology:theorem-axioms}). So the colimit is $A$, respectively $0$, and the sequence
+$0 \to A_X \to \mathcal{S}^0 \to \mathcal{S}^1 \to \cdots$ is exact on stalks.
+
+\emph{Step 2: each $\mathcal{S}^p$ is fine.} Let $(U_i)_{i \in I}$ be a locally finite open cover and $(V_i)$ an open cover with $\overline{V_i} \subseteq U_i$. Well-order $I$ and put $E_i = V_i \setminus \bigcup_{j < i}V_j$. The sets $E_i$ are
+disjoint and cover $X$. For a cochain $c \in C^p(U; A)$ define $(\eta_ic)(\sigma) = c(\sigma)$ if the first vertex $\sigma(e_0)$ lies in $E_i$, and $(\eta_ic)(\sigma) = 0$ otherwise. This is compatible with restrictions, so it defines an endomorphism
+$\eta_i$ of $\mathcal{S}^p$. It vanishes over $X \setminus \overline{V_i}$, so $\operatorname{supp}\eta_i \subseteq \overline{V_i} \subseteq U_i$; and $\sum_i\eta_i = \id$, since the first vertex of $\sigma$ lies in exactly one $E_i$. (The $\eta_i$ need not
+commute with $\delta$, and this is not required.) So $H^p(X, A_X) \cong H^p(\Gamma(X, \mathcal{S}^\bullet))$ by Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic}.
+
+\emph{Step 3: the global sections.} The presheaf $C^p(-; A)$ satisfies the gluing axiom: if $c_j \in C^p(W_j; A)$ agree on intersections, put $c(\sigma) = c_j(\sigma)$ if $\sigma$ has image in some $W_j$ and $c(\sigma) = 0$ otherwise. By
+Lemma~\ref{sheaf-cohomology:lemma-presheaf-gluing}, $\Gamma(X, \mathcal{S}^p) = C^p(X; A)/C^p_0$, where $C^p_0$ is the group of cochains that vanish on all simplices contained in members of some open cover. It remains to show that the complex
+$C^\bullet_0$ is acyclic. For an open cover $\mathcal{U}$ let $K_\mathcal{U}$ be the kernel of the surjective restriction map $C^\bullet(X; A) \to \Hom(C^\mathcal{U}_\bullet(X), A)$ to small simplices. This map is a homotopy equivalence, as the dual of one
+(Proposition~\ref{singular-homology:proposition-small-chains}), so $K_\mathcal{U}$ is acyclic by the long exact sequence. Two covers have a common refinement $\mathcal{W}$, and then $K_\mathcal{U} + K_{\mathcal{U}'} \subseteq K_\mathcal{W}$; so
+$C^\bullet_0 = \bigcup_\mathcal{U}K_\mathcal{U}$ is a directed union of acyclic complexes, hence acyclic (Lemma~\ref{poincare-duality:lemma-directed-colimits}). Therefore
+\[
+H^p(X; A) \cong H^p\bigl(C^\bullet(X; A)/C^\bullet_0\bigr) = H^p(\Gamma(X, \mathcal{S}^\bullet)) \cong H^p(X, A_X) .
+\]
+
+\emph{Naturality.} For a continuous map $f \colon X \to Y$, pulling back cochains gives maps $C^p(V; A) \to C^p(f^{-1}V; A)$ compatible with restrictions, hence a morphism of resolutions $\mathcal{S}^\bullet_Y \to f_*\mathcal{S}^\bullet_X$ over
+$A_Y \to f_*A_X$, which on global sections is induced by $f^\#$.
 \end{proof}
 
 \begin{example}\label{sheaf-cohomology:example-constant-sheaf-cohomology}
@@ -249,6 +426,43 @@ H^0(S^1, \mathcal{L}) = 0, \qquad H^1(S^1, \mathcal{L}) \cong \ZZ/2 .
 \]
 For the constant sheaf the differential is $(a, b) \mapsto (b - a, b - a)$, which gives $H^0 = H^1 = \ZZ$, in accordance with Theorem~\ref{sheaf-cohomology:theorem-singular-comparison}. With coefficients in $\QQ$ the twisted local system
 has $H^0 = H^1 = 0$, since the determinant $2$ of the differential becomes invertible: a nontrivial local system can have vanishing rational cohomology on a space whose ordinary cohomology does not vanish.
+\end{example}
+
+\subsection{Computing with the nerve of a cover}\label{sheaf-cohomology:subsection-nerve}
+
+If all nonempty finite intersections of the members of a cover are connected and have no higher cohomology with constant coefficients, the \v{C}ech complex depends only on \emph{which} intersections are empty. Triangulated spaces have a natural cover of this
+kind. Let $K$ be a finite simplicial complex: a finite set $V$ of vertices with a set of nonempty subsets of $V$, the \emph{simplices}, that contains all one-element sets and every nonempty subset of each of its members. Its \emph{realisation}
+$|K|$ is the set of functions $t \colon V \to [0, 1]$ with $\sum_vt_v = 1$ whose support $\{v : t_v > 0\}$ is a simplex, a compact subspace of $\RR^V$. The \emph{open star} of a vertex $v$ is $U_v = \{t \in |K| : t_v > 0\}$.
+
+\begin{theorem}\label{sheaf-cohomology:theorem-nerve}
+Let $K$ be a finite simplicial complex with totally ordered vertex set and $A$ an abelian group. Let $C^p(K; A)$ be the group of functions $c$ that assign to each $p$-simplex $\{v_0 < \cdots < v_p\}$ of $K$ an element $c_{v_0 \cdots v_p} \in A$, with
+the differential
+\[
+(dc)_{v_0 \cdots v_{p+1}} = \sum_{k=0}^{p+1}(-1)^kc_{v_0 \cdots \widehat{v_k} \cdots v_{p+1}} .
+\]
+Then $H^p(|K|, A)$ is the $p$-th cohomology group of the complex $C^\bullet(K; A)$.
+\end{theorem}
+
+\begin{proof}
+The open stars cover $|K|$, and $U_{v_0 \cdots v_p} = \{t : t_{v_0} > 0, \ldots, t_{v_p} > 0\}$ is nonempty if and only if $\{v_0, \ldots, v_p\}$ is a simplex $s$. In that case let $b$ be the barycentre of $s$, $b_v = 1/(p+1)$ for $v \in s$. For
+$t \in U_{v_0 \cdots v_p}$ the support of $t$ is a simplex containing $s$, so the segment $(1 - \lambda)t + \lambda b$ stays in $|K|$, and in $U_{v_0 \cdots v_p}$. So this set is contractible. It is an open subset of the compact metrisable space $|K|$, hence
+locally compact, Hausdorff and second countable, and so paracompact (Proposition~\ref{general-topology:proposition-exhaustion}), and the same straight-line contractions show that it is locally contractible. By
+Theorem~\ref{sheaf-cohomology:theorem-singular-comparison} it has the cohomology of a point, so the cover is acyclic for $A$, and $H^p(|K|, A) \cong \check{H}^p((U_v), A)$ by Theorem~\ref{sheaf-cohomology:theorem-leray}. Since
+$A(U_{v_0 \cdots v_p}) = A$ for a simplex and $0$ otherwise, the \v{C}ech complex is the one in the statement.
+\end{proof}
+
+This is a finite computation: for a field $A$ it is linear algebra with matrices whose entries are $0$ and $\pm1$. In particular $H^p(|K|, \ZZ)$ is finitely generated, it vanishes above the dimension of $K$, and
+$\sum_p(-1)^p\operatorname{rank}H^p(|K|, \ZZ) = \sum_p(-1)^ps_p$, where $s_p$ is the number of $p$-simplices.
+
+\begin{example}\label{sheaf-cohomology:example-sphere-nerve}
+\emph{Spheres.} Let $K$ be the set of all proper nonempty subsets of $V = \{0, \ldots, n + 1\}$, $n \geq 1$, so that $|K| = \partial\Delta^{n+1}$ is homeomorphic to $S^n$ by radial projection from the barycentre. If we also allow the full set $V$, we get the
+simplex $\Delta^{n+1}$, whose complex $\tilde{C}^\bullet$ is exact in positive degrees because $\Delta^{n+1}$ is contractible. The complex of $K$ agrees with it except that $\tilde{C}^{n+1} = A$ is replaced by $0$. So $H^p(S^n, A) = 0$ for
+$0 < p < n$, and
+\[
+H^n(S^n, A) = \tilde{C}^n/d\tilde{C}^{n-1} = \tilde{C}^n/\ker(d \colon \tilde{C}^n \to \tilde{C}^{n+1}) \cong \tilde{C}^{n+1} = A .
+\]
+For $n = 2$ this is the cover of the sphere by four open sets, the open stars of the vertices of a tetrahedron. The complex is $\ZZ^4 \to \ZZ^6 \to \ZZ^4$ ($4$ vertices, $6$ edges, $4$ faces), with $4 - 6 + 4 = 2 = \chi(S^2)$. Compare
+Counterexample~\ref{sheaf-cohomology:counterexample-cech-cover}, where two open sets were not enough.
 \end{example}
 
 \section{Hypercohomology and the Leray spectral sequence}\label{sheaf-cohomology:section-hypercohomology}
@@ -294,6 +508,86 @@ trivial fibre bundle $f \colon E \to B$ with fibre $F$ over a locally contractib
 becomes the \emph{Serre spectral sequence} $E_2^{p,q} = H^p(B, \mathcal{H}^q(F)) \Rightarrow H^{p+q}(E; \ZZ)$ with local coefficients \cite{bredon-sheaf}.
 \end{example}
 
+\section{Closed subspaces, fibres and homotopy invariance}\label{sheaf-cohomology:section-base-change}
+
+The Leray spectral sequence is useful only if the stalks of $R^qf_*\mathcal{F}$ can be computed. One would like $(R^qf_*\mathcal{F})_y$ to be the cohomology of the fibre $f^{-1}(y)$. By Theorem~\ref{sheaf-cohomology:theorem-leray-spectral-sequence} it is the colimit of the
+cohomology of the open sets $f^{-1}(V)$, $V \ni y$, so two questions arise: is the cohomology of a closed subset the colimit of the cohomology of its neighbourhoods, and are the sets $f^{-1}(V)$ cofinal among the neighbourhoods of the fibre?
+
+\begin{theorem}\label{sheaf-cohomology:theorem-tautness}
+Let $X$ be paracompact Hausdorff, $Z \subseteq X$ closed and $\mathcal{F}$ a sheaf of abelian groups on $X$. The restriction maps induce isomorphisms
+\[
+\colim_{W \supseteq Z}H^p(W, \mathcal{F}) \cong H^p(Z, \mathcal{F}|_Z),
+\]
+the colimit over the open neighbourhoods $W$ of $Z$, for all $p \geq 0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Degree $0$, for any sheaf $\mathcal{G}$.} The map $\colim_W\mathcal{G}(W) \to \mathcal{G}(Z)$ is surjective by Lemma~\ref{sheaf-cohomology:lemma-closed-sections-extend}. If $t \in \mathcal{G}(W)$ restricts to $0$ on $Z$, all its germs at points of $Z$
+vanish, so $t$ vanishes on an open neighbourhood of $Z$; hence the map is injective.
+
+\emph{Higher degrees.} Let $\mathcal{F} \to \mathcal{I}^\bullet$ be a flasque resolution. Then $\mathcal{I}^\bullet|_W$ is a flasque resolution of $\mathcal{F}|_W$ for $W$ open. On $Z$, which is paracompact Hausdorff, $\mathcal{I}^\bullet|_Z$ is a resolution of
+$\mathcal{F}|_Z$, because exactness is checked on stalks, and each $\mathcal{I}^q|_Z$ is soft: a section over a closed $K \subseteq Z$ extends to a neighbourhood of $K$ in $X$ by Lemma~\ref{sheaf-cohomology:lemma-closed-sections-extend}, then to $X$ since
+$\mathcal{I}^q$ is flasque, and can be restricted to $Z$. By Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic}, the first step and the exactness of directed colimits,
+\[
+H^p(Z, \mathcal{F}|_Z) = H^p(\Gamma(Z, \mathcal{I}^\bullet|_Z)) = H^p\bigl(\colim_W\mathcal{I}^\bullet(W)\bigr) = \colim_WH^p(\mathcal{I}^\bullet(W)) = \colim_WH^p(W, \mathcal{F}) .
+\]
+\end{proof}
+
+\begin{corollary}[Base change for closed maps]\label{sheaf-cohomology:corollary-base-change}
+Let $f \colon X \to Y$ be a continuous closed map, with $X$ paracompact Hausdorff and points closed in $Y$, and let $\mathcal{F}$ be a sheaf of abelian groups on $X$. Then for all $y \in Y$ and $q \geq 0$
+\[
+(R^qf_*\mathcal{F})_y \cong H^q(f^{-1}(y), \mathcal{F}|_{f^{-1}(y)}) .
+\]
+This applies in particular to every continuous map from a compact Hausdorff space to a Hausdorff space, and to every proper map between locally compact Hausdorff spaces with $X$ paracompact.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{sheaf-cohomology:theorem-leray-spectral-sequence} the stalk is $\colim_{V \ni y}H^q(f^{-1}V, \mathcal{F})$. If $W$ is an open neighbourhood of $f^{-1}(y)$, then $V = Y \setminus f(X \setminus W)$ is open since $f$ is closed, contains $y$, and
+satisfies $f^{-1}(V) \subseteq W$. So the sets $f^{-1}(V)$ are cofinal among the open neighbourhoods of the closed set $f^{-1}(y)$, and Theorem~\ref{sheaf-cohomology:theorem-tautness} applies. A continuous map from a compact to a Hausdorff space is closed, and so is
+a proper map to a locally compact Hausdorff space: if $C \subseteq X$ is closed and $y \notin f(C)$, let $N$ be a compact neighbourhood of $y$; then $f(C \cap f^{-1}(N))$ is compact, hence closed, and its complement in the interior of $N$ is an open
+neighbourhood of $y$ missing $f(C)$.
+\end{proof}
+
+\begin{counterexample}\label{sheaf-cohomology:counterexample-base-change}
+Closedness is needed. For the inclusion $j \colon \RR \setminus \{0\} \to \RR$, the fibre over $0$ is empty, but $(j_*\ZZ)_0 = \colim_\varepsilon\ZZ((-\varepsilon, 0) \cup (0, \varepsilon)) = \ZZ^2$. For the inclusion $j \colon \CC^* \to \CC$ also the higher
+direct images see the missing point: $(R^1j_*\ZZ)_0 = \colim_\varepsilon H^1(\{0 < |z| < \varepsilon\}, \ZZ) \cong \ZZ$. This group, and its analogue for the complement of a divisor, is the source of residues and of the weights in the mixed Hodge structure of an open
+variety (Chapter~\ref{mixed-hodge-structures}).
+\end{counterexample}
+
+\begin{corollary}[Vietoris--Begle]\label{sheaf-cohomology:corollary-vietoris-begle}
+Let $f \colon X \to Y$ be as in Corollary~\ref{sheaf-cohomology:corollary-base-change} and $A$ an abelian group. Suppose that every fibre $F = f^{-1}(y)$ is nonempty and connected and that $H^q(F, A) = 0$ for $q > 0$. Then
+$f^* \colon H^p(Y, A_Y) \to H^p(X, A_X)$ is an isomorphism for all $p$.
+\end{corollary}
+
+\begin{proof}
+By Corollary~\ref{sheaf-cohomology:corollary-base-change}, $R^qf_*A_X = 0$ for $q > 0$, and the natural map $A_Y \to f_*A_X$ is on the stalk at $y$ the map from $A$ to the locally constant functions on $f^{-1}(y)$, an isomorphism. So the Leray spectral sequence has one
+row, and its edge map $H^p(Y, A_Y) \cong H^p(Y, f_*A_X) \to H^p(X, A_X)$, which is $f^*$, is an isomorphism.
+\end{proof}
+
+\begin{corollary}[Homotopy invariance]\label{sheaf-cohomology:corollary-homotopy-invariance}
+Let $X$ be a space such that $X \times [0, 1]$ is paracompact Hausdorff, for instance a manifold or a compact Hausdorff space. The projection induces isomorphisms $H^p(X, A) \cong H^p(X \times [0, 1], A)$. Hence homotopic maps $X \to Y$ induce the same map
+$H^p(Y, A) \to H^p(X, A)$.
+\end{corollary}
+
+\begin{proof}
+The projection $\mathrm{pr} \colon X \times [0, 1] \to X$ is closed: if $C$ is closed and $x \notin \mathrm{pr}(C)$, the open complement of $C$ contains $\{x\} \times [0, 1]$, hence some $N \times [0, 1]$ with $N \ni x$ open (the tube lemma, in the proof of
+Proposition~\ref{general-topology:proposition-finite-products}). Its fibres are intervals, which have the cohomology of a point by Example~\ref{sheaf-cohomology:example-interval}. So $\mathrm{pr}^*$ is an isomorphism by
+Corollary~\ref{sheaf-cohomology:corollary-vietoris-begle}. For $i_t(x) = (x, t)$ we have $i_t^*\mathrm{pr}^* = \id$, so $i_0^* = (\mathrm{pr}^*)^{-1} = i_1^*$; and if $G \colon X \times [0, 1] \to Y$ is a homotopy, $G(-, 0)^* = i_0^*G^* = i_1^*G^* = G(-, 1)^*$.
+\end{proof}
+
+This proof does not use singular cohomology, and needs no local contractibility.
+
+\begin{example}\label{sheaf-cohomology:example-nodal}
+\emph{A finite map: the nodal sphere.} Let $C$ be the quotient of $S^2$ that identifies two points $p \neq q$ to one point $n$; topologically this is a plane cubic with a node, and $f \colon S^2 \to C$ is its normalisation. The map $f$ is closed with finite fibres,
+so $R^qf_*\ZZ = 0$ for $q > 0$ and $H^p(C, f_*\ZZ) = H^p(S^2, \ZZ)$. The stalk of $f_*\ZZ$ is $\ZZ$ away from $n$ and $\ZZ^2$ at $n$, so there is an exact sequence
+\[
+0 \to \ZZ_C \to f_*\ZZ_{S^2} \to n_*\ZZ \to 0 ,
+\]
+whose last map sends a pair $(a, b)$ at $n$ to $b - a$. The long exact sequence is $0 \to \ZZ \xrightarrow{\sim} \ZZ \xrightarrow{0} \ZZ \to H^1(C, \ZZ) \to 0$ and $H^2(C, \ZZ) \cong H^2(S^2, \ZZ)$. So $H^1(C, \ZZ) \cong \ZZ$ and $H^2(C, \ZZ) \cong \ZZ$. The
+class in $H^1$ comes from the two branches at the node, not from the normalisation; in the mixed Hodge structure on $H^1(C)$ it has weight $0$ instead of $1$ (Chapter~\ref{mixed-hodge-structures}). For a cusp the normalisation $S^2 \to C$ is a homeomorphism and
+$H^1(C, \ZZ) = 0$.
+\end{example}
+
 \section{Cohomology with compact supports}\label{sheaf-cohomology:section-compact-supports}
 
 \begin{definition}\label{sheaf-cohomology:definition-compact-supports}
@@ -307,6 +601,69 @@ a manifold $M$ and an abelian group $A$, $H^i_c(M, A_M)$ agrees with the compact
 Poincar\'e duality generalises to \emph{Verdier duality} $R\Gamma_c(X, \mathcal{F})^\vee \cong R\Hom(\mathcal{F}, \omega_X)$ in the derived category, with $\omega_X = \mathit{or}_X[n]$ for an
 $n$-manifold \cite[Chapter III]{ks-sheaves-manifolds}, \cite{iversen-sheaves}.
 \end{remark}
+
+The groups $H^i_c$ have a property that ordinary cohomology lacks: they can be computed by cutting a space into an open part and its closed complement. The reason is that a section with compact support on an open subset extends by zero.
+
+\begin{theorem}\label{sheaf-cohomology:theorem-compact-supports-extension}
+Let $X$ be a compact Hausdorff space, $j \colon U \to X$ the inclusion of an open subset and $\mathcal{F}$ a sheaf of abelian groups on $U$. Then $H^i_c(U, \mathcal{F}) \cong H^i(X, j_!\mathcal{F})$ for all $i$.
+\end{theorem}
+
+\begin{proof}
+\emph{Global sections.} A section of $j_!\mathcal{F}$ over an open $W \subseteq X$ is the same as a section of $\mathcal{F}$ over $W \cap U$ whose support is closed in $W$: by the construction of the sheafification it is a family of germs, zero outside $U$, that is
+locally a section of $\mathcal{F}$ or zero. For $W = X$ a support closed in $X$ is compact, and a compact subset of $U$ is closed in $X$. So $\Gamma(X, j_!\mathcal{F}) = \Gamma_c(U, \mathcal{F})$.
+
+\emph{If $\mathcal{I}$ is flasque on $U$, then $j_!\mathcal{I}$ is soft on $X$.} Let $K \subseteq X$ be closed and $s$ a section of $j_!\mathcal{I}$ over $K$. By Lemma~\ref{sheaf-cohomology:lemma-closed-sections-extend} it extends to a section $t$ over an open
+$W \supseteq K$, and by normality there is an open $W'$ with $K \subseteq W' \subseteq \overline{W'} \subseteq W$. Regard $t$ as a section of $\mathcal{I}$ over $W \cap U$ with support $S$ closed in $W$, $S \subseteq U$. Then $D = S \cap \overline{W'}$ is closed in
+$X$ and contained in $U$. The section $t$ over $U \cap W'$ and the section $0$ over $U \setminus D$ agree on the overlap, where $t$ vanishes because $W' \setminus D = W' \setminus S$. They glue, and as $\mathcal{I}$ is flasque the result extends to
+$r \in \mathcal{I}(U)$. Since $r = 0$ on $U \setminus D$, its support is contained in $D$, so it is closed in $X$, and $r$ is a global section of $j_!\mathcal{I}$ that agrees with $t$ on $W'$, hence with $s$ on $K$.
+
+\emph{Conclusion.} Let $\mathcal{F} \to \mathcal{I}^\bullet$ be an injective resolution on $U$. Injective sheaves are flasque, and $j_!$ is exact, so $j_!\mathcal{F} \to j_!\mathcal{I}^\bullet$ is a soft resolution. By Theorem~\ref{sheaf-cohomology:theorem-soft-acyclic},
+$H^i(X, j_!\mathcal{F}) = H^i(\Gamma(X, j_!\mathcal{I}^\bullet)) = H^i(\Gamma_c(U, \mathcal{I}^\bullet)) = H^i_c(U, \mathcal{F})$.
+\end{proof}
+
+\begin{corollary}\label{sheaf-cohomology:corollary-compact-supports-sequence}
+Let $X$ be locally compact Hausdorff, $U \subseteq X$ open, $Z = X \setminus U$, and $\mathcal{F}$ a sheaf of abelian groups on $X$. There is a long exact sequence
+\[
+\cdots \to H^i_c(U, \mathcal{F}|_U) \to H^i_c(X, \mathcal{F}) \to H^i_c(Z, \mathcal{F}|_Z) \to H^{i+1}_c(U, \mathcal{F}|_U) \to \cdots .
+\]
+\end{corollary}
+
+\begin{proof}
+Let $k \colon X \to X^+$ be the inclusion into the one-point compactification, which is compact Hausdorff (Theorem~\ref{general-topology:theorem-one-point-compactification}). Apply the exact functor $k_!$ to the sequence
+$0 \to j_!(\mathcal{F}|_U) \to \mathcal{F} \to i_*(\mathcal{F}|_Z) \to 0$ of Proposition~\ref{sheaves:proposition-extension-by-zero}. The first term becomes the extension by zero of $\mathcal{F}|_U$ from $U$ to $X^+$. In the last term, $Z^+ = Z \cup \{\infty\}$ is
+closed in $X^+$, and $k_!i_*(\mathcal{F}|_Z)$ is the direct image, along the closed embedding $Z^+ \to X^+$, of the extension by zero of $\mathcal{F}|_Z$ to $Z^+$; both have the stalks of $\mathcal{F}$ on $Z$ and $0$ elsewhere. Direct image along a closed embedding is
+exact and does not change cohomology (Example~\ref{sheaf-cohomology:example-leray}). So the long exact sequence on $X^+$ is the stated one, by Theorem~\ref{sheaf-cohomology:theorem-compact-supports-extension}.
+\end{proof}
+
+\begin{example}\label{sheaf-cohomology:example-compact-supports}
+\begin{enumerate}
+\item \emph{Euclidean space.} For $n \geq 1$ take $X = S^n$, $Z$ a point and $U \cong \RR^n$. Since $H^i(S^n, A) \to H^i(Z, A)$ is an isomorphism for $i = 0$ and $H^i(S^n, A)$ is $A$ for $i = n$ and $0$ in the other positive degrees, $H^i_c(\RR^n, A) = A$ for
+$i = n$ and $0$ otherwise. So $H^\bullet_c$ is not homotopy invariant: it distinguishes the contractible spaces $\RR^n$.
+\item \emph{A half-open interval.} For $[0, 1) \subseteq [0, 1]$ the restriction $H^0([0, 1], A) \to H^0(\{1\}, A)$ is an isomorphism and there is no higher cohomology, so $H^i_c([0, 1), A) = 0$ for all $i$.
+\item \emph{The punctured plane.} $\CC^* = S^2 \setminus \{0, \infty\}$: the sequence $0 \to H^0_c \to A \to A^2 \to H^1_c \to 0$ and $H^2_c \cong H^2(S^2, A)$ give $H^0_c(\CC^*, A) = 0$, $H^1_c(\CC^*, A) \cong A$ and $H^2_c(\CC^*, A) \cong A$, in accordance with
+Poincar\'e duality and $H^1(\CC^*) \cong H^0(\CC^*) \cong A$.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}\label{sheaf-cohomology:proposition-cellular-decomposition}
+Let $X$ be compact Hausdorff with closed subsets $\emptyset = X_{-1} \subseteq X_0 \subseteq X_1 \subseteq \cdots \subseteq X_m = X$ such that each $X_k \setminus X_{k-1}$ is homeomorphic to $\CC^{d_k}$ for some $d_k \geq 0$. Then $H^i(X, \ZZ) = 0$ for $i$ odd, and
+$H^{2d}(X, \ZZ)$ is free of rank $\#\{k : d_k = d\}$.
+\end{proposition}
+
+\begin{proof}
+Induction on $m$. For the compact space $X_k$, $H^i_c = H^i$, and Corollary~\ref{sheaf-cohomology:corollary-compact-supports-sequence} with $U = X_k \setminus X_{k-1}$ gives
+\[
+H^{i-1}(X_{k-1}, \ZZ) \to H^i_c(\CC^{d_k}, \ZZ) \to H^i(X_k, \ZZ) \to H^i(X_{k-1}, \ZZ) \to H^{i+1}_c(\CC^{d_k}, \ZZ) .
+\]
+By Example~\ref{sheaf-cohomology:example-compact-supports}(1) (and trivially for $d_k = 0$), $H^\bullet_c(\CC^{d_k}, \ZZ)$ is $\ZZ$ in the even degree $2d_k$. By induction $X_{k-1}$ has cohomology only in even degrees, so for $i$ odd $H^i(X_k, \ZZ) = 0$, and for $i$
+even $0 \to H^i_c(\CC^{d_k}, \ZZ) \to H^i(X_k, \ZZ) \to H^i(X_{k-1}, \ZZ) \to 0$ is exact. It splits because the last group is free, and the ranks add up.
+\end{proof}
+
+\begin{example}\label{sheaf-cohomology:example-projective-space}
+For $\CC\PP^n$ take $X_k = \CC\PP^k$, the subspace where the last $n - k$ homogeneous coordinates vanish. Then $X_k \setminus X_{k-1} = \{x_k \neq 0\} \cong \CC^k$, so $H^{2k}(\CC\PP^n, \ZZ) \cong \ZZ$ for $0 \leq k \leq n$ and all other groups vanish. The same
+method computes the cohomology of $\CC\PP^1 \times \CC\PP^1$ (pieces of dimensions $0, 1, 1, 2$, so $H^2 \cong \ZZ^2$), and of Grassmannians, which are decomposed into Schubert cells. For such varieties every cohomology class is a combination of classes of closures
+of cells, so the Hodge conjecture is trivially true for them (Chapter~\ref{hodge-conjecture}).
+\end{example}
 
 \section{Exercises}\label{sheaf-cohomology:section-exercises}
 
@@ -344,3 +701,58 @@ For open $U, V \subseteq X$ and a sheaf $\mathcal{F}$, construct a long exact Ma
 $\cdots \to H^i(U \cup V, \mathcal{F}) \to H^i(U, \mathcal{F}) \oplus H^i(V, \mathcal{F}) \to H^i(U \cap V, \mathcal{F}) \to H^{i+1}(U \cup V, \mathcal{F}) \to \cdots$.
 (Hint: for flasque $I$, $0 \to I(U \cup V) \to I(U) \oplus I(V) \to I(U \cap V) \to 0$ is exact.)
 \end{exercise}
+
+\begin{solution}
+Let $\mathcal{F} \to \mathcal{I}^\bullet$ be a flasque resolution. For a flasque sheaf $\mathcal{I}$ the sequence $0 \to \mathcal{I}(U \cup V) \to \mathcal{I}(U) \oplus \mathcal{I}(V) \to \mathcal{I}(U \cap V) \to 0$, with maps $s \mapsto (s|_U, s|_V)$ and $(s, t) \mapsto t - s$, is
+exact: on the left and in the middle by the sheaf axioms, and on the right because $\mathcal{I}(V) \to \mathcal{I}(U \cap V)$ is already surjective. Applied to $\mathcal{I}^\bullet$ this is a short exact sequence of complexes, whose cohomology groups are those in the
+statement, since restrictions of flasque resolutions to open subsets are flasque resolutions. The long exact sequence (Theorem~\ref{homological-algebra:theorem-long-exact-sequence}) is the Mayer--Vietoris sequence.
+\end{solution}
+
+\begin{exercise}\label{sheaf-cohomology:exercise-nerve-surfaces}
+\begin{enumerate}
+\item A finite simplicial complex $K$ has $|K|$ homeomorphic to a closed surface. Show that $3s_2 = 2s_1$, where $s_p$ is the number of $p$-simplices, given that every edge lies in exactly two triangles.
+\item Deduce $s_1 = 3(s_0 - \chi)$ with $\chi = s_0 - s_1 + s_2$, and, since two vertices span at most one edge, $s_0(s_0 - 1) \geq 6(s_0 - \chi)$.
+\item How many vertices does a triangulation of $S^2$, $\RR\PP^2$ and the torus need at least, according to this inequality?
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) Count pairs (edge, triangle containing it): each triangle has three edges and each edge lies in two triangles. (2) $\chi = s_0 - s_1 + \frac23s_1 = s_0 - \frac13s_1$. The number of edges is at most $\binom{s_0}{2}$, so $\frac12s_0(s_0 - 1) \geq 3(s_0 - \chi)$. (3) The
+inequality reads $s_0^2 - 7s_0 + 6\chi \geq 0$. For $\chi = 2$: $(s_0 - 3)(s_0 - 4) \geq 0$, and a closed surface has more than three vertices, so $s_0 \geq 4$, attained by the tetrahedron. For $\chi = 1$: $(s_0 - 1)(s_0 - 6) \geq 0$, so $s_0 \geq 6$, attained by the
+quotient of the icosahedron by the antipodal map, with $15$ edges and $10$ triangles. For $\chi = 0$: $s_0(s_0 - 7) \geq 0$, so $s_0 \geq 7$, attained by a triangulation of the torus with $21$ edges and $14$ triangles, in which any two vertices are joined.
+\end{solution}
+
+\begin{exercise}\label{sheaf-cohomology:exercise-local-systems-circle}
+Let $A$ be an abelian group, $g$ an automorphism of $A$ and $\mathcal{L}$ the local system on $S^1$ with stalk $A$ and monodromy $g$. Show that $H^0(S^1, \mathcal{L}) = \ker(g - 1)$, $H^1(S^1, \mathcal{L}) \cong \operatorname{coker}(g - 1)$ and $H^p = 0$ for $p \geq 2$.
+What happens for a finite-dimensional vector space $A$ over a field?
+\end{exercise}
+
+\begin{solution}
+As in Example~\ref{sheaf-cohomology:example-mobius-local-system}, cover $S^1$ by two arcs with intersection $W_1 \sqcup W_2$ and glue the constant sheaves by $\id$ over $W_1$ and by $g$ over $W_2$. The \v{C}ech complex is $A^2 \to A^2$, $(a, b) \mapsto (b - a, b - ga)$. The
+kernel is $\{(a, a) : ga = a\}$. The map $A^2 \to A$, $(x, y) \mapsto x - y$, is surjective and sends the image of the differential to the elements $ga - a$; if $x - y = ga - a$, then $(x, y)$ is the image of $(a, b)$ with $b = x + a$. So the cokernel is
+$A/(g - 1)A$. There are no higher cochains. For a finite-dimensional vector space, $\dim\ker(g - 1) = \dim\operatorname{coker}(g - 1)$, so $\dim H^0 = \dim H^1$: the Euler characteristic of $S^1$ with coefficients in any local system is $0$.
+\end{solution}
+
+\begin{exercise}\label{sheaf-cohomology:exercise-compact-euler}
+For a locally compact space $X$ with finite-dimensional total $H^\bullet_c(X, \QQ)$ put $\chi_c(X) = \sum_i(-1)^i\dim H^i_c(X, \QQ)$.
+\begin{enumerate}
+\item Show that $\chi_c(X) = \chi_c(U) + \chi_c(Z)$ for $U$ open with closed complement $Z$, if all three are defined.
+\item Compute $\chi_c$ of $\RR^n$, $\CC^n$, $\CC^*$ and of a compact surface of genus $g$ minus $r$ points.
+\item Compute $\chi(C)$ for a sphere with $\delta$ pairs of points identified (a rational curve with $\delta$ nodes).
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) The alternating sum of dimensions in the long exact sequence of Corollary~\ref{sheaf-cohomology:corollary-compact-supports-sequence} is $0$. (2) $(-1)^n$, $1$, $1 - 1 = 0$ by Example~\ref{sheaf-cohomology:example-compact-supports}, and $2 - 2g - r$ by (1), as
+$\chi_c$ of a point is $1$. (3) The complement of the $\delta$ nodes in $C$ is $S^2$ minus $2\delta$ points, so $\chi(C) = \chi_c(C) = (2 - 2\delta) + \delta = 2 - \delta$. For $\delta = 1$ this agrees with Example~\ref{sheaf-cohomology:example-nodal}: $1 - 1 + 1 = 1$.
+\end{solution}
+
+\begin{exercise}\label{sheaf-cohomology:exercise-sine-curve-closed}
+Let $X \subseteq \RR^2$ be the closed topologist's sine curve, the union of the graph of $\sin(1/x)$ for $0 < x \leq 1$ and the segment $S = \{0\} \times [-1, 1]$. Show, using the map that collapses $S$ to a point, that $X$ has the sheaf cohomology of a point.
+(Singular $H^0$ has rank $2$, as $X$ has two path components.)
+\end{exercise}
+
+\begin{solution}
+$X$ is compact, and the projection to the first coordinate $f \colon X \to [0, 1]$ is a continuous surjective closed map whose fibres are the segment $S$ over $0$ and single points elsewhere. All fibres are connected without higher cohomology
+(Example~\ref{sheaf-cohomology:example-interval}), so $H^p(X, A) \cong H^p([0, 1], A)$ by Corollary~\ref{sheaf-cohomology:corollary-vietoris-begle}, which is $A$ for $p = 0$ and $0$ for $p > 0$.
+\end{solution}

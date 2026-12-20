@@ -6,7 +6,8 @@
 The Lefschetz $(1,1)$-theorem is the one case of the Hodge conjecture that is completely understood, and it holds even with integral coefficients: on a
 nonsingular projective variety every integral class of type $(1,1)$ in $H^2$ is the class of a divisor (Theorem~\ref{lefschetz-11:theorem-lefschetz-11}). Its proof
 uses the exponential sequence, which exists because the Picard group is the cohomology of a sheaf of abelian groups. With hard Lefschetz it gives the Hodge conjecture
-in codimension $n - 1$, hence in dimension at most three. This chapter proves the theorem, draws the consequences, and explains precisely which step has no analogue in
+in codimension $n - 1$, hence in dimension at most three. This chapter proves the theorem, draws the consequences, computes N\'eron--Severi groups with explicit curves, shows on a nonprojective torus that line
+bundles need not come from divisors (Counterexample~\ref{lefschetz-11:counterexample-no-divisors}), and explains precisely which step has no analogue in
 higher codimension. References: \cite[Chapter 1, Section 1]{griffiths-harris}, \cite[Section 11.3]{voisin-hodge-1}, \cite{kodaira-spencer-1953}.
 
 \noindent\textbf{Prerequisites.} Chapter~\ref{hodge-conjecture} (The Hodge Conjecture) and Chapter~\ref{gaga} (Analytic Spaces and GAGA).
@@ -93,6 +94,62 @@ two-dimensional $\QQ$-vector space, as for $E \times E$ with $E = \CC/(\ZZ + \ZZ
 $\rho(T) = 0$ when they are linearly independent over $\QQ$, which is the situation of Exercise~\ref{lefschetz-11:exercise-picard-number-torus}.
 \end{example}
 
+\subsection{Line bundles without divisors}\label{lefschetz-11:subsection-no-divisors}
+
+Theorem~\ref{lefschetz-11:theorem-kahler} produces line bundles, and not yet divisors. On a projective manifold the difference disappears (Theorem~\ref{lefschetz-11:theorem-lefschetz-11} below), but on a general compact K\"ahler manifold it is real. Complex
+tori of dimension $2$ show this, and they can be analysed completely with linear algebra. For $a, b \in H^2(T; \ZZ)$ write $a \cdot b = \int_Ta \wedge b \in \ZZ$.
+
+\begin{proposition}\label{lefschetz-11:proposition-torus-projective}
+Let $T$ be a complex torus of dimension $2$.
+\begin{enumerate}
+\item $T$ is projective if and only if there is $a \in \mathrm{NS}(T)$ with $a \cdot a > 0$.
+\item Every irreducible curve $C \subseteq T$ satisfies $\mathrm{cl}(C) \cdot \mathrm{cl}(C) \geq 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $T$ is projective, an integral K\"ahler class $a$ has $a \cdot a = \int_T\omega^2 > 0$. Conversely, the class $a$ is represented by a constant real $(1,1)$-form $\alpha = \frac i2\sum_{j,k}h_{jk}\,dz_j \wedge d\bar z_k$ with $(h_{jk})$ Hermitian
+(Proposition~\ref{abelian-varieties:proposition-torus-cohomology}). After a unitary change of the coordinates of $\CC^2$, which preserves the volume form, $(h_{jk})$ is diagonal with entries $\lambda_1, \lambda_2$, and then
+$\alpha = \lambda_1\,dx_1 \wedge dy_1 + \lambda_2\,dx_2 \wedge dy_2$ and
+\[
+\alpha \wedge \alpha = 2\lambda_1\lambda_2\,dx_1 \wedge dy_1 \wedge dx_2 \wedge dy_2 = 2\det(h)\,dx_1 \wedge dy_1 \wedge dx_2 \wedge dy_2 .
+\]
+If $a \cdot a > 0$, then $\det h > 0$, so $\lambda_1$ and $\lambda_2$ have the same sign and $\alpha$ or $-\alpha$ is a K\"ahler form with integral class. So $T$ is projective by Corollary~\ref{kodaira:corollary-projective-criterion}.
+
+(2) Let $t_x$ be the translation by $x \in T$. If $t_x(C) = C$ for all $x$, then $C$ contains the orbit of any of its points, so $C = T$, a contradiction. So choose $x$ with $C^{\prime} = t_x(C) \neq C$. Translations are homotopic to the identity, so
+$\mathrm{cl}(C^{\prime}) = \mathrm{cl}(C)$, and
+\[
+\mathrm{cl}(C) \cdot \mathrm{cl}(C) = \int_Cc_1(\mathcal{O}(C^{\prime})) = \deg n^*\mathcal{O}(C^{\prime}),
+\]
+where $n \colon \tilde{C} \to C \subseteq T$ is the normalisation. The canonical section of $\mathcal{O}(C^{\prime})$ vanishes exactly on $C^{\prime}$, which does not contain $C$, so it pulls back to a nonzero holomorphic section on $\tilde{C}$, and the degree
+is $\geq 0$ (Exercise~\ref{holomorphic-bundles:exercise-degree-line-bundle}).
+\end{proof}
+
+\begin{counterexample}\label{lefschetz-11:counterexample-no-divisors}
+\emph{A K\"ahler surface with an integral Hodge class that is not the class of a divisor.} We construct a complex torus $T$ of dimension $2$ with $\mathrm{NS}(T) = \ZZ a$ and $a \cdot a = -2$. It contains no curve at all: a curve $C$ would have
+$\mathrm{cl}(C) = ma$ with $m \neq 0$ (Proposition~\ref{kahler:proposition-kahler-class-powers}), so $\mathrm{cl}(C) \cdot \mathrm{cl}(C) = -2m^2 < 0$, against Proposition~\ref{lefschetz-11:proposition-torus-projective}(2). So the only divisor is $0$, and
+$a$, which is the Chern class of a holomorphic line bundle $L$ by Theorem~\ref{lefschetz-11:theorem-kahler}, is not the class of a divisor. No power $L^k$ with $k \neq 0$ has a nonzero meromorphic section, and every meromorphic function on $T$ is constant.
+
+\emph{Construction.} Let $\Lambda = \ZZ^4$ with dual basis $e_1, \ldots, e_4$, and $H = \Lambda^2\Hom(\Lambda, \ZZ) \cong \ZZ^6$ with the symmetric form $b \cdot c$ defined by $b \wedge c = (b \cdot c)\,e_1 \wedge e_2 \wedge e_3 \wedge e_4$. The three pairs
+$(e_1 \wedge e_2, e_3 \wedge e_4)$, $(e_1 \wedge e_3, e_4 \wedge e_2)$, $(e_1 \wedge e_4, e_2 \wedge e_3)$ are orthogonal to each other, and in each pair the two vectors have square $0$ and product $1$; so the form is nondegenerate of signature $(3, 3)$. Let
+$a = e_1 \wedge e_2 - e_3 \wedge e_4$, which is not divisible in $H$, and $a \cdot a = -2$. Its orthogonal complement $a^\perp \subseteq H \otimes \RR$ has signature $(3, 2)$.
+
+\emph{Step 1: complex structures.} Let $w \in a^\perp \otimes \CC$ with $w \cdot w = 0$ and $w \cdot \bar w > 0$. Since $w \wedge w = 0$ and $w \neq 0$, $w$ is decomposable, $w = \beta_1 \wedge \beta_2$ with $\beta_1, \beta_2 \in \Hom(\Lambda, \CC)$; and
+$\beta_1 \wedge \beta_2 \wedge \bar\beta_1 \wedge \bar\beta_2 \neq 0$ says that $\beta_1, \beta_2, \bar\beta_1, \bar\beta_2$ are linearly independent. So $(\beta_1, \beta_2) \colon \Lambda \otimes \RR \to \CC^2$ is an isomorphism of real vector spaces, the image
+of $\Lambda$ is a lattice, and $T_w = \CC^2/\Lambda$ is a complex torus with $dz_1 \wedge dz_2 = w$. As $dz_1 \wedge dz_2 \wedge d\bar z_1 \wedge d\bar z_2 = 4\,dx_1 \wedge dy_1 \wedge dx_2 \wedge dy_2$, the condition $w \cdot \bar w > 0$ says that
+$e_1 \wedge e_2 \wedge e_3 \wedge e_4$ is positive for the complex orientation, so $b \cdot c$ is the intersection form of $T_w$. By Example~\ref{lefschetz-11:example-two-torus}, $\mathrm{NS}(T_w) = \{b \in H : b \cdot w = 0\}$, which contains $a$.
+
+\emph{Step 2: choosing $w$ generic.} Let $Q$ be the set of lines $[w]$ in $a^\perp \otimes \CC$ with $w \cdot w = 0$, a nonsingular quadric of dimension $3$ in $\PP^4$. The condition $w \cdot \bar w > 0$ defines an open subset $Q^+$, nonempty because
+$w = u + iv$ with $u, v \in a^\perp$ orthogonal and $u \cdot u = v \cdot v = 1$ has $w \cdot w = 0$ and $w \cdot \bar w = 2$. For $b \in H \setminus \QQ a$, the linear form $l_b = b \cdot (-)$ is nonzero on $a^\perp \otimes \CC$. Its zero set in $Q$ is closed
+with empty interior: if $l_b$ vanished on an open subset of $Q$, then at each $[w]$ in it $l_b$ would vanish on the tangent space $w^\perp$, so $l_b$ would be proportional to $w \cdot (-)$; but the form is nondegenerate on $a^\perp \otimes \CC$, so $[w]$
+would be determined by $b$, and the open set would be a single point. The countably many sets $\{l_b = 0\}$, $b \in H \setminus \QQ a$, do not cover $Q^+$ by the Baire category theorem (Theorem~\ref{general-topology:theorem-baire}) in the compact metric
+space $Q$. For $[w] \in Q^+$ outside all of them, $\mathrm{NS}(T_w) = H \cap \QQ a = \ZZ a$.
+\end{counterexample}
+
+The same torus shows that the statement ``integral Hodge classes are classes of divisors'' depends on projectivity and not only on Hodge theory: the Hodge structure $H^2(T; \ZZ)$ is as good as that of an abelian surface, but the class in question has the wrong
+sign. If instead one chooses $a$ with $a \cdot a > 0$, for instance $a = e_1 \wedge e_2 + e_3 \wedge e_4$, the same construction gives a torus with $\mathrm{NS}(T) = \ZZ a$ that is projective by
+Proposition~\ref{lefschetz-11:proposition-torus-projective}, an abelian surface of Picard number $1$, the smallest possible.
+
 \section{The projective case: classes of divisors}\label{lefschetz-11:section-projective}
 
 \begin{theorem}[Lefschetz $(1,1)$]\label{lefschetz-11:theorem-lefschetz-11}
@@ -140,6 +197,42 @@ $\{p\} \times \PP^1$ and $\PP^1 \times \{p\}$, the two rulings of the quadric. S
 numbers: $\rho(X) \leq h^{1,1}(X)$ (Corollary~\ref{lefschetz-11:corollary-neron-severi}) and $h^{2,0} + h^{1,1} + h^{0,2} = b_2 = 2$ with $h^{2,0} = h^{0,2}$ force $h^{1,1} = 2$ and $h^{2,0} = 0$. The
 intersection numbers are $a^2 = b^2 = 0$ and $ab = 1$: two lines of the same ruling are disjoint, and two lines of different rulings meet transversally in one point.
 \end{example}
+
+\subsection{Computing with curves on surfaces}\label{lefschetz-11:subsection-curves-on-surfaces}
+
+How does one find the Picard number of a surface in practice? Upper bounds come from Hodge theory, $\rho \leq h^{1,1}$. Lower bounds come from explicit curves: if the matrix of intersection numbers of curves $C_1, \ldots, C_r$ has nonzero determinant, their classes are
+linearly independent, so $\rho \geq r$. When the two bounds meet, $\rho$ is determined.
+
+\begin{example}\label{lefschetz-11:example-square-torus}
+\emph{The square of the Gaussian elliptic curve.} Let $E = \CC/\ZZ[i]$ and $X = E \times E$, with $h^{1,1}(X) = 4$. Multiplication by $i$ is an automorphism of $E$. Consider four curves:
+\[
+F_1 = \{0\} \times E, \qquad F_2 = E \times \{0\}, \qquad \Delta = \{(x, x)\}, \qquad \Gamma = \{(x, ix)\} .
+\]
+\emph{Self-intersections} are $0$: each is a subgroup $C \neq X$, and a translate $C + y$ with $y \notin C$ is disjoint from $C$ and homologous to it. \emph{Mutual intersections} are transversal, since the tangent lines, spanned by $(0, 1)$, $(1, 0)$, $(1, 1)$, $(1, i)$,
+are distinct; so we only have to count points. $F_1 \cap F_2$, $F_1 \cap \Delta$, $F_2 \cap \Delta$, $F_1 \cap \Gamma$ and $F_2 \cap \Gamma$ consist of the origin alone. The points of $\Delta \cap \Gamma$ are the $x \in E$ with $(1 - i)x = 0$; multiplication by
+$1 - i$ on $\CC$ has real determinant $|1 - i|^2 = 2$, so there are $2$ of them (Proposition~\ref{abelian-varieties:proposition-torsion}(2)). The intersection matrix and its determinant are
+\[
+\begin{pmatrix} 0 & 1 & 1 & 1\\ 1 & 0 & 1 & 1\\ 1 & 1 & 0 & 2\\ 1 & 1 & 2 & 0 \end{pmatrix}, \qquad \det = -4 .
+\]
+So the four classes are linearly independent, $\rho(X) \geq 4$, and with $\rho(X) \leq h^{1,1}(X) = 4$ we get $\rho(X) = 4$: all of $H^{1,1}(X)$ is spanned by classes of curves. For a general elliptic curve $E$ the curve $\Gamma$ does not exist. The curves $F_1$, $F_2$ and $\Delta$ still do; their matrix has
+determinant $2$, and $\rho(E \times E) = 3$ (Exercise~\ref{abelian-varieties:exercise-ns-product}, as $\End(E) = \ZZ$). The fourth class is still an element of $H^2(E \times E; \ZZ)$, but it is not of type $(1,1)$ any more. This is the Lefschetz theorem at work: the
+extra curve $\Gamma$ appears exactly when the extra class becomes a Hodge class.
+\end{example}
+
+\begin{example}\label{lefschetz-11:example-lines-on-surfaces}
+\emph{Lines on surfaces in $\PP^3$.} Let $X \subseteq \PP^3$ be a nonsingular surface of degree $d$ containing a line $\ell$, and $h$ the class of a plane section. Then $h^2 = d$ and $h \cdot \ell = 1$. By adjunction (Proposition~\ref{holomorphic-bundles:proposition-adjunction}),
+$K_X = \mathcal{O}_X(d - 4)$ and $K_\ell = (K_X \otimes \mathcal{O}(\ell))|_\ell$; taking degrees on $\ell \cong \PP^1$,
+\[
+-2 = (d - 4) + \ell^2, \qquad\text{so}\qquad \ell^2 = 2 - d .
+\]
+The matrix of $h, \ell$ has determinant $d(2 - d) - 1 = -(d - 1)^2$, which is nonzero for $d \geq 2$: a surface of degree $d \geq 2$ that contains a line has $\rho \geq 2$. For $d = 2$ the lines have square $0$, as in Example~\ref{lefschetz-11:example-quadric}; for $d = 3$ they are
+the $27$ curves of square $-1$ on the cubic surface; for $d = 4$ they have square $-2$.
+
+For a quartic the class $h - \ell$ satisfies $(h - \ell)^2 = 4 - 2 - 2 = 0$. It is the class of the plane cubics that remain when one removes $\ell$ from the sections of $X$ by the planes through $\ell$; they sweep out $X$ and define a map $X \to \PP^1$ whose general
+fibre is an elliptic curve.
+\end{example}
+
+These computations concern special surfaces. For a general one there is nothing beyond the plane sections.
 
 \begin{theorem}[Noether--Lefschetz]\label{lefschetz-11:theorem-noether-lefschetz}
 For $d \geq 4$, a very general nonsingular surface of degree $d$ in $\PP^3$ has $\Pic(X) = \ZZ\cdot\mathcal{O}_X(1)$, so $\rho(X) = 1$.
@@ -196,4 +289,58 @@ Show that on a nonsingular cubic threefold $X \subseteq \PP^4$ the Hodge conject
 By Corollary~\ref{lefschetz-11:corollary-codimension-n-1} the conjecture holds in dimension $3$. By the Lefschetz hyperplane theorem and Poincar\'e duality, $H^2 = \QQ h$ and $H^4 = \QQ h^2/3$
 (the class of a line, since $\int_Xh^3 = 3$), both algebraic, so $\mathrm{Hdg}^1 = H^2(X; \QQ)$ and $\mathrm{Hdg}^2 = H^4(X; \QQ)$. The interesting group $H^3$, of dimension $10$ with $h^{2,1} = 5$, has
 no Hodge classes, being of odd degree.
+\end{solution}
+
+\begin{exercise}\label{lefschetz-11:exercise-general-no-line}
+Let $d \geq 4$. Show that the surfaces of degree $d$ in $\PP^3$ that contain a line form a proper closed subset of the projective space of all surfaces of degree $d$, of codimension at least $d - 3$. Why does this not prove the Noether--Lefschetz theorem
+(Theorem~\ref{lefschetz-11:theorem-noether-lefschetz})?
+\end{exercise}
+
+\begin{solution}
+Let $\PP^N$ be the space of surfaces of degree $d$, and $G$ the Grassmannian of lines in $\PP^3$, of dimension $4$. For a fixed line $\ell$, restriction of polynomials of degree $d$ to $\ell$ is a surjective linear map onto the space of binary forms of degree $d$, of
+dimension $d + 1$. So the surfaces containing $\ell$ form a linear subspace of codimension $d + 1$, and $I = \{(\ell, X) : \ell \subseteq X\} \subseteq G \times \PP^N$ is a closed subset of dimension $4 + N - (d + 1) = N - (d - 3)$. Its image in $\PP^N$ is closed, since $G$ is
+projective, and has at most this dimension, which is less than $N$ for $d \geq 4$.
+
+The Noether--Lefschetz theorem concerns \emph{all} curves: one has to exclude the surfaces that contain a curve whose class is not a multiple of $h$, for every degree and genus of the curve. Each type of curve gives a proper closed subset, but there are countably many
+types, so one obtains a statement about very general surfaces, outside a countable union, and one needs an argument, such as the infinitesimal one, that each of these subsets is proper.
+\end{solution}
+
+\begin{exercise}\label{lefschetz-11:exercise-fermat-lines}
+Let $X \subseteq \PP^3$ be the Fermat quartic $x_0^4 + x_1^4 + x_2^4 + x_3^4 = 0$.
+\begin{enumerate}
+\item Show that $X$ contains the lines $x_0 = \zeta x_1$, $x_2 = \zeta^{\prime}x_3$ with $\zeta^4 = \zeta^{\prime4} = -1$, and those obtained by the other two ways of pairing the coordinates: $48$ lines in all.
+\item Show that the $16$ lines of one pairing form a grid: $\ell_{\zeta, \zeta^{\prime}}$ and $\ell_{\eta, \eta^{\prime}}$ meet if and only if exactly one of $\zeta = \eta$, $\zeta^{\prime} = \eta^{\prime}$ holds (for distinct lines).
+\item Use the lines $\ell_{\zeta, \zeta^{\prime}}$ with $\zeta$ fixed to show that $h = \sum_{\zeta^{\prime}}[\ell_{\zeta, \zeta^{\prime}}]$ in $\mathrm{NS}(X)$, and check $h^2 = 4$.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) On such a line $x_0^4 + x_1^4 = (\zeta^4 + 1)x_1^4 = 0$, and likewise for $x_2, x_3$. There are $4 \cdot 4$ choices for each of the $3$ pairings, and different pairings give different lines: on $\ell_{\zeta, \zeta^{\prime}}$ the coordinates $x_1$ and $x_3$ are
+independent, so no relation $x_0 = \eta x_2$ or $x_0 = \eta x_3$ holds on it.
+
+(2) The line is spanned by $(\zeta, 1, 0, 0)$ and $(0, 0, \zeta^{\prime}, 1)$. A common point satisfies $\zeta x_1 = \eta x_1$ and $\zeta^{\prime}x_3 = \eta^{\prime}x_3$. If $\zeta \neq \eta$ and $\zeta^{\prime} \neq \eta^{\prime}$, all coordinates vanish. If
+$\zeta = \eta$ and $\zeta^{\prime} \neq \eta^{\prime}$, then $x_3 = x_2 = 0$ and the lines meet in $(\zeta, 1, 0, 0)$.
+
+(3) The plane $x_0 = \zeta x_1$ meets $X$ in $x_2^4 + x_3^4 = 0$, which is the union of the four lines $\ell_{\zeta, \zeta^{\prime}}$, each with multiplicity one; so their sum is a plane section. These four lines pass through the point $(\zeta, 1, 0, 0)$, where any two of
+them meet transversally, in different directions of the plane. With $\ell^2 = -2$ (Example~\ref{lefschetz-11:example-lines-on-surfaces}), $h^2 = 4 \cdot (-2) + 2\binom42 = -8 + 12 = 4$.
+\end{solution}
+
+\begin{exercise}\label{lefschetz-11:exercise-graph-classes}
+Let $E$ be an elliptic curve, $\varphi \colon E \to E$ a homomorphism of degree $m \geq 1$, $\Gamma_\varphi = \{(x, \varphi(x))\} \subseteq E \times E$, and $F_1$, $F_2$ as in Example~\ref{lefschetz-11:example-square-torus}. Put $\gamma_\varphi = \Gamma_\varphi - mF_1 - F_2$ in
+$\mathrm{NS}(E \times E)$. Show that $\gamma_\varphi$ is orthogonal to $F_1$ and $F_2$ and that $\gamma_\varphi^2 = -2m$.
+\end{exercise}
+
+\begin{solution}
+$\Gamma_\varphi$ meets $F_1$ only at the origin and $F_2 = \{y = 0\}$ at the $m$ points of $\ker\varphi$, transversally because $\varphi$ is a local isomorphism; and $\Gamma_\varphi^2 = 0$, by translation. With $F_1^2 = F_2^2 = 0$ and $F_1 \cdot F_2 = 1$:
+$\gamma_\varphi \cdot F_1 = 1 - 1 = 0$, $\gamma_\varphi \cdot F_2 = m - m = 0$, so $\gamma_\varphi^2 = \gamma_\varphi \cdot \Gamma_\varphi = 0 - m - m = -2m$. So the intersection form on the part of $\mathrm{NS}(E \times E)$ orthogonal to the fibres is negative definite on
+these classes, while on $\langle F_1, F_2\rangle$ it has signature $(1, 1)$, as the Hodge index theorem predicts.
+\end{solution}
+
+\begin{exercise}\label{lefschetz-11:exercise-general-complex}
+Let $X$ be any compact complex manifold, not necessarily K\"ahler. Show that $c_1(\Pic(X))$ is the kernel of $H^2(X; \ZZ) \to H^2(X, \mathcal{O}_X)$ and contains all torsion classes. Where is the K\"ahler condition used in Theorem~\ref{lefschetz-11:theorem-kahler}?
+\end{exercise}
+
+\begin{solution}
+The first statement is the exactness of the exponential sequence at $H^2(X; \ZZ)$. The map $H^2(X; \ZZ) \to H^2(X, \mathcal{O}_X)$ goes to a complex vector space, which has no torsion, so torsion classes are in the kernel. The K\"ahler condition is used to identify the
+kernel with the classes of type $(1,1)$: this requires the Hodge decomposition of $H^2(X; \CC)$ and the key lemma, which says that the map is the projection to $H^{0,2}$.
 \end{solution}

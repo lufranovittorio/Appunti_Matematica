@@ -6,14 +6,16 @@
 A K\"ahler metric is a Hermitian metric whose fundamental $2$-form is closed. This single condition makes the Riemannian and the complex
 structure compatible to second order (Proposition~\ref{kahler:proposition-kahler-equivalent}), it holds on every projective manifold
 (Corollary~\ref{kahler:corollary-projective-kahler}), and it is exactly what the Hodge decomposition of Chapter~\ref{hodge-decomposition}
-needs. This chapter develops K\"ahler metrics and the pointwise linear algebra of the Lefschetz operator
+needs. This chapter develops K\"ahler metrics: the characterisation by a parallel complex structure (Proposition~\ref{kahler:proposition-parallel-complex-structure}), examples of positive, zero and negative curvature,
+projective bundles and blow-ups (Section~\ref{kahler:section-constructions}), the K\"ahler cone with computed examples (Section~\ref{kahler:section-kahler-cone}), and the pointwise linear algebra of the Lefschetz operator
 (Theorem~\ref{kahler:theorem-sl2-forms}), which becomes the hard Lefschetz theorem in Chapter~\ref{lefschetz-theorems}. References:
 \cite[Chapter 0]{griffiths-harris}, \cite[Chapters 1 and 3]{huybrechts-complex}, \cite[Chapters 3 and 6]{voisin-hodge-1}.
 
 \noindent\textbf{Prerequisites.} Chapter~\ref{dolbeault} (Dolbeault Cohomology), Chapter~\ref{riemannian-geometry} (Riemannian
 Geometry) and Chapter~\ref{representation-theory} (Representations of Groups and Lie Algebras).
 
-\noindent\textbf{On the way to the Hodge conjecture.} The whole chapter is needed; the examples (Section~\ref{kahler:section-examples}), projective space and its submanifolds, are the main source of K\"ahler manifolds.
+\noindent\textbf{On the way to the Hodge conjecture.} Needed: the K\"ahler condition, the Lefschetz operator (Section~\ref{kahler:section-lefschetz-linear-algebra}) and, among the examples (Section~\ref{kahler:section-examples}), projective space and its submanifolds,
+the main source of K\"ahler manifolds. The constructions of Section~\ref{kahler:section-constructions} and the K\"ahler cone can be postponed.
 
 Throughout, $X$ is a complex manifold of complex dimension $n$ and $J$ is its almost complex structure (multiplication by $i$ on tangent
 vectors). Forms are complex valued unless said otherwise, and $\Lambda^{p,q}$ denotes forms of type $(p,q)$.
@@ -64,7 +66,7 @@ complex structure, and the almost complex structure must moreover be integrable 
 \end{enumerate}
 Correspondingly, a linear map of $T_xX$ preserving two of the three structures preserves the third, and the maps preserving all three form the unitary group $\mathrm{U}(n)$. The analogous ``two out of
 three'' statement one level up concerns the K\"ahler condition: for a Hermitian metric, $d\omega = 0$ holds if and only if $J$ is parallel for the Levi-Civita connection of $g$
-(Remark~\ref{kahler:remark-levi-civita}), and then $g$, $\omega$ and $J$ are all parallel. Dropping the integrability of $J$ and keeping $d\omega = 0$ gives the \emph{almost K\"ahler} manifolds, which are the symplectic manifolds with a
+(Proposition~\ref{kahler:proposition-parallel-complex-structure}), and then $g$, $\omega$ and $J$ are all parallel. Dropping the integrability of $J$ and keeping $d\omega = 0$ gives the \emph{almost K\"ahler} manifolds, which are the symplectic manifolds with a
 compatible almost complex structure (Chapter~\ref{symplectic-geometry}).
 \end{remark}
 
@@ -137,14 +139,72 @@ gives
 so $\varphi = -i(f - \bar f) = 2\operatorname{Im}f$ is real and $i\partial\bar\partial\varphi = \omega$.
 \end{proof}
 
+The condition $d\omega = 0$ can also be read in Riemannian terms. A Hermitian manifold carries two natural connections on its tangent bundle: the Levi-Civita connection of $g$, which is torsion-free but need not respect the complex structure, and the Chern
+connection of the holomorphic bundle $T^{1,0}X$, which respects the complex structure but may have torsion. The metric is K\"ahler exactly when they agree.
+
+\begin{proposition}\label{kahler:proposition-parallel-complex-structure}
+Let $\nabla$ be the Levi-Civita connection of a Hermitian metric $g$ on the complex manifold $X$. The following are equivalent:
+\begin{enumerate}
+\item $g$ is K\"ahler;
+\item $\nabla J = 0$, that is, $\nabla_U(JV) = J\nabla_UV$ for all vector fields $U, V$;
+\item $\nabla$, extended complex linearly to $TX \otimes \CC$, preserves $T^{1,0}X$, and its restriction to $T^{1,0}X$ is the Chern connection of the Hermitian metric $h(u, v) = 2g(u, \bar v)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $p \in X$ and choose coordinates as in Proposition~\ref{kahler:proposition-kahler-equivalent}(2). In the real coordinates $x^j, y^j$ the coefficients of $g$ are constant up to $O(|z|^2)$, so their first derivatives vanish at $p$, and so do
+the Christoffel symbols (Theorem~\ref{riemannian-geometry:theorem-levi-civita}). Hence $\nabla W = 0$ at $p$ for every coordinate field $W$. Since $J\partial_{x^j} = \partial_{y^j}$ and $J\partial_{y^j} = -\partial_{x^j}$ are again coordinate fields up to sign,
+$(\nabla_UJ)W = \nabla_U(JW) - J\nabla_UW = 0$ at $p$. As $\nabla J$ is a tensor and $p$ is arbitrary, $\nabla J = 0$.
+
+(2)$\Rightarrow$(1). Since $\nabla g = 0$ and $\nabla J = 0$, also $\nabla\omega = 0$, that is, $U\omega(V, W) = \omega(\nabla_UV, W) + \omega(V, \nabla_UW)$. At a point $p$ it is enough to evaluate $d\omega$ on coordinate fields $U, V, W$, whose brackets vanish:
+\[
+d\omega(U, V, W) = U\omega(V, W) + V\omega(W, U) + W\omega(U, V) .
+\]
+Expand the three terms. The six resulting terms cancel in pairs, for example $\omega(\nabla_UV, W)$ from the first and $\omega(W, \nabla_VU)$ from the second, because $\nabla_UV = \nabla_VU$ and $\omega$ is alternating. So $d\omega = 0$.
+
+(2)$\Rightarrow$(3). The bundle $T^{1,0}X$ is the $i$-eigenbundle of $J$, so it is preserved by $\nabla$ when $\nabla J = 0$, and likewise $T^{0,1}X$. The connection on $T^{1,0}X$ is metric for $h$, since $\nabla$ is metric for $g$ and commutes with conjugation. Let
+$\partial_j = \partial/\partial z^j$, a holomorphic frame of $T^{1,0}X$. Torsion-freeness, extended complex bilinearly, gives
+\[
+\nabla_{\bar\partial_k}\partial_j - \nabla_{\partial_j}\bar\partial_k = [\bar\partial_k, \partial_j] = 0 .
+\]
+The first term lies in $T^{1,0}X$ and the second in $T^{0,1}X$, so both vanish. Hence $\nabla^{0,1}\partial_j = 0 = \bar\partial\partial_j$, so $\nabla^{0,1} = \bar\partial$, and $\nabla$ is the Chern connection by uniqueness
+(Theorem~\ref{holomorphic-bundles:theorem-chern-connection}).
+
+(3)$\Rightarrow$(2). If $\nabla$ preserves $T^{1,0}X$, then, being real, it preserves $T^{0,1}X = \overline{T^{1,0}X}$. So it commutes with $J$, which is $\pm i$ on these bundles.
+\end{proof}
+
+\begin{corollary}\label{kahler:corollary-kahler-holonomy}
+Let $(X, g)$ be a connected K\"ahler manifold of dimension $n$ and $p \in X$.
+\begin{enumerate}
+\item Parallel transport along any curve is complex linear. In particular the holonomy group $\mathrm{Hol}_p(g)$ is contained in the unitary group $\mathrm{U}(T_pX) \cong \mathrm{U}(n)$.
+\item The curvature tensor satisfies $R(U, V)J = JR(U, V)$ and $R(JU, JV) = R(U, V)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $V$ is parallel along a curve, so is $JV$, because $\nabla J = 0$. So transport commutes with $J$; it is also an isometry, and the linear maps preserving $g$ and $J$ are the unitary ones. (2) The first identity follows from $\nabla J = 0$ and the definition of $R$. For the
+second, use the pair symmetry of the curvature (Proposition~\ref{riemannian-geometry:proposition-curvature-symmetries}) and the first identity: up to the same sign convention on both sides, $g(R(JU, JV)W, Z) = g(R(W, Z)JU, JV) = g(JR(W, Z)U, JV) = g(R(W, Z)U, V) = g(R(U, V)W, Z)$.
+\end{proof}
+
 \begin{remark}\label{kahler:remark-levi-civita}
-The K\"ahler condition has several other equivalent forms: $J$ is parallel for the Levi-Civita connection; the Levi-Civita connection of $g$,
-transported to $T^{1,0}X$, is the Chern connection of the Hermitian holomorphic bundle $T^{1,0}X$
-(Theorem~\ref{holomorphic-bundles:theorem-chern-connection}); the holonomy group of $g$ is contained in $U(n)$ \cite[Chapter 4]{huybrechts-complex}.
-Condition (2) is the useful one in practice: any first-order identity between operators built from $g$ and $J$ that holds on $\CC^n$ with
+Conversely, suppose that the holonomy group of a Riemannian manifold $(M, g)$ is contained in $\mathrm{U}(n)$ for some identification $T_pM \cong \CC^n$. By the holonomy principle (Theorem~\ref{riemannian-geometry:theorem-holonomy-principle}) multiplication by $i$ on $T_pM$ extends to a
+\emph{parallel} almost complex structure $J$, which is orthogonal, and one can show that it is integrable, so $(M, g, J)$ is K\"ahler \cite[Chapter 4]{huybrechts-complex}. If $M$ already had a complex structure, the new one may be different.
+
+Condition (2) of Proposition~\ref{kahler:proposition-kahler-equivalent} is the useful one in practice: any first-order identity between operators built from $g$ and $J$ that holds on $\CC^n$ with
 the flat metric holds on every K\"ahler manifold, since it can be checked at the centre of such coordinates. The K\"ahler identities of
 Chapter~\ref{hodge-decomposition} are proved this way.
 \end{remark}
+
+\begin{proposition}\label{kahler:proposition-conformal}
+Let $X$ be a connected complex manifold of dimension $n \geq 2$ with a K\"ahler form $\omega$, and $f$ a smooth real function. Then $e^f\omega$ is K\"ahler if and only if $f$ is constant.
+\end{proposition}
+
+\begin{proof}
+$d(e^f\omega) = e^f\,df \wedge \omega$. Suppose $df \neq 0$ at a point. Choose an orthonormal basis of the cotangent space there with $\omega = \sum_jx^j \wedge y^j$, and write $df = \sum_j(a_jx^j + b_jy^j)$. Some coefficient is nonzero, say $a_1$ (the other cases are the same). In
+$df \wedge \omega$ the basis element $x^1 \wedge x^2 \wedge y^2$ occurs with coefficient $a_1 \neq 0$. So $d(e^f\omega) \neq 0$.
+\end{proof}
+
+So among the Hermitian metrics on $X$ the K\"ahler ones are rare when $n \geq 2$: multiplying a K\"ahler metric by a nonconstant function always destroys the condition. On a Riemann surface, in contrast, every Hermitian metric is K\"ahler.
 
 \section{Examples}\label{kahler:section-examples}
 
@@ -180,7 +240,11 @@ This is the positive generator of $H^2(\CC\PP^n; \ZZ)$ by Example~\ref{holomorph
 $\bar\partial\log(1 + |w|^2) = \sum_kw_k\,d\bar w_k/(1 + |w|^2)$, and applying $\partial$,
 \[
 \omega_{FS} = \frac{i}{2\pi}\Bigl(\frac{\sum_jdw_j \wedge d\bar w_j}{1 + |w|^2} - \frac{(\sum_j\bar w_j\,dw_j) \wedge (\sum_kw_k\,d\bar w_k)}{(1 + |w|^2)^2}\Bigr)
-= \frac{i}{2}\sum_{j,k}\frac{h_{j\bar k}}{\pi}\,dw_j \wedge d\bar w_k, \quad h_{j\bar k} = \frac{(1 + |w|^2)\delta_{jk} - \bar w_jw_k}{(1 + |w|^2)^2}.
+= \frac{i}{2}\sum_{j,k}\frac{h_{j\bar k}}{\pi}\,dw_j \wedge d\bar w_k,
+\]
+where
+\[
+h_{j\bar k} = \frac{(1 + |w|^2)\delta_{jk} - \bar w_jw_k}{(1 + |w|^2)^2}.
 \]
 This shows positivity at every point directly, without the homogeneity argument: for $\xi \in \CC^n$, by the Cauchy--Schwarz inequality $|\sum_kw_k\xi_k|^2 \leq |w|^2|\xi|^2$,
 \[
@@ -211,7 +275,7 @@ of forms commutes with $d$.
 of K\"ahler manifolds are K\"ahler, with $\omega = \mathrm{pr}_1^*\omega_1 + \mathrm{pr}_2^*\omega_2$.
 \item Every Hermitian metric on a Riemann surface is K\"ahler, since $d\omega$ is a $3$-form on a real surface.
 \item Every smooth projective variety is K\"ahler (Corollary~\ref{kahler:corollary-projective-kahler}). The blow-up of a compact K\"ahler
-manifold along a compact complex submanifold is again K\"ahler \cite[Chapter 3]{voisin-hodge-1}.
+manifold at a point is again K\"ahler (Proposition~\ref{kahler:proposition-blowup-kahler} below), and so is the blow-up along a compact complex submanifold \cite[Chapter 3]{voisin-hodge-1}.
 \item Not every compact K\"ahler manifold is projective: a complex torus $\CC^n/\Lambda$ with $n \geq 2$ and $\Lambda$ general has no
 nonconstant meromorphic functions, hence no embedding into projective space \cite{birkenhake-lange}; see also Chapter~\ref{abelian-varieties}. Voisin even showed that there
 are compact K\"ahler manifolds that are not homotopy equivalent to any projective manifold \cite{voisin-kodaira}.
@@ -264,12 +328,163 @@ The same argument, with the Wirtinger inequality $\frac{\omega^k}{k!} \leq \math
 example, and the holomorphic volume form of a Calabi--Yau manifold calibrates the \emph{special Lagrangian} submanifolds \cite{joyce-special-holonomy}.
 \end{remark}
 
+\begin{example}\label{kahler:example-ball}
+\emph{The ball and its quotients.} The construction of the Fubini--Study metric has a negatively curved twin. On $\CC^{n+1}$ consider the Hermitian form $q(x) = |x_0|^2 - |x_1|^2 - \cdots - |x_n|^2$. The lines on which $q > 0$ have $x_0 \neq 0$, and they form the open subset
+$\{[1 : z_1 : \cdots : z_n] : |z| < 1\}$ of $\CC\PP^n$, the unit ball $\mathbb{B}^n$. For a local holomorphic section $\sigma$ of $\CC^{n+1} \setminus \{0\} \to \CC\PP^n$ over a part of $\mathbb{B}^n$, the form
+\[
+\omega_{\mathbb{B}} = -i\partial\bar\partial\log q(\sigma)
+\]
+does not depend on $\sigma$, by the computation in the proof of Proposition~\ref{kahler:proposition-fubini-study}, and so it is invariant under the group $\mathrm{U}(n, 1)$ of linear maps preserving $q$. With $\sigma(z) = (1, z)$, $q(\sigma) = 1 - |z|^2$ and
+\[
+\omega_{\mathbb{B}} = i\Bigl(\frac{\sum_jdz_j \wedge d\bar z_j}{1 - |z|^2} + \frac{(\sum_j\bar z_j\,dz_j) \wedge (\sum_kz_k\,d\bar z_k)}{(1 - |z|^2)^2}\Bigr),
+\]
+which is positive, since both terms are $\geq 0$ and the first is positive definite. So $\omega_{\mathbb{B}}$ is a K\"ahler form. If $\Gamma \subseteq \mathrm{U}(n, 1)$ is a group acting freely and properly discontinuously on $\mathbb{B}^n$, it descends to the \emph{ball quotient}
+$\Gamma \backslash \mathbb{B}^n$. For $n = 1$, $\omega_{\mathbb{B}} = \frac{i\,dz \wedge d\bar z}{(1 - |z|^2)^2} = \frac{2\,dx \wedge dy}{(1 - |z|^2)^2}$, so the metric is half of the Poincar\'e metric (Proposition~\ref{complex-manifolds:proposition-poincare-metric}), and the quotients are the Riemann
+surfaces of genus $\geq 2$ and their noncompact relatives. The three K\"ahler metrics of $\CC\PP^n$, $\CC^n$ and $\mathbb{B}^n$ play the role that the sphere, Euclidean space and hyperbolic space play in Riemannian geometry.
+\end{example}
+
+\begin{example}\label{kahler:example-degree-volume}
+\emph{The volume of a projective manifold is its degree.} Let $Z \subseteq \CC\PP^N$ be a closed complex submanifold, or an analytic subvariety, of pure dimension $k$. Since $H_{2k}(\CC\PP^N; \ZZ)$ is generated by the class of a $k$-plane, $[Z] = d[\CC\PP^k]$ for an integer $d$, the
+\emph{degree} of $Z$; intersecting with a general linear subspace of complementary dimension one sees that it is the number of intersection points. By Proposition~\ref{kahler:proposition-volume} and $\int_{\CC\PP^k}\omega_{FS}^k = 1$, with the Riemannian metric of $\omega_{FS}$,
+\[
+\mathrm{vol}(Z) = \frac1{k!}\int_Z\omega_{FS}^k = \frac{d}{k!} .
+\]
+So the volume, a quantity of Riemannian geometry, is a positive integer up to the factor $k!$. All plane curves of degree $d$ have area $d$, whatever their shape; for real curves in $\RR\PP^2$ nothing similar holds, since the length of a conic can be arbitrarily small. In particular
+$d \geq 1$ for nonempty $Z$, and the degree of an irreducible component is at most the degree of $Z$.
+\end{example}
+
+\begin{proposition}\label{kahler:proposition-complex-submanifolds-minimal}
+Let $Y$ be a complex submanifold of a K\"ahler manifold $X$. Its second fundamental form satisfies $\mathrm{II}(JU, V) = J\,\mathrm{II}(U, V) = \mathrm{II}(U, JV)$, and its trace, the mean curvature vector, is zero: $Y$ is a minimal submanifold.
+\end{proposition}
+
+\begin{proof}
+The tangent spaces of $Y$ are $J$-stable, and so are the normal spaces, as $J$ is orthogonal. Let $\overline{\nabla}$ be the Levi-Civita connection of $X$. By the Gauss formula (Theorem~\ref{riemannian-geometry:theorem-gauss-formula}) and $\overline{\nabla}J = 0$,
+\[
+\mathrm{II}(U, JV) = (\overline{\nabla}_U(JV))^\perp = (J\overline{\nabla}_UV)^\perp = J\,\mathrm{II}(U, V),
+\]
+and the other equality follows from the symmetry of $\mathrm{II}$. Hence $\mathrm{II}(JU, JU) = J^2\,\mathrm{II}(U, U) = -\mathrm{II}(U, U)$. Computing the trace in an orthonormal basis $e_1, Je_1, \ldots, e_k, Je_k$, the terms cancel in pairs.
+\end{proof}
+
+This is the infinitesimal form of Proposition~\ref{kahler:proposition-area-minimising}: a submanifold that minimises volume in its homology class is in particular critical for the volume. For complex curves in $\CC^2$ it produces minimal surfaces in $\RR^4$ from every holomorphic function,
+for instance the graph $\{(z, z^2)\}$.
+
 \begin{counterexample}\label{kahler:counterexample-hopf}
 The Hopf surface $X = (\CC^2 \setminus \{0\})/\langle z \mapsto 2z\rangle$ is a compact complex manifold diffeomorphic to $S^1 \times S^3$
 (Exercise~\ref{complex-manifolds:exercise-hopf-surface}), and it is not K\"ahler: $H^2(X; \RR) = 0$, whereas a compact K\"ahler manifold of positive
 dimension has $H^2 \neq 0$ by Proposition~\ref{kahler:proposition-kahler-class-powers}. Another obstruction, that $b_1(X) = 1$ is odd, is
 explained in Chapter~\ref{hodge-decomposition}.
 \end{counterexample}
+
+\section{New K\"ahler manifolds from old ones}\label{kahler:section-constructions}
+
+Submanifolds and products of K\"ahler manifolds are K\"ahler. We add two constructions, projective bundles and blow-ups. Both use the same idea: start from the pullback of a K\"ahler form, which is closed but only semipositive, because it vanishes in the directions that the map contracts,
+and correct it by a small closed form that is positive in those directions. For a real $(1,1)$-form $\theta$ and a real tangent vector $U$ consider $\theta(U, JU)$; for a K\"ahler form this is $|U|^2$. So $\theta$ is positive if and only if $\theta(U, JU) > 0$ for all $U \neq 0$, and we call
+$\theta$ \emph{semipositive} if $\theta(U, JU) \geq 0$ for all $U$.
+
+\begin{lemma}\label{kahler:lemma-positivity-correction}
+Let $M$ be a compact complex manifold, $\theta$ a semipositive real $(1,1)$-form and $\beta$ a real $(1,1)$-form on $M$. Suppose that $\beta(U, JU) > 0$ for every nonzero tangent vector $U$ with $\theta(U, JU) = 0$. Then $N\theta + \beta$ is positive for all sufficiently large $N$.
+\end{lemma}
+
+\begin{proof}
+Fix a Hermitian metric on $M$ and let $S$ be the bundle of unit tangent vectors, a compact space. Put $t(U) = \theta(U, JU) \geq 0$ and $b(U) = \beta(U, JU)$, continuous functions on $S$. The set $A = \{U \in S : b(U) \leq 0\}$ is compact, and $t > 0$ on $A$ by hypothesis. If $A$ is empty,
+every $N \geq 0$ works. Otherwise $t \geq c > 0$ on $A$, and $b \geq -C$ on $S$. For $N > C/c$ we have $Nt + b > 0$ on $A$, and outside $A$ also $Nt + b \geq b > 0$.
+\end{proof}
+
+\begin{proposition}\label{kahler:proposition-projective-bundle}
+Let $X$ be a compact K\"ahler manifold and $E \to X$ a holomorphic vector bundle of rank $r \geq 1$. The projective bundle $\pi \colon \PP(E) \to X$, whose points are the lines in the fibres of $E$, is a compact K\"ahler manifold.
+\end{proposition}
+
+\begin{proof}
+Choose a Hermitian metric $h$ on $E$. For a local holomorphic section $\sigma$ of $E \setminus \{\text{zero section}\} \to \PP(E)$, that is, a local choice of a nonzero vector in each line, put
+\[
+\beta = \frac{i}{2\pi}\partial\bar\partial\log h(\sigma, \sigma) .
+\]
+As in Proposition~\ref{kahler:proposition-fubini-study}, another choice $\lambda\sigma$ gives the same form, so $\beta$ is a closed real $(1,1)$-form on $\PP(E)$. Its restriction to a fibre $\PP(E_x)$ is the Fubini--Study form of the Hermitian space $(E_x, h_x)$, which is positive.
+
+Let $\omega$ be a K\"ahler form on $X$. Then $\pi^*\omega(U, JU) = \omega(d\pi\,U, J\,d\pi\,U)$, because $\pi$ is holomorphic; so $\pi^*\omega$ is semipositive, and it vanishes exactly on the vertical vectors, those tangent to the fibres, where $\beta$ is positive. By
+Lemma~\ref{kahler:lemma-positivity-correction}, $N\pi^*\omega + \beta$ is positive for large $N$, and it is closed.
+\end{proof}
+
+\begin{proposition}\label{kahler:proposition-blowup-kahler}
+Let $(X, \omega)$ be a compact K\"ahler manifold of dimension $n \geq 2$, $\pi \colon \tilde{X} \to X$ the blow-up of a point $p$ and $E \cong \CC\PP^{n-1}$ the exceptional divisor. There is a closed real $(1,1)$-form $\beta$ on $\tilde{X}$, zero outside an arbitrarily small neighbourhood of $E$,
+with $[\beta] = -c_1(\mathcal{O}(E))$, such that $\pi^*\omega + \varepsilon\beta$ is a K\"ahler form for all sufficiently small $\varepsilon > 0$. The volume of $\tilde{X}$ for this form is less than that of $X$, by $\varepsilon^n/n!$.
+\end{proposition}
+
+\begin{proof}
+Choose coordinates $z$ on a ball around $p$, so that a neighbourhood of $E$ is an open subset of $\{(z, \ell) \in \CC^n \times \CC\PP^{n-1} : z \in \ell\}$, and let $\mathrm{pr}$ be the projection to $\CC\PP^{n-1}$. Let $\chi$ be a smooth function of $z$ with compact support in the ball and
+$\chi = 1$ near $0$. On $\tilde{X} \setminus E \cong X \setminus \{p\}$ define
+\[
+\beta = \frac{i}{2\pi}\partial\bar\partial\bigl(\chi\log|z|^2\bigr),
+\]
+extended by $0$ outside the ball. Near $E$, but outside it, $\beta = \frac{i}{2\pi}\partial\bar\partial\log|z|^2 = \mathrm{pr}^*\omega_{FS}$, since $z$ itself is a nonzero vector on the line $\ell$. So $\beta$ extends to a closed real $(1,1)$-form on $\tilde{X}$, equal to $\mathrm{pr}^*\omega_{FS}$ near
+$E$.
+
+\emph{The class.} Let $s$ be the canonical section of $\mathcal{O}(E)$, with simple zero along $E$. Define a metric on $\mathcal{O}(E)$ by $\|s\|^2 = e^{\chi\log|z|^2}$ outside $E$ (and $\|s\| = 1$ outside the ball). In the chart $(u, w_2, \ldots, w_n) \mapsto (u, uw_2, \ldots, uw_n)$, where $E = \{u = 0\}$,
+the frame $s/u$ has $\|s/u\|^2 = |z|^2/|u|^2 = 1 + |w|^2$ near $E$, which is smooth and positive; so this is a smooth metric. By Theorem~\ref{holomorphic-bundles:theorem-chern-connection}, $c_1(\mathcal{O}(E))$ is represented by
+$-\frac{i}{2\pi}\partial\bar\partial\log\|s\|^2 = -\beta$ outside $E$, and by continuity everywhere.
+
+\emph{Positivity.} $\pi^*\omega$ is semipositive, and it vanishes on $U$ exactly when $d\pi(U) = 0$. Outside $E$ this forces $U = 0$. At a point of $E$, in the chart above, $d\pi(\dot u, \dot w) = (\dot u, \dot u\,w)$ since $u = 0$, so the kernel is $\{\dot u = 0\} = TE$. On $E$ the map $\mathrm{pr}$ is the
+identification with $\CC\PP^{n-1}$, so $\beta|_E = \omega_{FS}$ is positive on $TE$. By Lemma~\ref{kahler:lemma-positivity-correction} $N\pi^*\omega + \beta$ is positive for large $N$; divide by $N$ and put $\varepsilon = 1/N$.
+
+\emph{Volume.} We compute $\int_{\tilde{X}}(\pi^*\omega + \varepsilon\beta)^n$. The mixed terms vanish: $\beta$ is supported in a ball, where $\omega = d\eta$ is exact, and $\int\pi^*\omega^j \wedge \beta^{n-j} = \int d(\pi^*(\eta \wedge \omega^{j-1}) \wedge \beta^{n-j}) = 0$ for $0 < j < n$, by Stokes' theorem on the preimage
+of the ball. For the last term, $\beta^n = 0$ near $E$, because $\omega_{FS}^n = 0$ on $\CC\PP^{n-1}$. Let $B$ be a small ball on which $\chi = 1$. Outside $\pi^{-1}(B)$, $\beta = d\gamma$ with $\gamma = \frac{i}{2\pi}\bar\partial(\chi\log|z|^2)$, so by Stokes' theorem
+\[
+\int_{\tilde{X}}\beta^n = -\int_{\partial B}\gamma \wedge \beta^{n-1}, \qquad \gamma = \frac{i}{2\pi}\bar\partial\log|z|^2 \text{ on } \partial B,\quad \beta = \mathrm{pr}^*\omega_{FS} .
+\]
+On each fibre of $\partial B \to \CC\PP^{n-1}$, $z = e^{i\theta}z_0$, one has $\bar\partial\log|z|^2 = \sum_jz_j\,d\bar z_j/|z|^2 = -i\,d\theta$, so $\gamma = \frac1{2\pi}d\theta$ has integral $1$ over the fibre. With the fibres first, which do not affect the sign as the base has even dimension,
+$\int_{\partial B}\gamma \wedge \beta^{n-1} = \int_{\CC\PP^{n-1}}\omega_{FS}^{n-1} = 1$. So $\int_{\tilde{X}}\beta^n = -1$, and the volume is $\frac1{n!}(\int_X\omega^n - \varepsilon^n)$.
+\end{proof}
+
+Geometrically, the blow-up with the metric $\pi^*\omega + \varepsilon\beta$ is $X$ with a small ball removed and the boundary sphere $S^{2n-1}$ collapsed to $\CC\PP^{n-1}$ along the Hopf fibration; the volume of the missing ball is $\varepsilon^n/n!$. The parameter $\varepsilon$ is the area of a line in
+$E$. Blow-ups along submanifolds of higher dimension are treated in the same way, with the projective bundle $\PP(N_{Z/X})$ in place of $\CC\PP^{n-1}$ \cite[Chapter 3]{voisin-hodge-1}.
+
+\section{The K\"ahler cone}\label{kahler:section-kahler-cone}
+
+A K\"ahler manifold has many K\"ahler metrics, but the K\"ahler \emph{classes} form a subset of a finite-dimensional vector space when $X$ is compact, and often it can be determined completely.
+
+\begin{definition}\label{kahler:definition-kahler-cone}
+Let $X$ be a compact K\"ahler manifold, and let $H^{1,1}(X; \RR) \subseteq H^2(X; \RR)$ be the space of classes of closed real $(1,1)$-forms. The \emph{K\"ahler cone} $\mathcal{K}_X \subseteq H^{1,1}(X; \RR)$ is the set of classes of K\"ahler forms.
+\end{definition}
+
+It is an open convex cone (Exercise~\ref{kahler:exercise-kahler-cone}), and it contains no line, in fact not both $a$ and $-a$, since the class $0$ is not K\"ahler (Proposition~\ref{kahler:proposition-kahler-class-powers}). Necessary conditions come from subvarieties: if $a \in \mathcal{K}_X$, then
+$\int_Za^k > 0$ for every analytic subvariety $Z$ of pure dimension $k \geq 1$. Sufficient conditions come from maps to other K\"ahler manifolds. In good cases the two meet.
+
+\begin{example}\label{kahler:example-cone-quadric}
+Let $X = \CC\PP^1 \times \CC\PP^1$, and let $h_1, h_2$ be the pullbacks of $[\omega_{FS}]$ under the projections, a basis of $H^2(X; \RR)$. Then $\mathcal{K}_X = \{ah_1 + bh_2 : a, b > 0\}$. For $a, b > 0$ the product metric $a\,\mathrm{pr}_1^*\omega_{FS} + b\,\mathrm{pr}_2^*\omega_{FS}$ is K\"ahler.
+Conversely the integrals of $ah_1 + bh_2$ over the curves $\CC\PP^1 \times \{pt\}$ and $\{pt\} \times \CC\PP^1$ are $a$ and $b$. Here $\int_X(ah_1 + bh_2)^2 = 2ab$, so the sign of $a^2$ alone does not characterise K\"ahler classes: the cone $ab > 0$ has two components.
+\end{example}
+
+\begin{example}\label{kahler:example-cone-blowup}
+\emph{The blow-up of the plane at a point.} Let $\pi \colon X \to \CC\PP^2$ be the blow-up of a point $p$, $E$ the exceptional curve, $H = \pi^*[\omega_{FS}]$ and $e = c_1(\mathcal{O}(E))$. By Proposition~\ref{complex-manifolds:proposition-blowup} $\dim H^2(X; \RR) = 2$. We claim that $H$ and $e$ form a basis
+and
+\[
+\mathcal{K}_X = \{aH - be : a > b > 0\} .
+\]
+There is a second map: the lines through $p$ are parametrised by a projective line, and sending a point $x \neq p$ to the line $\overline{px}$ extends to a holomorphic map $\rho \colon X \to \CC\PP^1$, which near $E$ is the projection $(z, \ell) \mapsto \ell$. Let $L$ be a line through $p$ and $\tilde{L}$ the
+corresponding fibre of $\rho$. The equation of $L$, pulled back to $X$, vanishes to first order along $\tilde{L}$ and along $E$, so $\mathcal{O}(\tilde{L} + E) = \pi^*\mathcal{O}(1)$; and $\mathcal{O}(\tilde{L}) = \rho^*\mathcal{O}(1)$. Hence
+\[
+\rho^*[\omega_{FS}] = H - e .
+\]
+\emph{Necessity.} Since $\pi$ contracts $E$ and maps $\tilde{L}$ isomorphically to $L$, $\int_EH = 0$ and $\int_{\tilde{L}}H = 1$. Since $\rho$ maps $E$ isomorphically to $\CC\PP^1$ and contracts $\tilde{L}$, $\int_E(H - e) = 1$ and $\int_{\tilde{L}}(H - e) = 0$. So $\int_Ee = -1$ and $\int_{\tilde{L}}e = 1$; in
+particular $H$ and $e$ are linearly independent, and
+\[
+\int_E(aH - be) = b, \qquad \int_{\tilde{L}}(aH - be) = a - b .
+\]
+\emph{Sufficiency.} The map $(\pi, \rho) \colon X \to \CC\PP^2 \times \CC\PP^1$ is an embedding: outside $E$ already $\pi$ is, and near $E$ it is the inclusion of $\{(z, \ell) : z \in \ell\}$. So for $s, t > 0$ the restriction of the product metric with class $sH + t(H - e) = (s + t)H - te$ is K\"ahler. With $t = b$ and
+$s = a - b$ we get all classes in the claim.
+
+The two edges of the cone are the classes $H$ and $H - e$, the pullbacks under $\pi$ and $\rho$. This is a general phenomenon: a class on the boundary of the K\"ahler cone often comes from a map that contracts the curves on which it vanishes, and studying these maps is the beginning of the classification of
+surfaces and of the minimal model programme.
+\end{example}
+
+\begin{example}\label{kahler:example-cone-torus}
+\emph{A round cone.} For a complex torus $T = \CC^2/\Lambda$ the classes in $H^{1,1}(T; \RR)$ are represented by the constant forms $\frac{i}{2}\sum h_{jk}\,dz_j \wedge d\bar z_k$ with $(h_{jk})$ Hermitian: averaging a closed $(1,1)$-form over all translations, which are homotopic to the identity, does not change
+its class and makes its coefficients constant; and a constant form $\alpha$ is exact only if it is zero, since for constant $\beta$ the integral $\int_T\alpha \wedge \beta$ would vanish. Averaging a K\"ahler form gives a positive form. So
+\[
+\mathcal{K}_T = \{h : h \text{ positive definite}\} = \{h : \det h > 0,\ \operatorname{tr}h > 0\} \subseteq \{\text{Hermitian } 2 \times 2 \text{ matrices}\} \cong \RR^4 .
+\]
+With $h = \begin{pmatrix} t + x & y + iu\\ y - iu & t - x \end{pmatrix}$ this is the forward light cone $t > \sqrt{x^2 + y^2 + u^2}$ of Minkowski space. It has infinitely many extremal rays, unlike the cones above.
+\end{example}
 
 \section{Linear algebra of the Lefschetz operator}\label{kahler:section-lefschetz-linear-algebra}
 
@@ -431,4 +646,54 @@ this is the tensor product representation. For $n = 1$ the representation on $\L
 the proof of Theorem~\ref{kahler:theorem-sl2-forms}: $1, x \wedge y$ span $V(1)$, and $x$, $y$ are primitive of weight $0$). Hence
 $\Lambda^\bullet(\CC^n)^* \cong (V(1) \oplus 2V(0))^{\otimes n}$, which decomposes by the Clebsch--Gordan formula $V(a) \otimes V(b) \cong V(a + b) \oplus V(a + b - 2) \oplus \cdots \oplus V(|a - b|)$
 (Exercise~\ref{representation-theory:exercise-clebsch-gordan}).
+\end{solution}
+
+\begin{exercise}\label{kahler:exercise-hopf-lck}
+On $\CC^2 \setminus \{0\}$ let $\omega = \frac{1}{|z|^2}\omega_0$.
+\begin{enumerate}
+\item Show that $\omega$ is the fundamental form of a Hermitian metric that descends to the Hopf surface $X$ of Counterexample~\ref{kahler:counterexample-hopf}.
+\item Show that $d\omega = \theta \wedge \omega$ with $\theta = -d\log|z|^2$, that $\theta$ descends to a closed form on $X$, and that its class in $H^1(X; \RR)$ is not zero.
+\item Show that a Hermitian form $\omega$ with $d\omega = \theta \wedge \omega$, $\theta$ closed, is locally a function times a K\"ahler form.
+\end{enumerate}
+Such metrics are called \emph{locally conformally K\"ahler}.
+\end{exercise}
+
+\begin{solution}
+(1) $\omega$ is positive, and under $z \mapsto 2z$ both $\omega_0$ and $|z|^2$ are multiplied by $4$. (2) $d\omega = d(|z|^{-2}) \wedge \omega_0 = -\frac{d|z|^2}{|z|^4} \wedge \omega_0 = \theta \wedge \omega$. The form $\theta$ is closed and invariant under $z \mapsto 2z$. The path from $z$ to $2z$ along
+the ray is a closed curve in $X$, and $\int\theta = -\log 4 \neq 0$, so $\theta$ is not exact. (3) Locally $\theta = df$, and $d(e^{-f}\omega) = e^{-f}(-df \wedge \omega + \theta \wedge \omega) = 0$. If $\theta = df$ held globally, as it would for trivial class, $X$ would be K\"ahler; the class of $\theta$ is the
+obstruction.
+\end{solution}
+
+\begin{exercise}\label{kahler:exercise-hirzebruch}
+Let $F_m = \PP(\mathcal{O} \oplus \mathcal{O}(m))$ over $\CC\PP^1$, $m \geq 0$, a \emph{Hirzebruch surface}. Show that $F_m$ is K\"ahler, that $F_0 \cong \CC\PP^1 \times \CC\PP^1$, and that $F_1$ is the blow-up of $\CC\PP^2$ at a point.
+\end{exercise}
+
+\begin{solution}
+$F_m$ is K\"ahler by Proposition~\ref{kahler:proposition-projective-bundle}. For $m = 0$ the bundle is trivial, and $\PP(\CC^2)$ is a projective line. For any line bundle $M$, $\PP(E \otimes M) = \PP(E)$, because a line in $E_x \otimes M_x$ is a line in $E_x$ tensored with $M_x$. So
+$F_1 = \PP(\mathcal{O}(-1) \oplus \mathcal{O})$. A point of it is a point $\ell \in \CC\PP^1$ with a line in $\ell \oplus \CC$, where $\ell \subseteq \CC^2$; this line lies in $\CC^2 \oplus \CC = \CC^3$, so it is a point $x$ of $\CC\PP^2$. The result is the set of pairs $(x, \ell)$ such that $x$ lies on the projective
+line $\PP(\ell \oplus \CC)$ through $p = [0 : 0 : 1]$ determined by $\ell$. In the affine chart $\CC^2 = \{x_2 \neq 0\}$ around $p$ this is $\{(z, \ell) : z \in \ell\}$, and outside $p$ the line $\ell$ is determined by $x$. So $F_1 = \mathrm{Bl}_p\CC\PP^2$.
+\end{solution}
+
+\begin{exercise}\label{kahler:exercise-many-blowups}
+Show that for all $m \geq 0$ there is a compact K\"ahler surface, even a simply connected one, with second Betti number $m + 1$.
+\end{exercise}
+
+\begin{solution}
+Blow up $\CC\PP^2$ successively at $m$ points. Each blow-up is K\"ahler by Proposition~\ref{kahler:proposition-blowup-kahler} and raises $b_2$ by $1$ (Proposition~\ref{complex-manifolds:proposition-blowup}). Blowing up does not change the fundamental group: $\tilde{X}$ is the union of $\tilde{X} \setminus E \cong X \setminus \{p\}$ and a
+neighbourhood of $E$ homotopy equivalent to $\CC\PP^1$, which is simply connected, with intersection homotopy equivalent to $S^3$, also simply connected; by the Seifert--van Kampen theorem $\pi_1(\tilde{X}) \cong \pi_1(X \setminus \{p\})$, and in the same way $\pi_1(X) \cong \pi_1(X \setminus \{p\})$, with a ball in place
+of the neighbourhood of $E$.
+\end{solution}
+
+\begin{exercise}\label{kahler:exercise-lagrangian-complex}
+A submanifold $S$ of real dimension $n$ of a K\"ahler manifold of complex dimension $n$ is \emph{Lagrangian} if $\omega|_S = 0$.
+\begin{enumerate}
+\item Show that a submanifold of positive dimension cannot be both complex and Lagrangian.
+\item Show that $\RR\PP^n \subseteq \CC\PP^n$ is Lagrangian, and more generally that the fixed point set of an antiholomorphic isometric involution is Lagrangian or empty.
+\end{enumerate}
+\end{exercise}
+
+\begin{solution}
+(1) On a complex submanifold $\omega$ restricts to a positive form (Proposition~\ref{kahler:proposition-volume}). (2) Let $\tau$ be such an involution, $g(\tau_*U, \tau_*V) = g(U, V)$ and $\tau_*J = -J\tau_*$. Then $\tau^*\omega(U, V) = g(J\tau_*U, \tau_*V) = -g(\tau_*JU, \tau_*V) = -\omega(U, V)$. At a fixed point the tangent space of the
+fixed point set $S$ is the $(+1)$-eigenspace of $\tau_*$, on which therefore $\omega = -\omega = 0$. As $J$ exchanges the $(+1)$- and the $(-1)$-eigenspace, $S$ has real dimension $n$. For $\CC\PP^n$ take complex conjugation, which maps $\omega_{FS}$ to $-\omega_{FS}$, because the function $\log|\sigma|^2$ is invariant and $i\partial\bar\partial$ changes
+sign.
 \end{solution}
